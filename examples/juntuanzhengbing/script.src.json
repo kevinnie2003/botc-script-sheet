@@ -1,0 +1,227 @@
+{
+  "name": "军团征兵",
+  "author": "过客",
+  "players": "7-15",
+  "out": "军团征兵.json",
+  "prefix": "jtzb",
+  "rules": [
+    {"name": "军团即成", "text": "邪恶玩家人数大于等于善良玩家时，如果无善良玩家投票，投票无效，夜晚的死亡改由说书人决定。"},
+    {"name": "黎明一线", "text": "死去的玩家拥有一次死亡提名权。"}
+  ],
+  "roles": [
+    {
+      "name": "祖母",
+      "en": "Grandmother",
+      "team": "townsfolk",
+      "ability": "在你的首个夜晚，你会得知一名善良玩家和他的角色。如果恶魔杀死了他，你也会死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/6/66/Grandmother.png",
+      "reminders": ["孙子", "死亡"],
+      "first": "向祖母展示“孙子”的角色标记，并指向该玩家。",
+      "other": "如果“孙子”被恶魔杀死：祖母也死亡。"
+    },
+    {
+      "name": "共情者",
+      "en": "Empath",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你会得知与你邻近的两名存活的玩家中邪恶玩家的数量。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/4e/Empath.png",
+      "first": "告知共情者邻近的存活玩家中邪恶玩家的数量。",
+      "other": "告知共情者邻近的存活玩家中邪恶玩家的数量。"
+    },
+    {
+      "name": "村夫",
+      "en": "Village Idiot",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择一名玩家：你会得知他的阵营。[+0~2村夫，复数村夫中有一人醉酒]",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/7/78/Villageidiot.png",
+      "reminders": ["醉酒"],
+      "first": "村夫选择一名玩家：告知其阵营。",
+      "other": "村夫选择一名玩家：告知其阵营。"
+    },
+    {
+      "name": "博学者",
+      "en": "Savant",
+      "team": "townsfolk",
+      "ability": "每个白天，你可以私下询问说书人以得知两条信息：一个是正确的，一个是错误的。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/53/Savant.png"
+    },
+    {
+      "name": "哲学家",
+      "en": "Philosopher",
+      "team": "townsfolk",
+      "ability": "每局游戏限一次，在夜晚时，你可以选择一个善良角色：你获得该角色的能力。如果这个角色在场，他醉酒。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/e/e0/Philosopher.png",
+      "remindersGlobal": ["是哲学家", "醉酒"],
+      "first": "哲学家可以选择一个善良角色。",
+      "other": "如果哲学家还未使用能力：他可以选择一个善良角色。"
+    },
+    {
+      "name": "舞蛇人",
+      "en": "Snake Charmer",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择一名存活的玩家：如果你选中了恶魔，你和他交换角色和阵营，然后他中毒。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/a/ab/Snakecharmer.png",
+      "reminders": ["中毒"],
+      "first": "舞蛇人选择一名存活的玩家。",
+      "other": "舞蛇人选择一名存活的玩家。"
+    },
+    {
+      "name": "超感者",
+      "en": "Sensate",
+      "team": "townsfolk",
+      "ability": "每个夜晚，恶魔要选择一名除你以外的存活玩家：恶魔和你会得知他是什么角色。",
+      "icon": "icons/jtzb_chaoganzhe.png",
+      "reminders": ["被选择"],
+      "first": "恶魔选择一名除超感者以外的存活玩家：向恶魔和超感者展示该玩家的角色。",
+      "other": "恶魔选择一名除超感者以外的存活玩家：向恶魔和超感者展示该玩家的角色。"
+    },
+    {
+      "name": "画家",
+      "en": "Painter",
+      "team": "townsfolk",
+      "ability": "在你的首个夜晚，你会得知一个在场角色。每个夜晚*，你要选择一名玩家：如果他是你最近得知的角色，你会得知另一个在场角色。",
+      "icon": "icons/jtzb_huajia.png",
+      "reminders": ["得知"],
+      "first": "向画家展示一个在场角色。",
+      "other": "画家选择一名玩家：如果他是画家最近得知的角色，向画家展示另一个在场角色。"
+    },
+    {
+      "name": "忍者",
+      "en": "Ninja",
+      "team": "townsfolk",
+      "ability": "每个白天，如果你是首位或末位发起提名的玩家，且被你提名的玩家是邪恶的，他会在当晚死亡。",
+      "icon": "https://user-images.klutzbanana.com/ngjp0nng867hf2rnyarz23zi.png",
+      "reminders": ["暗杀", "死亡"],
+      "other": "如果忍者今天首位或末位提名了邪恶玩家：该玩家死亡。"
+    },
+    {
+      "name": "阴阳师",
+      "en": "Onmyoji",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你会得知一名玩家：他与你上个夜晚得知的玩家阵营不同。",
+      "icon": "icons/jtzb_yinyangshi.png",
+      "reminders": ["得知"],
+      "first": "指向一名玩家。",
+      "other": "指向一名玩家：他与上个夜晚得知的玩家阵营不同。"
+    },
+    {
+      "name": "失忆者",
+      "en": "Amnesiac",
+      "team": "townsfolk",
+      "ability": "你不知道你的能力是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/55/Amnesiac.png",
+      "reminders": ["？"],
+      "first": "根据失忆者的能力决定是否唤醒。",
+      "other": "根据失忆者的能力决定是否唤醒。"
+    },
+    {
+      "name": "神谕者",
+      "en": "Oracle",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你会得知有多少名死亡的玩家是邪恶的。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/17/Oracle.png",
+      "other": "告知神谕者死亡玩家中邪恶玩家的数量。"
+    },
+    {
+      "name": "武僧",
+      "en": "MarMonk",
+      "team": "townsfolk",
+      "ability": "当恶魔攻击你时，一名存活的邪恶玩家会替代你被攻击。",
+      "icon": "icons/jtzb_wuseng.png"
+    },
+    {
+      "name": "地狱弃子",
+      "en": "Hell's Outcast",
+      "team": "outsider",
+      "ability": "每个白天提名开始前，爪牙可以公开拥立地狱弃子：你立即转变为邪恶并与恶魔交换角色，然后他醉酒。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/b/b1/iw0lh8c4qy36ogdm5ta92pmmnbu3xqk.png",
+      "reminders": ["罢黜"]
+    },
+    {
+      "name": "兰斯洛特",
+      "en": "Lancelot",
+      "team": "outsider",
+      "ability": "在你的首个夜晚，你要选择一名存活玩家：如果他死于处决，你转变为邪恶阵营。[可以有复数兰斯洛特在场]",
+      "icon": "icons/jtzb_lansiluote.png",
+      "reminders": ["目标", "转为邪恶"],
+      "first": "兰斯洛特选择一名存活玩家：放置“目标”标记。"
+    },
+    {
+      "name": "食人魔",
+      "en": "Ogre",
+      "team": "outsider",
+      "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你的阵营始终与他相同，但你不知道你的阵营。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/c/c5/Ogre.png",
+      "reminders": ["朋友"],
+      "first": "食人魔选择除自己以外的一名玩家：放置“朋友”标记。"
+    },
+    {
+      "name": "双面人",
+      "en": "Two-Face",
+      "team": "outsider",
+      "ability": "审判日降临前，如果有玩家死于处决，当晚你会转变为与他对立的阵营。",
+      "icon": "icons/jtzb_shuangmianren.png",
+      "reminders": ["邪恶"],
+      "other": "如果今天有玩家死于处决：双面人转变为与他对立的阵营。"
+    },
+    {
+      "name": "灵言师",
+      "en": "Mezepheles",
+      "team": "minion",
+      "ability": "在你的首个夜晚，你会得知一个关键词。首个说出该关键词的善良玩家会在当晚转变为邪恶阵营。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/19/Mezepheles.png",
+      "reminders": ["转为邪恶", "失去能力"],
+      "first": "向灵言师展示关键词。",
+      "other": "如果今天有善良玩家说出了关键词：他转变为邪恶阵营。"
+    },
+    {
+      "name": "玩偶",
+      "en": "Doll",
+      "team": "minion",
+      "ability": "你以为你是一个善良角色，但其实你不是。如果你被恶魔杀死，恶魔要选择一名玩家：他变成玩偶。[玩偶会与恶魔邻座]",
+      "icon": "icons/jtzb_wanou.png",
+      "remindersGlobal": ["初始玩偶", "新玩偶"],
+      "note": "新的玩偶会变成邪恶阵营。"
+    },
+    {
+      "name": "麻风侏儒",
+      "en": "Leper Gnome",
+      "team": "minion",
+      "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
+      "icon": "icons/jtzb_mafengzhuru.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "吹箫者",
+      "en": "Xiao Piper",
+      "team": "minion",
+      "ability": "镇民玩家可以在白天公开声明自己愿意加入邪恶阵营。每局游戏限一次，在夜晚时*，你可以选择一名公开声明过的玩家：他转变为邪恶阵营。",
+      "icon": "icons/jtzb_chuixiaozhe.png",
+      "reminders": ["已声明", "转为邪恶", "失去能力"],
+      "other": "如果吹箫者还未使用能力：他可以选择一名公开声明过的玩家。"
+    },
+    {
+      "name": "龙卷",
+      "en": "Tornado",
+      "team": "demon",
+      "ability": "每个夜晚*，你要选择一名玩家：他死亡。每个黄昏*，你会与你顺时针方向上最近的存活爪牙交换角色。",
+      "icon": "icons/jtzb_longjuan.png",
+      "reminders": ["死亡"],
+      "other": "龙卷选择一名玩家：该玩家死亡。"
+    },
+    {
+      "name": "不净之魂",
+      "en": "Unholy Spirit",
+      "team": "fabled",
+      "ability": "本剧本没有圣洁之魂在场：邪恶玩家的数量没有上限。",
+      "icon": "icons/jtzb_bujingzhihun.png"
+    }
+  ],
+  "night": {
+    "first": ["哲学家", "失忆者", "@info", "灵言师", "舞蛇人", "兰斯洛特", "食人魔", "超感者", "画家", "阴阳师", "祖母", "共情者", "村夫"],
+    "other": ["哲学家", "失忆者", "舞蛇人", "灵言师", "吹箫者", "龙卷", "忍者", "祖母", "双面人", "超感者", "画家", "阴阳师", "共情者", "神谕者", "村夫"]
+  },
+  "jinxes": [
+    ["龙卷", "麻风侏儒", "龙卷不会与善良的麻风侏儒互换角色。"]
+  ]
+}

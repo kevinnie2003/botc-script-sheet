@@ -1,0 +1,225 @@
+{
+  "name": "血染阿瓦隆",
+  "author": "过客",
+  "players": "7-15",
+  "out": "血染阿瓦隆.json",
+  "prefix": "avalon",
+  "rules_title": "私货规则",
+  "rules": [
+    {"name": "梅林 & 莫德雷德", "text": "莫德雷德在场时，莫德雷德以及恶魔和爪牙会在梅林所看到的魔典中被显示为善良角色。"}
+  ],
+  "roles": [
+    {
+      "name": "莫德雷德",
+      "en": "（罂粟种植者·强化）",
+      "team": "townsfolk",
+      "ability": "爪牙和恶魔互相不认识。如果你死亡，当晚他们会互相认识。在你的首个夜晚，你会得知一个不在场的善良角色。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/42/Poppygrower.png",
+      "reminders": ["唤醒邪恶"],
+      "first": "不要进行爪牙信息和恶魔信息环节中的互认。向莫德雷德展示一个不在场的善良角色。",
+      "other": "如果莫德雷德在今天死亡：让爪牙与恶魔互相认识。"
+    },
+    {
+      "name": "莫甘娜",
+      "en": "（祖母）",
+      "team": "townsfolk",
+      "ability": "在你的首个夜晚，你会得知一名善良玩家和他的角色。如果恶魔杀死了他，你也会死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/6/66/Grandmother.png",
+      "reminders": ["孙子", "死亡"],
+      "first": "向莫甘娜展示“孙子”的角色标记，并指向该玩家。",
+      "other": "如果“孙子”被恶魔杀死：莫甘娜也死亡。"
+    },
+    {
+      "name": "刺客",
+      "en": "（游侠）",
+      "team": "townsfolk",
+      "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：如果他是爪牙，他死亡；如果他是镇民，你死亡。",
+      "icon": "icons/avalon_cike.png",
+      "reminders": ["死亡", "失去能力"],
+      "other": "如果刺客还未使用能力：他可以选择一名玩家。"
+    },
+    {
+      "name": "绿骑士",
+      "en": "（赌徒）",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/8/8a/Gambler.png",
+      "reminders": ["死亡"],
+      "other": "绿骑士选择一名玩家和一个角色：如果猜错，绿骑士死亡。"
+    },
+    {
+      "name": "奥博龙",
+      "en": "（小精灵）",
+      "team": "townsfolk",
+      "ability": "在你的首个夜晚，你会得知一个在场的镇民角色。如果你“疯狂”地证明你是该角色，当他死亡时你获得该角色的能力。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/2/22/Pixie.png",
+      "reminders": ["疯狂", "获得能力"],
+      "first": "向奥博龙展示一个在场的镇民角色标记。"
+    },
+    {
+      "name": "桂妮薇儿",
+      "en": "（真心人）",
+      "team": "townsfolk",
+      "ability": "在你的首个白天，你可以邀请说书人见证你与一名玩家互通角色，随后你会私下得知是否有人说谎。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/fe/32shsfa5qpm8hmes3ev9nfvycqsdcnc.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "薇薇安",
+      "en": "（湖中仙女）",
+      "team": "townsfolk",
+      "ability": "每个夜晚，说书人会向你展示两种能力，你可以选择其中一种：它替代你的原能力。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/69/ochw3ugsuws3c9fd6d7j2bm3yrrzc27.png",
+      "first": "向薇薇安展示两种能力：她可以选择其中一种替代原能力。",
+      "other": "如果薇薇安仍拥有原能力：向她展示两种能力，她可以选择其中一种。"
+    },
+    {
+      "name": "梦魇",
+      "en": "（筑梦师）",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择除你及旅行者以外的一名玩家：你会得知一个善良角色和一个邪恶角色，该玩家是其中一个角色。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/2/29/Dreamer.png",
+      "first": "梦魇选择一名玩家：向他展示一个善良角色和一个邪恶角色，其中一个是该玩家的角色。",
+      "other": "梦魇选择一名玩家：向他展示一个善良角色和一个邪恶角色，其中一个是该玩家的角色。"
+    },
+    {
+      "name": "阿格规文",
+      "en": "（造谣者）",
+      "team": "townsfolk",
+      "ability": "每个白天，你可以公开发表一个声明。如果该声明正确，在当晚会有一名玩家死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/a/a4/Gossip.png",
+      "reminders": ["死亡"],
+      "other": "如果阿格规文今天的声明正确：选择一名玩家死亡。"
+    },
+    {
+      "name": "邪恶的忠臣",
+      "en": "（村夫）",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择一名玩家：你会得知他的阵营。[+0~2邪恶的忠臣，复数邪恶的忠臣中有一人醉酒]",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/7/78/Villageidiot.png",
+      "reminders": ["醉酒"],
+      "first": "邪恶的忠臣选择一名玩家：告知其阵营。",
+      "other": "邪恶的忠臣选择一名玩家：告知其阵营。"
+    },
+    {
+      "name": "白龙",
+      "en": "（船长）",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你会得知恶魔更接近当天被处决玩家的左侧还是右侧。如果邪恶玩家被处决，你醉酒直到下个黎明。",
+      "icon": "https://user-images.klutzbanana.com/t7stn6qb66cvryc0ov0g7vp1.png",
+      "reminders": ["祭品", "醉酒"],
+      "other": "如果今天有玩家被处决：告知白龙恶魔更接近他的左侧还是右侧。"
+    },
+    {
+      "name": "妮妙",
+      "en": "（原创）",
+      "team": "townsfolk",
+      "ability": "你要选择一名玩家：你会得知其阵营。随后该玩家获得妮妙的能力，你失去此能力，即使你醉酒或中毒。",
+      "icon": "icons/avalon_nimiao.png",
+      "reminders": ["妮妙能力", "已使用"],
+      "first": "拥有妮妙能力的玩家选择一名玩家：告知其阵营，并将能力移交给被选的玩家。",
+      "other": "拥有妮妙能力的玩家选择一名玩家：告知其阵营，并将能力移交给被选的玩家。"
+    },
+    {
+      "name": "毒蛇",
+      "en": "（月光骑士）",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，如果当天无人死于处决，你会被唤醒并要选择一名玩家：如果他是爪牙，他死亡。",
+      "icon": "icons/avalon_dushe.png",
+      "reminders": ["死亡"],
+      "other": "如果今天无人死于处决：唤醒毒蛇，他选择一名玩家。如果选中爪牙，该玩家死亡。"
+    },
+    {
+      "name": "兰斯洛特",
+      "en": "（原创）",
+      "team": "outsider",
+      "ability": "你是邪恶阵营。在你的首个夜晚，你要选择一名其他存活玩家：若该玩家在夜里死亡，你立即转变阵营。",
+      "icon": "icons/avalon_lansiluote.png",
+      "reminders": ["邪恶", "目标", "转为善良"],
+      "first": "兰斯洛特选择一名其他存活玩家：放置“誓约”标记。"
+    },
+    {
+      "name": "伏提庚",
+      "en": "（酒鬼）",
+      "team": "outsider",
+      "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
+      "remindersGlobal": ["是酒鬼"]
+    },
+    {
+      "name": "圣杯",
+      "en": "（原创）",
+      "team": "outsider",
+      "ability": "当你死亡时，你要选择X名存活玩家：他们秘密投票决定“任务”成功或失败。只有镇民可以选择失败。如果没有玩家选择失败，邪恶阵营获胜。X为你死亡时的游戏天数。",
+      "icon": "icons/avalon_shengbei.png",
+      "reminders": ["任务", "任务", "任务", "任务", "任务", "成功", "失败"]
+    },
+    {
+      "name": "石中剑",
+      "en": "（魔像）",
+      "team": "outsider",
+      "ability": "每局游戏你只能发起提名一次。当你发起提名时，如果被你提名的玩家不是恶魔，他死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/c/ce/Golem.png",
+      "reminders": ["无法提名"]
+    },
+    {
+      "name": "法杖",
+      "en": "（解谜大师）",
+      "team": "outsider",
+      "ability": "一名玩家醉酒，即使你已死亡。每局游戏限一次，你可以猜测谁是那个醉酒的玩家，如果猜对了，你会得知谁是恶魔，但如果猜错了，你会得知错误的“谁是恶魔”信息。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/1b/Puzzlemaster.png",
+      "reminders": ["醉酒", "已猜测"]
+    },
+    {
+      "name": "梅林",
+      "en": "（间谍）",
+      "team": "minion",
+      "ability": "每个夜晚，你能查看魔典。你可能会被当作善良阵营、镇民角色或外来者角色，即使你已死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/3/36/Spy.png",
+      "first": "让梅林查看魔典。",
+      "other": "让梅林查看魔典。"
+    },
+    {
+      "name": "凯",
+      "en": "（狐妖）",
+      "team": "minion",
+      "ability": "每个夜晚*，你要选择一名玩家和一个外来者角色：如果该角色不在场，他变成该角色。如果他是该角色，他死亡。[-1或+1外来者]",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/a/a0/36d5xpvou1s1wro0qj6i9zarcv1pnc4.png",
+      "reminders": ["死亡"],
+      "other": "凯选择一名玩家和一个外来者角色：如果该角色不在场，该玩家变成该角色；如果他正是该角色，他死亡。"
+    },
+    {
+      "name": "派西维尔",
+      "en": "（原创）",
+      "team": "minion",
+      "ability": "在你的首个夜晚，你会分别得知一个剧本外的爪牙角色和镇民角色。你获得该爪牙角色的能力，同时一名善良玩家变成该镇民角色。",
+      "icon": "icons/avalon_paixiweier.png",
+      "reminders": ["爪牙能力", "变成镇民"],
+      "first": "向派西维尔展示一个剧本外的爪牙角色和一个剧本外的镇民角色。他获得该爪牙能力；一名善良玩家变成该镇民角色。"
+    },
+    {
+      "name": "贝德维尔",
+      "en": "（主谋）",
+      "team": "minion",
+      "ability": "如果恶魔因为死于处决而因此导致游戏结束时，再额外进行一个夜晚和一个白天。在那个白天如果有玩家被处决，他的阵营落败。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/19/Mastermind.png"
+    },
+    {
+      "name": "亚瑟",
+      "en": "（奥德赛·亚瑟）",
+      "team": "demon",
+      "ability": "每个夜晚*，你要选择一名玩家：他死亡。当亚瑟首次攻击爪牙时，亚瑟会与其交换角色，且两名存活玩家代替其被攻击。",
+      "icon": "icons/avalon_yase.png",
+      "reminders": ["死亡", "王车易位"],
+      "other": "亚瑟选择一名玩家：该玩家死亡。如果亚瑟首次攻击爪牙：与其交换角色，并由两名存活玩家代替其被攻击。"
+    }
+  ],
+  "night": {
+    "first": ["薇薇安", "莫德雷德", "@info", "派西维尔", "兰斯洛特", "奥博龙", "莫甘娜", "梦魇", "邪恶的忠臣", "妮妙", "梅林"],
+    "other": ["薇薇安", "莫德雷德", "绿骑士", "凯", "毒蛇", "刺客", "亚瑟", "阿格规文", "莫甘娜", "白龙", "梦魇", "邪恶的忠臣", "妮妙", "梅林"]
+  },
+  "jinxes": [
+    ["梅林", "莫德雷德", "莫德雷德在场时，莫德雷德以及恶魔和爪牙会在梅林所看到的魔典中被显示为善良角色。"],
+    ["凯", "亚瑟", "如果凯选择了亚瑟，说书人会让他重新进行选择。"]
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "name": "逆流而下",
+  "author": "过客",
+  "players": "7-15",
+  "out": "逆流而下.json",
+  "prefix": "nlex",
+  "description": "",
+  "roles": [
+    {
+      "name": "祖母",
+      "en": "Grandmother",
+      "team": "townsfolk",
+      "ability": "在你的首个夜晚，你会得知一名善良玩家和他的角色。如果恶魔杀死了他，你也会死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/6/66/Grandmother.png",
+      "reminders": ["孙子"],
+      "first": "唤醒祖母，对她指向一名善良玩家，并展示该玩家的角色标记。",
+      "other": "如果恶魔杀死了孙子，祖母死亡。"
+    },
+    {
+      "name": "贞洁者",
+      "en": "Virgin",
+      "team": "townsfolk",
+      "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/43/Virgin.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "巫女",
+      "en": "Miko",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
+      "icon": "https://user-images.klutzbanana.com/vq1x05ebacm32doyk41rlcff.png",
+      "first": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
+      "other": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
+    },
+    {
+      "name": "博学者",
+      "en": "Savant",
+      "team": "townsfolk",
+      "ability": "每个白天，你可以私下询问说书人以得知两条信息：一个是正确的，一个是错误的。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/53/Savant.png"
+    },
+    {
+      "name": "气球驾驶员",
+      "en": "Balloonist",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你会得知一名与你之前得知的玩家角色类型均不相同的玩家，直到所有在场的角色类型都被得知过一次。[+1外来者]",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/3/35/Balloonist.png",
+      "reminders": ["已得知"],
+      "first": "唤醒气球驾驶员，指向一名玩家。",
+      "other": "唤醒气球驾驶员，指向一名角色类型与之前均不同的玩家。"
+    },
+    {
+      "name": "敲钟人",
+      "en": "Bellringer",
+      "team": "townsfolk",
+      "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
+      "icon": "icons/nlex_qiaozhongren.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "公证人",
+      "en": "Notary",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你会得知当天死于处决的玩家与提名他的玩家是否为同一阵营。",
+      "icon": "https://user-images.klutzbanana.com/zkpt39ppzwwbol0rek64zj7u.png",
+      "reminders": ["相同", "不同"],
+      "other": "如果今天有玩家死于处决，唤醒他并告知他是或否。"
+    },
+    {
+      "name": "灵媒",
+      "en": "Medium",
+      "team": "townsfolk",
+      "ability": "如果镇民死于你发起的提名处决，当晚他会得知灵媒在场。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/7a/5vl99f3ewyaonshe60g4ni4pgv7z6i0.png",
+      "reminders": ["得知"],
+      "other": "如果“得知”提示标记被放置，唤醒放置有“得知”提示标记的玩家并告知他灵媒在场。"
+    },
+    {
+      "name": "刀客",
+      "en": "Swordman",
+      "team": "townsfolk",
+      "ability": "在你的首个夜晚，你会得知一个在场的爪牙角色。每局游戏限一次，你可以在白天公开选择一名玩家：如果他是你得知的角色，他死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/44/Daoke.png",
+      "reminders": ["失去能力", "死亡"],
+      "first": "唤醒刀客，展示一个在场的爪牙角色。"
+    },
+    {
+      "name": "失忆者",
+      "en": "Amnesiac",
+      "team": "townsfolk",
+      "ability": "你不知道你的能力是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/55/Amnesiac.png",
+      "reminders": ["?"],
+      "first": "决定失忆者的能力，并根据具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
+      "other": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
+    },
+    {
+      "name": "侍女",
+      "en": "Chambermaid",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择除你以外的两名存活的玩家：你会得知他们中有几人在当晚因其自身能力而被唤醒。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/0/00/Chambermaid.png",
+      "first": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。",
+      "other": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。"
+    },
+    {
+      "name": "僧侣",
+      "id": "nlex_sengl",
+      "en": "Monk",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你要选择除你以外的一名玩家：当晚恶魔的负面能力对他无效。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/44/Monk.png",
+      "reminders": ["保护"],
+      "other": "唤醒僧侣，让他选择除自己以外的一名玩家，那名玩家今晚免受恶魔负面效果影响。"
+    },
+    {
+      "name": "城镇公告员",
+      "en": "Town Crier",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你会得知在今天白天时是否有爪牙发起过提名。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/b/b7/Towncrier.png",
+      "reminders": ["爪牙已提名"],
+      "other": "唤醒城镇公告员，以点头或摇头告知他今天白天是否有爪牙发起提名。"
+    },
+    {
+      "name": "酒鬼",
+      "en": "Drunk",
+      "team": "outsider",
+      "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
+      "setup": true,
+      "remindersGlobal": ["是酒鬼"]
+    },
+    {
+      "name": "狂热者",
+      "en": "Zealot",
+      "team": "outsider",
+      "ability": "你必须在所有提名中投票。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/1a/Zealot.png"
+    },
+    {
+      "name": "化妆师",
+      "en": "Visagiste",
+      "team": "outsider",
+      "ability": "如果你被非镇民玩家提名，当晚恶魔要选择并变成不在场的角色，即使你当天死于处决。",
+      "icon": "icons/nlex_huazhuangshi.png",
+      "reminders": ["换妆"],
+      "other": "若化妆师今天被非镇民提名，唤醒恶魔，让他选择一个不在场的角色并变成该角色。"
+    },
+    {
+      "name": "海猫王",
+      "en": "Pirate Cat King",
+      "team": "outsider",
+      "ability": "死亡玩家可以上交投票标记成为寻宝人。审判日降临时，如果你已经死亡，所有寻宝人平分12枚投票标记。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/76/krvbwqnsnmrrijknd4to6x6pgtyfqvq.png",
+      "reminders": ["寻宝人"]
+    },
+    {
+      "name": "灵言师",
+      "en": "Mezepheles",
+      "team": "minion",
+      "ability": "在你的首个夜晚，你会得知一个关键词。首个说出该关键词的善良玩家会在当晚转变为邪恶阵营。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/19/Mezepheles.png",
+      "reminders": ["转变为邪恶", "失去能力"],
+      "first": "唤醒灵言师，对他展示他的关键词。",
+      "other": "如果首次有善良玩家说出了灵言师的关键词，唤醒该玩家并通知他阵营变化。"
+    },
+    {
+      "name": "街头风琴手",
+      "en": "Organ Grinder",
+      "team": "minion",
+      "ability": "所有玩家在投票时闭眼，且票数会秘密统计。每个夜晚，你要选择自己是否醉酒直到下个黄昏。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/f/ff/Organgrinder.png",
+      "reminders": ["醉酒"],
+      "first": "让街头风琴手选择自己是否醉酒。如果他点头，标记街头风琴手醉酒。",
+      "other": "让街头风琴手选择自己是否醉酒。如果他点头，标记街头风琴手醉酒。如果他摇头，移除街头风琴手的醉酒标记。"
+    },
+    {
+      "name": "帕克",
+      "en": "Puck",
+      "team": "minion",
+      "ability": "每局游戏限一次，在夜晚时*，你可以选择一个非恶魔角色：他死亡。如果该角色不在场，你要再选择一名玩家：他变成该角色。",
+      "icon": "icons/nlex_pake.png",
+      "reminders": ["失去能力", "死亡"],
+      "other": "让他选择一个角色。如果这个角色不在场，让他再选择一名玩家。"
+    },
+    {
+      "name": "萨满",
+      "en": "Shaman",
+      "team": "minion",
+      "ability": "每局游戏限一次，在夜晚时*，你可以选择四个不同类型的角色：对每个不在场的角色，一名同类型的玩家会变成该角色。",
+      "icon": "https://user-images.klutzbanana.com/m1ypbbtj16u0b8abisxktj4g.png",
+      "reminders": ["失去能力"],
+      "other": "唤醒萨满，他可以选择四个不同类型的角色；不在场者由一名同类型玩家变成。"
+    },
+    {
+      "name": "黑骑士",
+      "en": "Dark Knight",
+      "team": "minion",
+      "ability": "每个夜晚*，你会得知当天死亡的外来者玩家并要猜测他的角色：如果猜中，会有一名玩家死亡。[+1外来者]",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/4/4b/i8i1elon43bkr8we2ima1fjeusvoaqs.png",
+      "reminders": ["死亡"],
+      "other": "唤醒黑骑士，指向当天死亡的外来者，让他猜测其角色；猜中则一名玩家死亡。"
+    },
+    {
+      "name": "逆渡",
+      "en": "Taob",
+      "team": "demon",
+      "ability": "每个夜晚*，你要选择一名其他存活玩家：他死亡。对调游戏胜负，即使你已死亡。如果白天没人被处决，善良阵营获胜。",
+      "icon": "icons/nlex_nidu.png",
+      "reminders": ["死亡"],
+      "other": "唤醒逆渡，让他选择一名其他存活玩家，该玩家死亡。"
+    },
+    {
+      "name": "涡流",
+      "en": "Vortox",
+      "team": "demon",
+      "ability": "每个夜晚*，你要选择一名玩家：他死亡。镇民玩家的能力都会产生错误信息。如果白天没人被处决，邪恶阵营获胜。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/7/78/Vortox.png",
+      "reminders": ["死亡"],
+      "other": "唤醒涡流，让他攻击一名玩家。"
+    },
+    {
+      "name": "圣洁之魂",
+      "en": "Spirit of Ivory",
+      "team": "fabled",
+      "ability": "游戏过程中邪恶玩家的总数最多能比初始设置多一名。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/9/9f/Spiritofivory.png",
+      "reminders": ["额外邪恶"]
+    },
+    {
+      "name": "橹人",
+      "id": "nlex_jiangren",
+      "en": "Oarsman",
+      "team": "fabled",
+      "ability": "游戏开始时，所有玩家得知一名善良玩家。若该玩家之后改变阵营，不公开通知。",
+      "icon": "icons/nlex_jiangren.png",
+      "reminders": ["善良玩家"]
+    }
+  ],
+  "night": {
+    "first": ["失忆者", "@info", "街头风琴手", "灵言师", "祖母", "刀客", "气球驾驶员", "巫女", "侍女"],
+    "other": ["失忆者", "化妆师", "帕克", "萨满", "僧侣", "街头风琴手", "灵言师", "涡流", "逆渡", "祖母", "黑骑士", "城镇公告员", "气球驾驶员", "公证人", "巫女", "灵媒", "侍女"]
+  },
+  "jinxes": [
+    ["公证人", "贞洁者", "如果贞洁者造成了死亡，公证人可以得知贞洁者与被处决玩家的阵营同异。"]
+  ]
+}

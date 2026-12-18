@@ -1,0 +1,216 @@
+{
+  "name": "天外来客",
+  "author": "过客",
+  "players": "7-15",
+  "out": "天外来客.json",
+  "prefix": "twlk",
+  "description": "非官方玩家自制剧本 · 支持7-15人",
+  "roles": [
+    {
+      "name": "炼金术士",
+      "en": "Alchemist",
+      "team": "townsfolk",
+      "ability": "你拥有一个爪牙角色的能力。当你使用能力时，说书人可能会要求你更换选择。[可以有复数炼金术士在场]",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/5b/Alchemist.png",
+      "remindersGlobal": ["是炼金术士"],
+      "first": "向炼金术士展示他获得的爪牙能力。"
+    },
+    {
+      "name": "疯子",
+      "en": "Lunatic",
+      "team": "outsider",
+      "ability": "你以为你是一个恶魔，但其实你不是。恶魔知道你是疯子以及你在每个夜晚选择了哪些玩家。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/8/89/Lunatic.png",
+      "remindersGlobal": ["是疯子", "被选择"],
+      "first": "让疯子像恶魔一样行动，然后告知恶魔谁是疯子以及他的选择。",
+      "other": "让疯子像恶魔一样行动，然后告知恶魔疯子的选择。"
+    },
+    {
+      "name": "月之子",
+      "en": "Moonchild",
+      "team": "outsider",
+      "ability": "当你得知你死亡时，你要公开选择一名存活的玩家。如果他是善良的，在当晚他会死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/7/7d/Moonchild.png",
+      "reminders": ["死亡"],
+      "other": "如果月之子今天选择了善良玩家：该玩家死亡。"
+    },
+    {
+      "name": "魔像",
+      "en": "Golem",
+      "team": "outsider",
+      "ability": "每局游戏你只能发起提名一次。当你发起提名时，如果被你提名的玩家不是恶魔，他死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/c/ce/Golem.png",
+      "reminders": ["无法提名"]
+    },
+    {
+      "name": "解谜大师",
+      "en": "Puzzlemaster",
+      "team": "outsider",
+      "ability": "一名玩家醉酒，即使你已死亡。每局游戏限一次，你可以猜测谁是那个醉酒的玩家，如果猜对了，你会得知谁是恶魔，但如果猜错了，你会得知错误的“谁是恶魔”信息。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/1b/Puzzlemaster.png",
+      "reminders": ["醉酒", "已猜测"]
+    },
+    {
+      "name": "落难少女",
+      "en": "Damsel",
+      "team": "outsider",
+      "ability": "所有爪牙都知道落难少女在场。每局游戏限一次，任意爪牙可以公开猜测你是落难少女，如果猜对，你的阵营落败。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/b/b6/Damsel.png",
+      "reminders": ["已被猜测"]
+    },
+    {
+      "name": "石像鬼",
+      "en": "Gargoyle",
+      "team": "outsider",
+      "ability": "当你首次被其他玩家提名时，他死亡。如果你杀死了邪恶玩家，你变成他的角色与阵营。",
+      "icon": "icons/twlk_shixianggui.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "史莱姆",
+      "en": "Slime",
+      "team": "outsider",
+      "ability": "你以为你是另一个外来者，但其实你不是。当你死亡时，与你邻近的两名善良镇民之一醉酒。",
+      "icon": "https://i.postimg.cc/j2TvSy7V/3-dnd.png",
+      "remindersGlobal": ["是史莱姆", "醉酒"]
+    },
+    {
+      "name": "食人魔",
+      "en": "Ogre",
+      "team": "outsider",
+      "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你转变为他的阵营，即使你已醉酒或中毒，但你不知道你转变后的阵营。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/c/c5/Ogre.png",
+      "reminders": ["朋友"],
+      "first": "食人魔选择除自己以外的一名玩家。"
+    },
+    {
+      "name": "海猫王",
+      "en": "Pirate Cat King",
+      "team": "outsider",
+      "ability": "死亡玩家可以上交投票标记成为寻宝人。审判日降临时，如果你已经死亡，所有寻宝人平分12枚投票标记。",
+      "icon": "icons/twlk_haimaowang.png",
+      "reminders": ["寻宝人"]
+    },
+    {
+      "name": "殉情者",
+      "en": "Loverbound",
+      "team": "outsider",
+      "ability": "在你的首个夜晚，你要选择一名其他玩家：你或他死亡之后，另一人随时可能死亡。",
+      "icon": "https://user-images.klutzbanana.com/m97ccgewdehusqmsww38bsgq.png",
+      "reminders": ["恋人", "死亡"],
+      "first": "殉情者选择一名其他玩家：放置“恋人”标记。"
+    },
+    {
+      "name": "黑帮律师",
+      "en": "Mob Lawyer",
+      "team": "outsider",
+      "ability": "每个夜晚，你会得知一名玩家：下个白天，如果你和他中有人被处决，另一人可能会替代其被处决。",
+      "icon": "icons/twlk_heibanglvshi.png",
+      "reminders": ["委托人"],
+      "first": "指向一名玩家：放置“委托人”标记。",
+      "other": "指向一名玩家：放置“委托人”标记。"
+    },
+    {
+      "name": "酒鬼",
+      "en": "Drunk",
+      "team": "outsider",
+      "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
+      "remindersGlobal": ["是酒鬼"]
+    },
+    {
+      "name": "稻草人",
+      "en": "Scarecrow",
+      "team": "outsider",
+      "ability": "你以为你是一个镇民角色，但其实你不是。如果你死亡，下次处决不会造成死亡。",
+      "icon": "icons/twlk_daocaoren.png",
+      "reminders": ["处决不死"],
+      "remindersGlobal": ["是稻草人"]
+    },
+    {
+      "name": "声控灯",
+      "en": "Sound-Activated Lamp",
+      "team": "outsider",
+      "ability": "你安静时可能死亡，说话时可能复活，即使你已死亡。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/4/42/mo5agsuvyopq0qo1bko2d6atl5a6us5.png"
+    },
+    {
+      "name": "呆瓜",
+      "en": "Klutz",
+      "team": "outsider",
+      "ability": "当你得知你死亡时，你要公开选择一名存活的玩家：如果他是邪恶的，你的阵营落败。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/f/f6/Klutz.png"
+    },
+    {
+      "name": "畸形秀演员",
+      "en": "Mutant",
+      "team": "outsider",
+      "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/58/Mutant.png"
+    },
+    {
+      "name": "隐士",
+      "en": "Hermit",
+      "team": "outsider",
+      "ability": "你拥有三个外来者角色的能力。当你拥有酒鬼的能力时，你不知道你的能力是什么。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png",
+      "reminders": ["1", "2", "3"]
+    },
+    {
+      "name": "科学怪人",
+      "en": "Boffin",
+      "team": "minion",
+      "ability": "恶魔拥有一个不在场的善良角色的能力，即使他醉酒或中毒。你和他都知道他获得了什么能力。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/f/f1/Boffin.png",
+      "first": "向科学怪人和恶魔展示恶魔获得的善良角色能力。"
+    },
+    {
+      "name": "狐妖",
+      "en": "Kitsune",
+      "team": "minion",
+      "ability": "每个夜晚*，你要选择一名玩家和一个外来者角色：如果该角色不在场，他变成该角色。如果他是该角色，他死亡。[-1或+1外来者]",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/a/a0/36d5xpvou1s1wro0qj6i9zarcv1pnc4.png",
+      "reminders": ["死亡"],
+      "other": "狐妖选择一名玩家和一个外来者角色。"
+    },
+    {
+      "name": "黑骑士",
+      "en": "Dark Knight",
+      "team": "minion",
+      "ability": "每个夜晚*，你会得知当天死亡的外来者玩家并要猜测他的角色：如果猜中，会有一名玩家死亡。[+1外来者]",
+      "icon": "icons/twlk_heiqishi.png",
+      "reminders": ["死亡"],
+      "other": "告知黑骑士今天死亡的外来者玩家，他猜测其角色：如果猜中，一名玩家死亡。"
+    },
+    {
+      "name": "克隆",
+      "en": "Clone",
+      "team": "minion",
+      "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，且你变成他的角色。",
+      "icon": "https://user-images.klutzbanana.com/pb08jt5nszp837m2k1mzyx67.png",
+      "reminders": ["死亡", "失去能力"],
+      "other": "如果克隆还未使用能力：他可以选择一名玩家。"
+    },
+    {
+      "name": "卡扎利",
+      "en": "Kazali",
+      "team": "demon",
+      "ability": "每个夜晚*，你要选择一名玩家：他死亡。[由你决定谁是什么爪牙，-或+任意数量外来者]",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/46/Kazali.png",
+      "reminders": ["死亡"],
+      "first": "卡扎利选择哪些玩家是什么爪牙。",
+      "other": "卡扎利选择一名玩家：该玩家死亡。"
+    }
+  ],
+  "night": {
+    "first": ["卡扎利", "疯子", "@info", "科学怪人", "炼金术士", "殉情者", "食人魔", "黑帮律师"],
+    "other": ["疯子", "狐妖", "克隆", "卡扎利", "黑骑士", "月之子", "黑帮律师"]
+  },
+  "jinxes": [
+    ["科学怪人", "落难少女", "科学怪人给予落难少女的能力时，所有善良玩家都知道“落难卡扎利”在场。每局游戏限一次，任意外来者可以公开猜测谁是卡扎利，如果猜对，卡扎利的阵营落败。"],
+    ["科学怪人", "酒鬼", "科学怪人给予酒鬼或稻草人的能力时，科学怪人和卡扎利会以为给予的是炼金术士的能力。"],
+    ["科学怪人", "稻草人", "科学怪人给予酒鬼或稻草人的能力时，科学怪人和卡扎利会以为给予的是炼金术士的能力。"],
+    ["科学怪人", "史莱姆", "科学怪人给予史莱姆的能力时，科学怪人和卡扎利会以为给予的是别的外来者的能力。"],
+    ["卡扎利", "疯子", "卡扎利知道疯子在首个夜晚决定的爪牙。"]
+  ]
+}

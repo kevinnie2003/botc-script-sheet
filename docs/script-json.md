@@ -1,5 +1,41 @@
 # 剧本 JSON 规范
 
+最终的 JSON 不用手写：写源文件 `script.src.json`，用 `python -m botc_sheet build` 生成。本页先说源文件，再说生成出来的格式。
+
+## 源文件 script.src.json
+
+| 字段 | 说明 |
+| --- | --- |
+| `name` `author` `players` | 剧本名、作者、支持人数（默认 7-15） |
+| `prefix` | 角色 id 前缀；不写就用剧本名的拼音 |
+| `out` | 输出文件名，默认 `<剧本名>.json` |
+| `rules_title` `rules` | 额外规则：`[{"name": "可省略", "text": "……"}]`，会写进 `_meta.description` 和 `sheet.json` |
+| `description` | 想完全自己写 `_meta.description` 时用 |
+| `roles` | 角色列表，见下 |
+| `night` | `{"first": [角色名…], "other": [角色名…]}`，按行动先后；首夜用 `"@info"` 标出爪牙/恶魔信息的位置 |
+| `jinxes` | `[[角色A, 角色B, 文字], …]` |
+
+每个角色：
+
+| 字段 | 说明 |
+| --- | --- |
+| `name` | 角色名（必填） |
+| `team` | `镇民 / 外来者 / 爪牙 / 恶魔 / 旅行者 / 传奇角色`，或对应英文 |
+| `ability` | 能力文本 |
+| `icon` | 图标：网址（原样保留），或本地图片路径（压成 128px / 64 色内嵌）。不写时找 `icons/<id>.png` |
+| `en` | 英文名，只用于剧本图片 |
+| `reminders` `remindersGlobal` | 提示标记 |
+| `first` `other` | 首夜 / 其他夜晚给说书人的提示语 |
+| `note` | 印在图上的补充说明（不进 JSON） |
+| `id` `setup` | 一般不用写：id 自动取 `前缀_拼音`，setup 看能力里有没有方括号 |
+| `official` | 官方角色的英文 id，配合 `--official roles.json` 从官方数据取全部字段 |
+
+角色也可以只写一个名字（字符串），表示“官方角色，全部照官方数据”。
+
+`python -m botc_sheet unbuild 剧本.json` 可以把现成的 JSON 转回源文件（内嵌图标会导出到 `icons/`）。
+
+## 生成的 JSON
+
 多数魔典 / 说书人工具都接受这种“自定义剧本”格式：一个数组，第一项是 `_meta`，其后每个角色一项。
 
 ```json

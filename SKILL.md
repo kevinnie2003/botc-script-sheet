@@ -41,17 +41,48 @@ python -m botc_sheet fonts          # 下载开源字体到 ./fonts
 
 ## 2. 写剧本 JSON
 
-JSON 是一个数组，第一项是 `_meta`，后面每个角色一项。完整字段说明见 [docs/script-json.md](docs/script-json.md)，要点：
+不要手写最终的 JSON。写一份**源文件** `script.src.json`（只写需要人决定的内容），再用 `build` 生成：
 
-- `id` 加剧本前缀（如 `sydz_lieshou`），避免和工具内置角色撞车；`edition: "custom"`。
-- `team`：`townsfolk / outsider / minion / demon / traveler / fabled`。
-- `firstNight / otherNight`：0 = 不行动；数字越小越早。本工作流的约定：首夜在爪牙/恶魔信息**之前**行动的用小于 100 的数（如 3.1、3.2），之后的从 3100 起；其他夜晚用 10、20、30…
+```json
+{
+  "name": "死有对证", "author": "过客", "prefix": "sydz", "players": "7-15",
+  "rules_title": "额外规则",
+  "rules": [{"text": "为了确保审判日降临，……"}],
+  "roles": [
+    {"name": "猎手", "en": "Slayer", "team": "镇民",
+     "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
+     "icon": "https://……/Slayer.png", "reminders": ["失去能力"]},
+    {"name": "上膛左轮", "en": "Loaded Revolver", "team": "恶魔",
+     "ability": "每个夜晚*，你要选择一项：……", "icon": "icons/sydz_shangtangzuolun.png",
+     "other": "上膛左轮选择一项。……"}
+  ],
+  "night": {"first": ["@info", "斯芬克斯", "刀客"], "other": ["约翰提托", "斯芬克斯", "曲作家"]},
+  "jinxes": [["浪人", "上膛左轮", "相克规则文字"]]
+}
+```
+
+```bash
+python -m botc_sheet build script.src.json
+```
+
+`build` 会自动完成：
+
+- **id**：`前缀_拼音`（`sydz_lieshou`），避免和工具内置角色撞车；`edition: "custom"`。
+- **夜晚顺序**：`night` 里按行动先后写角色名即可，自动换成数字。首夜用 `"@info"` 标出爪牙/恶魔信息的位置，在它前面的角色会排在信息之前。
+- **图标**：`icon` 是网址就原样保留；是本地图片就**压成 128px / 64 色内嵌**，保证文件够小（有的魔典工具会忽略过大的图标）。没写 `icon` 时会找 `icons/<id>.png`。
+- **setup**：能力里有方括号就是 `true`。
+- **_meta**：名称、作者、描述（含额外规则）；重新生成时保留已有的 logo。
+- **相克**：写成 `[角色A, 角色B, 文字]`，挂在 A 上。相克规则不是额外规则，两者不要混。
+- 同目录有 `sheet.json` 时，同步其中的英文名、额外规则、补充说明（角色的 `"note"`）。
+- 最后打印人数、两晚的行动顺序和发现的问题——**把行动顺序念给作者确认**。
+
+官方角色可以只写名字：`"roles": ["洗衣妇", "共情者", …]`，再用 `--official roles.json` 指向一份官方角色数据（townsquare 格式），能力、标记、提示语都从里面取，保证是官方原文。源文件里写了的字段优先，所以“改过能力的官方角色”只需补一个 `ability`。
+
+其他要点：
+
 - `reminders`：官方角色沿用官方标记，不要自己发明；原创角色按需要加。
-- 相克规则写在其中一个角色的 `jinxes: [{"id": 另一角色id, "reason": "…"}]`。相克规则不是额外规则，两者不要混。
-- 额外规则（私货）写进 `_meta.description`，同时写进 `sheet.json` 的 `rules`。
-- `image`：官方角色用图标链接；没有现成图标的角色先留空，第 3 步补。
-
-写完跑一遍检查，把夜晚顺序念给作者确认：
+- 已有成品 JSON 想改：`python -m botc_sheet unbuild 剧本.json` 转回源文件，改完再 `build`。
+- 完整字段见 [docs/script-json.md](docs/script-json.md)。
 
 ```bash
 python -m botc_sheet init 剧本.json            # 生成 sheet.json 初稿（经典风格）
@@ -64,12 +95,12 @@ python -m botc_sheet check sheet.json          # 人数、夜晚顺序、缺图�
 
 ```bash
 python -m botc_sheet split-icons 拼图.png --grid 2x2 --names id1,id2,id3,id4 -o icons
-python -m botc_sheet embed-icons 剧本.json --icons icons     # 以 128px/64 色内嵌进 JSON
+python -m botc_sheet build script.src.json                   # 重新生成，自动压缩并内嵌 icons/<id>.png
 ```
 
 `icons/<角色id>.png` 存在时，排版会优先用它（高清），JSON 里放的是压小的版本。
 
-**JSON 要小。** 有的魔典工具会忽略过大的图标或拒绝过大的文件。内嵌图标一律 128px、64 色；已经偏大的文件用 `python -m botc_sheet shrink 剧本.json` 压一遍。
+**JSON 要小。** 有的魔典工具会忽略过大的图标或拒绝过大的文件。`build` 生成的内嵌图标一律 128px、64 色；别处拿来的偏大的 JSON 用 `python -m botc_sheet shrink 剧本.json` 压一遍。
 
 ## 4. 背景
 

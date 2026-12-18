@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from . import background, fonts, icons, render, title
+from . import background, build, fonts, icons, render, title
 
 
 def cmd_render(a):
@@ -187,9 +187,25 @@ def cmd_embed(a):
     print(f"已内嵌 {n} 个图标，文件 {os.path.getsize(a.script) / 1024:.0f} KB")
 
 
+def cmd_build(a):
+    build.build(a.source, a.out, a.official, a.px, a.colors, not a.no_sheet)
+
+
+def cmd_unbuild(a):
+    build.unbuild(a.script, a.out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m botc_sheet", description="血染钟楼剧本图片排版工具")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("build", help="由源文件 script.src.json 生成剧本 JSON（自动编号、排夜晚顺序、压缩并内嵌图标）")
+    p.add_argument("source"); p.add_argument("-o", "--out")
+    p.add_argument("--official", help="官方角色数据（townsquare 格式的 roles.json），用来补全只写了名字的官方角色")
+    p.add_argument("--px", type=int, default=128); p.add_argument("--colors", type=int, default=64)
+    p.add_argument("--no-sheet", action="store_true", help="不要同步更新同目录的 sheet.json")
+    p.set_defaults(fn=cmd_build)
+    p = sub.add_parser("unbuild", help="把现成的剧本 JSON 转回源文件 script.src.json")
+    p.add_argument("script"); p.add_argument("-o", "--out"); p.set_defaults(fn=cmd_unbuild)
     p = sub.add_parser("render", help="按 sheet.json 生成剧本图片")
     p.add_argument("config"); p.add_argument("-o", "--out"); p.add_argument("--scale", type=int)
     p.add_argument("--debug", action="store_true", help="画出各布局区域的边框，用来对位")

@@ -18,7 +18,7 @@
 
 ## 流程
 
-1. **核对角色文本**，写出剧本 JSON
+1. **核对角色文本**，写源文件 `script.src.json`，`build` 生成剧本 JSON（图标自动压缩内嵌）
 2. 缺图标的角色：用 [prompts/icons.md](prompts/icons.md) 让图像模型画，`split-icons` 切图
 3. 背景：用 [prompts/background.md](prompts/background.md) 生成模板，或直接用经典风格
 4. `init` → `render --debug` 对位 → `render` 出图
@@ -39,6 +39,9 @@ python -m botc_sheet fonts                # 下载开源字体到 ./fonts（约 
 ## 用法
 
 ```bash
+# 做 JSON：写一份源文件（角色、能力、图标、夜晚顺序、相克），其余自动生成
+python -m botc_sheet build script.src.json          # 示例见 examples/*/script.src.json
+
 # 经典风格：有剧本 JSON 就能出图
 python -m botc_sheet init 我的剧本.json
 python -m botc_sheet render sheet.json
@@ -54,6 +57,8 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 
 | 命令 | 作用 |
 | --- | --- |
+| `build` | 由源文件 `script.src.json` 生成剧本 JSON：自动编 id、排夜晚顺序、压缩并内嵌图标 |
+| `unbuild` | 把现成的剧本 JSON 转回源文件，方便修改 |
 | `init` | 根据剧本 JSON（和模板图）生成 `sheet.json` 初稿 |
 | `check` | 检查人数、夜晚顺序、缺图标、相克指向、文件大小 |
 | `render` | 出图；`--debug` 画出布局框 |
@@ -82,7 +87,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 | 逆流而下 | `examples/niliuerxia` | 图片模板（海浪）`sheet.json`；经典风格 `sheet-classic.json` |
 | 血染阿瓦隆 | `examples/xueranawalong` | 图片模板（王宫），私货规则纸条；角色名后标注原型角色 |
 
-每个目录里有剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。
+每个目录里有源文件 `script.src.json`、剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。
 
 `extras/json-from-sheet-image/` 是另一个方向的流程：拿到一张现成的剧本图片，照着它写出 JSON。
 

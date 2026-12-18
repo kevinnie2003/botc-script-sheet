@@ -192,7 +192,7 @@ def cmd_build(a):
 
 
 def cmd_unbuild(a):
-    build.unbuild(a.script, a.out)
+    build.unbuild(a.script, a.out, keep_numbers=a.keep_numbers)
 
 
 def main(argv=None):
@@ -205,7 +205,9 @@ def main(argv=None):
     p.add_argument("--no-sheet", action="store_true", help="不要同步更新同目录的 sheet.json")
     p.set_defaults(fn=cmd_build)
     p = sub.add_parser("unbuild", help="把现成的剧本 JSON 转回源文件 script.src.json")
-    p.add_argument("script"); p.add_argument("-o", "--out"); p.set_defaults(fn=cmd_unbuild)
+    p.add_argument("script"); p.add_argument("-o", "--out")
+    p.add_argument("--keep-numbers", action="store_true", help="把原来的夜晚编号写进源文件，重新生成时尽量沿用")
+    p.set_defaults(fn=cmd_unbuild)
     p = sub.add_parser("render", help="按 sheet.json 生成剧本图片")
     p.add_argument("config"); p.add_argument("-o", "--out"); p.add_argument("--scale", type=int)
     p.add_argument("--debug", action="store_true", help="画出各布局区域的边框，用来对位")

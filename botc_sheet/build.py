@@ -24,6 +24,45 @@ INFO, MINION_INFO, DEMON_INFO = "@info", "爪牙信息", "恶魔信息"
 JINX_TEAM = "a jinxed"    # 相克规则单独成条时的 team（集石格式，多数中文魔典工具认这个）
 
 
+def _spread(names, anchors, lo, hi, step):
+    """Numbers for `names` (already in the wanted order) inside the open range (lo, hi).
+    Roles with a usual number (`anchors`, from official data or the library) keep it when that
+    agrees with the order; the others are spaced evenly between their neighbours."""
+    keep = {}                                        # 最长的一串“编号本来就递增”的角色，保留原编号
+    best = []
+    seqs = []
+    for i, n in enumerate(names):
+        a = anchors.get(n)
+        if a is None or not (lo < a < (hi if hi is not None else float("inf"))):
+            seqs.append([])
+            continue
+        prev = max((seqs[j] for j in range(i) if seqs[j] and anchors[names[seqs[j][-1]]] < a), key=len, default=[])
+        seqs.append(prev + [i])
+        if len(seqs[-1]) > len(best):
+            best = seqs[-1]
+    for i in best:
+        keep[i] = anchors[names[i]]
+    out, i = {}, 0
+    while i < len(names):
+        if i in keep:
+            out[names[i]] = keep[i]
+            i += 1
+            continue
+        j = i
+        while j < len(names) and j not in keep:
+            j += 1
+        left = keep[i - 1] if i - 1 in keep else (out[names[i - 1]] if i else lo)
+        right = keep[j] if j < len(names) else hi
+        n = j - i
+        gap = (right - left) / (n + 1) if right is not None else step
+        gap = min(gap, step) if right is None or gap > step else gap
+        for k in range(n):
+            v = left + gap * (k + 1)
+            out[names[i + k]] = round(v) if gap >= 1 and float(left).is_integer() else round(v, 3)
+        i = j
+    return out
+
+
 def slug(name):
     """猎手 -> lieshou（没装 pypinyin 时返回 None，由调用方改用序号）。"""
     try:
@@ -114,12 +153,13 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
         }
         role["_en"] = s.get("en") or (ref["id"].replace("_", " ").title() if ref else "")
         role["_note"] = s.get("note", "")
-        role["_ref_first"], role["_ref_other"] = (ref or {}).get("firstNight", 0), (ref or {}).get("otherNight", 0)
+        role["_ref_first"] = s.get("firstNight") or (ref or {}).get("firstNight", 0) or 0
+        role["_ref_other"] = s.get("otherNight") or (ref or {}).get("otherNight", 0) or 0
         roles.append(role)
         by_name[rname] = role
 
     # ---- 夜晚顺序：源文件里是名字列表，这里换成数字
-    # 编号和 botc-storyteller 一致：爪牙信息在 2000、恶魔信息在 3000，角色按先后排在它们前后（1010… / 2010… / 3010…），其他夜晚 100、200…
+    # 没有惯用编号可参考时：爪牙信息在 2000、恶魔信息在 3000，角色按先后排在它们前后（1010… / 2010… / 3010…），其他夜晚 100、200…
     night = dict(src.get("night") or {})
     for which in ("first", "other"):                 # 也认顶层的 first / other
         if which in src and which not in night:
@@ -134,26 +174,44 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
             custom = [r["name"] for r in roles if not r[f"_ref_{which}"] and r[f"{key}Reminder"]]
             if custom:
                 problems.append(f"没写 night.{which}，这些带夜晚提示语的角色没排进顺序：{'、'.join(custom)}")
-        has_info = any(x in order for x in (INFO, MINION_INFO, DEMON_INFO))
-        at = 1000 if has_info else 3000              # 首夜没标信息位置的，都算在信息之后
-        seen = set()
+        # 有惯用编号的角色（官方数据里的，或源文件里直接写了 firstNight / otherNight 的）尽量保留原编号，
+        # 这样和剧本库里其他剧本的编号是同一套；没有的排在前后两个之间
+        anchors = {r["name"]: r[f"_ref_{which}"] for r in roles if r[f"_ref_{which}"] > 0}
+        valid, seen = [], set()
         for item in order:
-            if which == "first" and item in (INFO, MINION_INFO, DEMON_INFO):
-                at = 2000 if item == MINION_INFO else 3000
+            if item in (INFO, MINION_INFO, DEMON_INFO):
+                if which == "first":
+                    valid.append(item)
                 continue
-            r = by_name.get(item)
-            if not r:
+            if item not in by_name:
                 problems.append(f"night.{which} 里的“{item}”不是本剧本的角色")
-                continue
-            if item in seen:
+            elif item in seen:
                 problems.append(f"night.{which} 里“{item}”出现了两次")
-                continue
-            seen.add(item)
-            if which == "first":
-                at += 10
-                r[key] = at
             else:
-                r[key] = len(seen) * 100
+                seen.add(item)
+                valid.append(item)
+        if which == "other":
+            vals = sorted(anchors[n] for n in valid if n in anchors)
+            small = bool(vals) and vals[len(vals) // 2] <= 200
+            numbers = _spread(valid, anchors, 0, None, 1 if small else 100)
+        else:
+            vals = sorted(anchors[n] for n in valid if n in anchors)
+            small = bool(vals) and vals[len(vals) // 2] <= 200      # 一两位数那套编号：信息在 4.5、7.5
+            mi, di = (4.5, 7.5) if small else (2000, 3000)
+            has_info = any(x in valid for x in (INFO, MINION_INFO, DEMON_INFO))
+            segs, cur = {0: [], 1: [], 2: []}, 0 if has_info else 2    # 没标信息位置的，都算在信息之后
+            for item in valid:
+                if item == MINION_INFO:
+                    cur = 1
+                elif item in (INFO, DEMON_INFO):
+                    cur = 2
+                else:
+                    segs[cur].append(item)
+            step = 1 if small else 10
+            numbers = {**_spread(segs[0], anchors, (0 if small else 1000), mi, step), **_spread(segs[1], anchors, mi, di, step),
+                       **_spread(segs[2], anchors, di, None, step)}
+        for n, v in numbers.items():
+            by_name[n][key] = v
         if which == "first":
             for r in roles:
                 if r[key] and r["ability"].startswith("每个夜晚*") and "首个夜晚" not in r["ability"] and "[" not in r["ability"]:
@@ -231,7 +289,9 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
         acting = sorted((r for r in roles if r[key]), key=lambda r: r[key])
         names = [r["name"] for r in acting]
         if which == "first":
-            k1, k2 = sum(1 for r in acting if r[key] < 2000), sum(1 for r in acting if r[key] < 3000)
+            from .render import info_positions
+            mi, di = info_positions(meta, roles)
+            k1, k2 = sum(1 for r in acting if r[key] < mi), sum(1 for r in acting if r[key] < di)
             names = names[:k1] + [MINION_INFO] + names[k1:k2] + [DEMON_INFO] + names[k2:]
         print(f"{label}：" + " → ".join(names), file=sys.stderr)
     if size > 150_000:
@@ -241,7 +301,7 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
     return out, problems
 
 
-def unbuild(script_path, out=None, sheet=None, icons_dir="icons"):
+def unbuild(script_path, out=None, sheet=None, icons_dir="icons", keep_numbers=False):
     """Turn an existing script JSON back into a source file (embedded icons go to icons/<id>.png)."""
     base = os.path.dirname(os.path.abspath(script_path))
     data = json.load(open(script_path, encoding="utf-8"))
@@ -291,6 +351,10 @@ def unbuild(script_path, out=None, sheet=None, icons_dir="icons"):
             s["first"] = r["firstNightReminder"]
         if r.get("otherNightReminder"):
             s["other"] = r["otherNightReminder"]
+        if keep_numbers:                             # 保留原来的夜晚编号，重新生成时尽量沿用
+            for k in ("firstNight", "otherNight"):
+                if r.get(k):
+                    s[k] = r[k]
         if cfg.get("notes", {}).get(r["id"]):
             s["note"] = cfg["notes"][r["id"]]
         out_roles.append(s)

@@ -1,0 +1,158 @@
+{
+  "script": "逆流而下.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "image",
+    "file": "bg.png",
+    "recolor": {
+      "rects": [
+        [
+          84,
+          196,
+          856,
+          1312
+        ]
+      ],
+      "target": "#ECE3D0"
+    }
+  },
+  "size": [
+    1024,
+    1536
+  ],
+  "layout": {
+    "main": [
+      104,
+      240,
+      816,
+      1196
+    ],
+    "left": [
+      12,
+      230,
+      68,
+      1064
+    ],
+    "right": [
+      944,
+      230,
+      68,
+      1064
+    ],
+    "title": [
+      510,
+      112,
+      620,
+      186
+    ],
+    "byline": [
+      856,
+      184
+    ],
+    "footer": [
+      512,
+      1495
+    ]
+  },
+  "title": {
+    "style": "gradient",
+    "font": "kaisei",
+    "schemes": [
+      "D",
+      "D",
+      "N",
+      "B"
+    ],
+    "sizes": [
+      1.25,
+      1.2,
+      0.62,
+      1.38
+    ],
+    "rots": [
+      -4,
+      3,
+      0,
+      2
+    ],
+    "dys": [
+      0,
+      8,
+      40,
+      -10
+    ],
+    "spacing": -12,
+    "bold": 0.03,
+    "inline": 0.045,
+    "drips": false,
+    "rough": 3
+  },
+  "sections": [
+    [
+      "townsfolk"
+    ],
+    [
+      "outsider"
+    ],
+    [
+      "minion"
+    ],
+    [
+      "demon"
+    ],
+    [
+      {
+        "title": "传奇角色·说书人",
+        "kind": "fabled",
+        "roles": [
+          "nlex_shengjiezhihun"
+        ]
+      },
+      {
+        "title": "奇遇角色",
+        "kind": "loric",
+        "roles": [
+          "nlex_jiangren"
+        ]
+      }
+    ]
+  ],
+  "style": {
+    "mark": "",
+    "token": "plain",
+    "byline_px": 15
+  },
+  "english": {
+    "nlex_zumu": "Grandmother",
+    "nlex_zhenjiezhe": "Virgin",
+    "nlex_wunv": "Miko",
+    "nlex_boxuezhe": "Savant",
+    "nlex_qiqiujiashiyuan": "Balloonist",
+    "nlex_qiaozhongren": "Bellringer",
+    "nlex_gongzhengren": "Notary",
+    "nlex_lingmei": "Medium",
+    "nlex_daoke": "Swordman",
+    "nlex_shiyizhe": "Amnesiac",
+    "nlex_shinv": "Chambermaid",
+    "nlex_sengl": "Monk",
+    "nlex_chengzhengonggaoyuan": "Town Crier",
+    "nlex_jiugui": "Drunk",
+    "nlex_kuangrezhe": "Zealot",
+    "nlex_huazhuangshi": "Visagiste",
+    "nlex_haimaowang": "Pirate Cat King",
+    "nlex_lingyanshi": "Mezepheles",
+    "nlex_jietoufengqinshou": "Organ Grinder",
+    "nlex_pake": "Puck",
+    "nlex_saman": "Shaman",
+    "nlex_heiqishi": "Dark Knight",
+    "nlex_nidu": "Taob",
+    "nlex_woliu": "Vortox",
+    "nlex_shengjiezhihun": "Spirit of Ivory",
+    "nlex_jiangren": "Oarsman"
+  },
+  "footer": [
+    "* 代表非首个夜晚　·　非官方混编剧本",
+    "非官方玩家创作 · 原版图标来自官方游戏及提供的奥德赛图鉴"
+  ]
+}

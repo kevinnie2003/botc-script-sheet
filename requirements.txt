@@ -1,0 +1,5 @@
+pillow>=10
+fonttools>=4.40
+opencv-python-headless>=4.8
+numpy
+playwright>=1.40

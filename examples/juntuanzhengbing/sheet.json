@@ -1,0 +1,130 @@
+{
+  "script": "军团征兵.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "image",
+    "file": "bg.png",
+    "recolor": {
+      "rects": [
+        [
+          104,
+          246,
+          814,
+          1062
+        ],
+        [
+          596,
+          76,
+          408,
+          172
+        ]
+      ],
+      "target": "#ECE3D0"
+    }
+  },
+  "size": [
+    1024,
+    1536
+  ],
+  "layout": {
+    "main": [
+      134,
+      268,
+      756,
+      1026
+    ],
+    "left": [
+      22,
+      280,
+      80,
+      992
+    ],
+    "right": [
+      922,
+      280,
+      80,
+      992
+    ],
+    "title": [
+      318,
+      136,
+      420,
+      156
+    ],
+    "byline": [
+      328,
+      214
+    ],
+    "note": [
+      622,
+      118,
+      318,
+      92,
+      -4
+    ],
+    "footer": [
+      510,
+      1352
+    ]
+  },
+  "title": {
+    "style": "gradient",
+    "font": "serif",
+    "scheme": "K",
+    "schemes": {
+      "0": "R",
+      "1": "R"
+    },
+    "jitter": 0,
+    "sizes": [
+      1.13,
+      1.13,
+      1,
+      1
+    ],
+    "rough": 3
+  },
+  "rules": [
+    {
+      "name": "军团即成",
+      "text": "邪恶玩家人数大于等于善良玩家时，如果无善良玩家投票，投票无效，夜晚的死亡改由说书人决定。"
+    },
+    {
+      "name": "黎明一线",
+      "text": "死去的玩家拥有一次死亡提名权。"
+    }
+  ],
+  "notes": {
+    "jtzb_wanou": "新的玩偶会变成邪恶阵营。"
+  },
+  "english": {
+    "jtzb_zumu": "Grandmother",
+    "jtzb_gongqingzhe": "Empath",
+    "jtzb_cunfu": "Village Idiot",
+    "jtzb_boxuezhe": "Savant",
+    "jtzb_zhexuejia": "Philosopher",
+    "jtzb_wusheren": "Snake Charmer",
+    "jtzb_chaoganzhe": "Sensate",
+    "jtzb_huajia": "Painter",
+    "jtzb_renzhe": "Ninja",
+    "jtzb_yinyangshi": "Onmyoji",
+    "jtzb_shiyizhe": "Amnesiac",
+    "jtzb_shenyuzhe": "Oracle",
+    "jtzb_wuseng": "MarMonk",
+    "jtzb_diyuqizi": "Hell's Outcast",
+    "jtzb_lansiluote": "Lancelot",
+    "jtzb_shirenmo": "Ogre",
+    "jtzb_shuangmianren": "Two-Face",
+    "jtzb_lingyanshi": "Mezepheles",
+    "jtzb_wanou": "Doll",
+    "jtzb_mafengzhuru": "Leper Gnome",
+    "jtzb_chuixiaozhe": "Xiao Piper",
+    "jtzb_longjuan": "Tornado",
+    "jtzb_bujingzhihun": "Unholy Spirit"
+  },
+  "footer": [
+    "* 代表非首个夜晚",
+    "非官方玩家自制剧本"
+  ]
+}

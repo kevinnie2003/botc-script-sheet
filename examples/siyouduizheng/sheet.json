@@ -1,0 +1,109 @@
+{
+  "script": "死有对证.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "image",
+    "file": "bg.png",
+    "recolor": {
+      "rects": [
+        [
+          106,
+          238,
+          810,
+          1082
+        ],
+        [
+          606,
+          76,
+          388,
+          160
+        ]
+      ],
+      "target": "#ECE3D0"
+    }
+  },
+  "size": [
+    1024,
+    1536
+  ],
+  "layout": {
+    "main": [
+      134,
+      258,
+      756,
+      1042
+    ],
+    "left": [
+      22,
+      266,
+      80,
+      1016
+    ],
+    "right": [
+      922,
+      266,
+      80,
+      1016
+    ],
+    "title": [
+      326,
+      124,
+      400,
+      168
+    ],
+    "byline": [
+      328,
+      208
+    ],
+    "note": [
+      650,
+      106,
+      296,
+      100,
+      -3
+    ],
+    "footer": [
+      510,
+      1357
+    ]
+  },
+  "title": {
+    "style": "cards",
+    "font": "huangyou"
+  },
+  "rules_title": "额外规则",
+  "rules": [
+    {
+      "text": "为了确保审判日降临，说书人可以在最后一晚保护一些死亡，随后告知保护的死亡有哪些。"
+    }
+  ],
+  "english": {
+    "sydz_lieshou": "Slayer",
+    "sydz_youxia": "Ranger",
+    "sydz_daoke": "Swordman",
+    "sydz_langren": "Ronin",
+    "sydz_zaoyaozhe": "Gossip",
+    "sydz_dutu": "Gambler",
+    "sydz_zhenjiezhe": "Virgin",
+    "sydz_banrenma": "Centaur",
+    "sydz_nvwushen": "Valkyrie",
+    "sydz_jiaoshou": "Professor",
+    "sydz_yueguangqishi": "Lunar Knight",
+    "sydz_liemoren": "Witcher",
+    "sydz_yuehantituo": "John Titor",
+    "sydz_moxiang": "Golem",
+    "sydz_jiugui": "Drunk",
+    "sydz_yinshi": "Hermit",
+    "sydz_daigua": "Klutz",
+    "sydz_quzuojia": "Composer",
+    "sydz_gebulin": "Goblin",
+    "sydz_sifenkesi": "Sphinx",
+    "sydz_cike": "Assassin",
+    "sydz_shangtangzuolun": "Loaded Revolver"
+  },
+  "footer": [
+    "* 代表非首个夜晚",
+    "非官方玩家自制剧本"
+  ]
+}

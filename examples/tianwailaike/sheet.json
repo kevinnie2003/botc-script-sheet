@@ -1,0 +1,97 @@
+{
+  "script": "天外来客.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "image",
+    "file": "bg.png",
+    "recolor": {
+      "rects": [
+        [
+          98,
+          224,
+          830,
+          1080
+        ]
+      ],
+      "target": "#ECE3D0"
+    }
+  },
+  "size": [
+    1024,
+    1536
+  ],
+  "crop": [
+    56,
+    1412
+  ],
+  "layout": {
+    "main": [
+      124,
+      250,
+      780,
+      1034
+    ],
+    "left": [
+      22,
+      262,
+      74,
+      1016
+    ],
+    "right": [
+      930,
+      262,
+      74,
+      1016
+    ],
+    "title": [
+      500,
+      152,
+      300,
+      132
+    ],
+    "byline": [
+      826,
+      153
+    ],
+    "footer": [
+      512,
+      1353
+    ]
+  },
+  "title": {
+    "style": "gradient",
+    "font": "huangyou",
+    "scheme": "E",
+    "drips": false
+  },
+  "english": {
+    "twlk_lianjinshushi": "Alchemist",
+    "twlk_fengzi": "Lunatic",
+    "twlk_yuezhizi": "Moonchild",
+    "twlk_moxiang": "Golem",
+    "twlk_jiemidashi": "Puzzlemaster",
+    "twlk_luonanshaonv": "Damsel",
+    "twlk_shixianggui": "Gargoyle",
+    "twlk_shilaimu": "Slime",
+    "twlk_shirenmo": "Ogre",
+    "twlk_haimaowang": "Pirate Cat King",
+    "twlk_xunqingzhe": "Loverbound",
+    "twlk_heibanglvshi": "Mob Lawyer",
+    "twlk_jiugui": "Drunk",
+    "twlk_daocaoren": "Scarecrow",
+    "twlk_shengkongdeng": "Sound-Activated Lamp",
+    "twlk_daigua": "Klutz",
+    "twlk_jixingxiuyanyuan": "Mutant",
+    "twlk_yinshi": "Hermit",
+    "twlk_kexueguairen": "Boffin",
+    "twlk_huyao": "Kitsune",
+    "twlk_heiqishi": "Dark Knight",
+    "twlk_kelong": "Clone",
+    "twlk_kazhali": "Kazali"
+  },
+  "footer": [
+    "* 代表非首个夜晚",
+    "非官方玩家自制剧本"
+  ]
+}

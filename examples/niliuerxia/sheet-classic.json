@@ -1,0 +1,81 @@
+{
+  "script": "逆流而下.json",
+  "out": "sheet-classic.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "classic",
+    "theme": "navy"
+  },
+  "title": {
+    "style": "gradient",
+    "font": "mashan",
+    "scheme": "P",
+    "size": 190,
+    "drips": false,
+    "spacing": 18
+  },
+  "sections": [
+    [
+      "townsfolk"
+    ],
+    [
+      "outsider"
+    ],
+    [
+      "minion"
+    ],
+    [
+      "demon"
+    ],
+    [
+      {
+        "title": "传奇角色·说书人",
+        "kind": "fabled",
+        "roles": [
+          "nlex_shengjiezhihun"
+        ]
+      },
+      {
+        "title": "奇遇角色",
+        "kind": "loric",
+        "roles": [
+          "nlex_jiangren"
+        ]
+      }
+    ]
+  ],
+  "english": {
+    "nlex_zumu": "Grandmother",
+    "nlex_zhenjiezhe": "Virgin",
+    "nlex_wunv": "Miko",
+    "nlex_boxuezhe": "Savant",
+    "nlex_qiqiujiashiyuan": "Balloonist",
+    "nlex_qiaozhongren": "Bellringer",
+    "nlex_gongzhengren": "Notary",
+    "nlex_lingmei": "Medium",
+    "nlex_daoke": "Swordman",
+    "nlex_shiyizhe": "Amnesiac",
+    "nlex_shinv": "Chambermaid",
+    "nlex_sengl": "Monk",
+    "nlex_chengzhengonggaoyuan": "Town Crier",
+    "nlex_jiugui": "Drunk",
+    "nlex_kuangrezhe": "Zealot",
+    "nlex_huazhuangshi": "Visagiste",
+    "nlex_haimaowang": "Pirate Cat King",
+    "nlex_lingyanshi": "Mezepheles",
+    "nlex_jietoufengqinshou": "Organ Grinder",
+    "nlex_pake": "Puck",
+    "nlex_saman": "Shaman",
+    "nlex_heiqishi": "Dark Knight",
+    "nlex_nidu": "Taob",
+    "nlex_woliu": "Vortox",
+    "nlex_shengjiezhihun": "Spirit of Ivory",
+    "nlex_jiangren": "Oarsman"
+  },
+  "rules_title": "",
+  "rules": [],
+  "footer": [
+    "* 代表非首个夜晚　·　非官方混编剧本",
+    "非官方玩家创作 · 原版图标来自官方游戏及提供的奥德赛图鉴"
+  ]
+}

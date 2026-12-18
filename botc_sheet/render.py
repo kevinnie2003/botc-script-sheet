@@ -78,11 +78,61 @@ def _p(cfg, rel):
     return rel if os.path.isabs(rel) else os.path.join(cfg["_dir"], rel)
 
 
+def split_script(data):
+    """Script JSON → (meta, roles, rules).
+
+    Jinxes come in two shapes and both end up on the first role's `jinxes` list:
+    the official `jinxes: [{id, reason}]` field, and separate entries whose team is
+    "a jinxed" and whose name is "角色A & 角色B" (the 集石 format).  Entries that are not
+    about two roles of this script, and `_meta.status / state / bootlegger`, are house rules."""
+    meta = next((r for r in data if isinstance(r, dict) and r.get("id") == "_meta"), {})
+    items = [r for r in data if isinstance(r, dict) and r.get("id") != "_meta" and r.get("name")]
+    is_jinx = lambda r: "jinx" in str(r.get("team", "")).lower() or "_meta" in str(r.get("id", ""))   # noqa: E731
+    roles = [dict(r, jinxes=list(r.get("jinxes") or []), team="traveler" if r.get("team") == "traveller" else r.get("team"))
+             for r in items if not is_jinx(r)]
+    by_name = {r["name"]: r for r in roles}
+    rules = []
+    for key in ("status", "state"):
+        for x in meta.get(key) or []:
+            if isinstance(x, dict):
+                text = x.get("skill") or x.get("stateDescription") or x.get("stateDesc") or ""
+                if text:
+                    rules.append({"name": x.get("name") or x.get("stateName") or "", "text": re.sub(r"<br\s*/?>", "\n", text).strip()})
+    rules += [{"text": x} for x in meta.get("bootlegger") or [] if isinstance(x, str) and x.strip()]
+    for j in (r for r in items if is_jinx(r)):
+        text = j.get("ability") or ""
+        pair = [p.strip() for p in re.split(r"\s*[&＆]\s*", j["name"])]
+        if len(pair) == 2 and all(p in by_name for p in pair):
+            a, b = by_name[pair[0]], by_name[pair[1]]
+            known = [(x["id"], x.get("reason")) for x in a["jinxes"]] + [(a["id"], x.get("reason")) for x in b["jinxes"] if x["id"] == a["id"]]
+            if (b["id"], text) not in known and not any(i == b["id"] for i, _ in known):
+                a["jinxes"].append({"id": b["id"], "reason": text})
+        elif text:
+            name = re.sub(r"^特殊规则[:：]\s*", "", j["name"])
+            rules.append({"name": name, "text": text})
+    return meta, roles, rules
+
+
 def load_script(cfg):
     data = json.load(open(_p(cfg, cfg["script"]), encoding="utf-8"))
-    meta = next((r for r in data if isinstance(r, dict) and r.get("id") == "_meta"), {})
-    roles = [r for r in data if isinstance(r, dict) and r.get("id") != "_meta" and r.get("name")]
+    meta, roles, rules = split_script(data)
+    cfg["_meta_rules"] = rules
+    cfg["_meta"] = meta
     return meta, roles
+
+
+def info_positions(meta, roles, cfg=None):
+    """Where 爪牙信息 / 恶魔信息 sit among the first-night numbers.  Same rule as botc-storyteller:
+    the script may say so (`_meta.minionInfo` / `demonInfo`); otherwise it depends on which of the
+    two common numbering schemes the script uses (one- or two-digit numbers vs hundreds and thousands)."""
+    night = (cfg or {}).get("night", {})
+    if "info_after" in night:
+        return night["info_after"], night["info_after"]
+    num = lambda v: v if isinstance(v, (int, float)) else 0    # noqa: E731
+    orders = sorted(r["firstNight"] for r in roles
+                    if r.get("team") in ("townsfolk", "outsider", "minion", "demon") and num(r.get("firstNight")) > 0)
+    default = (2000, 3000) if orders and orders[len(orders) // 2] > 200 else (4.5, 7.5)
+    return num(meta.get("minionInfo")) or default[0], num(meta.get("demonInfo")) or default[1]
 
 
 def night_order(roles, cfg, which):
@@ -94,8 +144,9 @@ def night_order(roles, cfg, which):
     acting = sorted((r for r in roles if (r.get(key) or 0) > 0), key=lambda r: r[key])
     out = ["dusk"]
     if which == "first":
-        split = night.get("info_after", 100)     # 行动序号小于它的角色排在爪牙/恶魔信息之前
-        out += [r["id"] for r in acting if r[key] < split] + ["minioninfo", "demoninfo"] + [r["id"] for r in acting if r[key] >= split]
+        mi, di = info_positions(cfg.get("_meta", {}), roles, cfg)
+        out += ([r["id"] for r in acting if r[key] < mi] + ["minioninfo"] + [r["id"] for r in acting if mi <= r[key] < di]
+                + ["demoninfo"] + [r["id"] for r in acting if r[key] >= di])
     else:
         out += [r["id"] for r in acting]
     return out + ["dawn"]
@@ -372,7 +423,7 @@ def build_html(cfg, scale=3, debug=False):
                         + "".join(role_html(r, cfg, ic, style, kw, s["kind"]) for r in s["roles"]) + "</div></div>")
         one = half or len(row[0]["roles"]) == 1          # 只有一个角色时让它占满整行
         rows_html.append(f'<div class="sec-row{" half" if one else ""}">{"".join(secs)}</div>')
-    rules = cfg.get("rules") or []
+    rules = cfg["rules"] if "rules" in cfg else cfg.get("_meta_rules", [])     # sheet.json 没写就用剧本 JSON 里的特殊规则
     if rules and (style.get("rules") == "bottom" or not lay.get("note")):
         inner = ""
         for r in rules:

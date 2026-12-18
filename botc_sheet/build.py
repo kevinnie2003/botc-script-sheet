@@ -19,7 +19,9 @@ TEAMS = {
     "旅行者": "traveler", "传奇角色": "fabled", "传奇": "fabled", "奇遇角色": "loric", "奇遇": "loric",
 }
 VALID_TEAMS = {"townsfolk", "outsider", "minion", "demon", "traveler", "fabled", "loric"}
-INFO = "@info"            # 夜晚顺序里的占位：爪牙信息 / 恶魔信息
+# 夜晚顺序里的占位。和 botc-storyteller“图片生成剧本”读出来的写法一样：爪牙信息、恶魔信息；@info = 两个连着
+INFO, MINION_INFO, DEMON_INFO = "@info", "爪牙信息", "恶魔信息"
+JINX_TEAM = "a jinxed"    # 相克规则单独成条时的 team（集石格式，多数中文魔典工具认这个）
 
 
 def slug(name):
@@ -117,7 +119,11 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
         by_name[rname] = role
 
     # ---- 夜晚顺序：源文件里是名字列表，这里换成数字
-    night = src.get("night") or {}
+    # 编号和 botc-storyteller 一致：爪牙信息在 2000、恶魔信息在 3000，角色按先后排在它们前后（1010… / 2010… / 3010…），其他夜晚 100、200…
+    night = dict(src.get("night") or {})
+    for which in ("first", "other"):                 # 也认顶层的 first / other
+        if which in src and which not in night:
+            night[which] = src[which]
     for which, key in (("first", "firstNight"), ("other", "otherNight")):
         order = night.get(which)
         if order is None:                            # 没写顺序：全是官方角色时沿用官方数字的先后
@@ -128,11 +134,12 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
             custom = [r["name"] for r in roles if not r[f"_ref_{which}"] and r[f"{key}Reminder"]]
             if custom:
                 problems.append(f"没写 night.{which}，这些带夜晚提示语的角色没排进顺序：{'、'.join(custom)}")
-        before, n = INFO in order, 0
+        has_info = any(x in order for x in (INFO, MINION_INFO, DEMON_INFO))
+        at = 1000 if has_info else 3000              # 首夜没标信息位置的，都算在信息之后
         seen = set()
         for item in order:
-            if item == INFO:
-                before, n = False, 0
+            if which == "first" and item in (INFO, MINION_INFO, DEMON_INFO):
+                at = 2000 if item == MINION_INFO else 3000
                 continue
             r = by_name.get(item)
             if not r:
@@ -142,26 +149,32 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
                 problems.append(f"night.{which} 里“{item}”出现了两次")
                 continue
             seen.add(item)
-            n += 1
             if which == "first":
-                r[key] = round(3 + n / 10, 1) if before else 3000 + n * 100
+                at += 10
+                r[key] = at
             else:
-                r[key] = n * 10
+                r[key] = len(seen) * 100
         if which == "first":
             for r in roles:
                 if r[key] and r["ability"].startswith("每个夜晚*") and "首个夜晚" not in r["ability"] and "[" not in r["ability"]:
                     problems.append(f"{r['name']} 的能力是“每个夜晚*”，却排进了首个夜晚，请确认")
 
-    # ---- 相克
+    # ---- 相克：既挂在角色的 jinxes 上（官方格式），也各写成一条 team 为 "a jinxed" 的条目（集石格式），两类工具都能显示
+    jinx_items = []
     for j in src.get("jinxes", []):
-        a, b, reason = (j["a"], j["b"], j["reason"]) if isinstance(j, dict) else j
+        if isinstance(j, dict):
+            a, b, reason = j.get("a"), j.get("b"), j.get("reason") or j.get("text")
+        else:
+            a, b, reason = j
         if a not in by_name or b not in by_name:
             problems.append(f"相克里的角色不在剧本中：{a} / {b}")
             continue
         by_name[a].setdefault("jinxes", []).append({"id": by_name[b]["id"], "reason": reason})
+        jinx_items.append({"id": f"{prefix}_jinx_{len(jinx_items) + 1}", "name": f"{a} & {b}", "team": JINX_TEAM, "ability": reason})
 
     # ---- _meta
-    rules = src.get("rules", [])
+    rules = [{"name": r.get("name", ""), "text": r.get("text") or r.get("skill", "")} for r in src.get("rules", [])]
+    rules = [{k: v for k, v in r.items() if v} for r in rules if r["text"]]
     desc = src.get("description")
     if desc is None:
         desc = f"非官方玩家自制剧本 · 支持{src.get('players', '7-15')}人"
@@ -169,6 +182,9 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
             desc += "。" + (src.get("rules_title") or "额外规则") + "：" + " ".join(
                 (f"【{r['name']}】" if r.get("name") else "") + r["text"] for r in rules)
     meta = {"id": "_meta", "name": name, "author": src.get("author", ""), "description": desc}
+    if rules:                                        # 魔典工具把 status 当作剧本的特殊规则显示
+        title = src.get("rules_title") or "额外规则"
+        meta["status"] = [{"name": r.get("name") or title, "skill": r["text"]} for r in rules]
     out = out or os.path.join(base, src.get("out") or f"{name}.json")
     if os.path.isfile(out):                          # 重新生成时保留已经写进去的 logo
         try:
@@ -188,7 +204,7 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
         if not r["remindersGlobal"]:
             r.pop("remindersGlobal")
     with open(out, "w", encoding="utf-8") as f:
-        json.dump([meta] + roles, f, ensure_ascii=False, indent=1)
+        json.dump([meta] + roles + jinx_items, f, ensure_ascii=False, indent=1)
 
     # ---- sheet.json：英文名、规则、补充说明跟着源文件走
     sheet = os.path.join(base, src.get("sheet", "sheet.json"))
@@ -215,8 +231,8 @@ def build(src_path, out=None, official=None, px=128, colors=64, update_sheet=Tru
         acting = sorted((r for r in roles if r[key]), key=lambda r: r[key])
         names = [r["name"] for r in acting]
         if which == "first":
-            k = sum(1 for r in acting if r[key] < 100)
-            names = names[:k] + ["爪牙信息", "恶魔信息"] + names[k:]
+            k1, k2 = sum(1 for r in acting if r[key] < 2000), sum(1 for r in acting if r[key] < 3000)
+            names = names[:k1] + [MINION_INFO] + names[k1:k2] + [DEMON_INFO] + names[k2:]
         print(f"{label}：" + " → ".join(names), file=sys.stderr)
     if size > 150_000:
         problems.append(f"文件 {size / 1024:.0f} KB，偏大：减少内嵌图标，或把 --px 调小")
@@ -229,8 +245,8 @@ def unbuild(script_path, out=None, sheet=None, icons_dir="icons"):
     """Turn an existing script JSON back into a source file (embedded icons go to icons/<id>.png)."""
     base = os.path.dirname(os.path.abspath(script_path))
     data = json.load(open(script_path, encoding="utf-8"))
-    meta = next((r for r in data if isinstance(r, dict) and r.get("id") == "_meta"), {})
-    roles = [r for r in data if isinstance(r, dict) and r.get("id") != "_meta" and r.get("name")]
+    from .render import info_positions, split_script
+    meta, roles, meta_rules = split_script(data)
     cfg = {}
     sheet = sheet or os.path.join(base, "sheet.json")
     if os.path.isfile(sheet):
@@ -241,10 +257,10 @@ def unbuild(script_path, out=None, sheet=None, icons_dir="icons"):
            "out": os.path.basename(script_path)}
     if len(prefixes) == 1:
         src["prefix"] = prefixes.pop()
-    if cfg.get("rules"):
+    if cfg.get("rules") or meta_rules:
         if "rules_title" in cfg:
             src["rules_title"] = cfg["rules_title"]
-        src["rules"] = cfg["rules"]
+        src["rules"] = cfg.get("rules") or meta_rules
     else:
         src["description"] = meta.get("description", "")
     out_roles = []
@@ -279,10 +295,13 @@ def unbuild(script_path, out=None, sheet=None, icons_dir="icons"):
             s["note"] = cfg["notes"][r["id"]]
         out_roles.append(s)
     src["roles"] = out_roles
-    split = cfg.get("night", {}).get("info_after", 100)
+    mi, di = info_positions(meta, roles, cfg)
     first = sorted((r for r in roles if (r.get("firstNight") or 0) > 0), key=lambda r: r["firstNight"])
+    f1 = [r["name"] for r in first if r["firstNight"] < mi]
+    f2 = [r["name"] for r in first if mi <= r["firstNight"] < di]
+    f3 = [r["name"] for r in first if r["firstNight"] >= di]
     src["night"] = {
-        "first": [r["name"] for r in first if r["firstNight"] < split] + [INFO] + [r["name"] for r in first if r["firstNight"] >= split],
+        "first": f1 + ([MINION_INFO] + f2 + [DEMON_INFO] if f2 else [INFO]) + f3,
         "other": [r["name"] for r in sorted((r for r in roles if (r.get("otherNight") or 0) > 0), key=lambda r: r["otherNight"])],
     }
     jx = [[r["name"], by_id[j["id"]]["name"], j.get("reason", "")] for r in roles for j in r.get("jinxes") or [] if j.get("id") in by_id]

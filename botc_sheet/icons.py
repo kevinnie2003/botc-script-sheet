@@ -113,12 +113,22 @@ def split_sheet(path, grid, names, out_dir, tol=26):
     return made
 
 
-def embed(img, px=128, colors=64):
-    """Small palette PNG as a data URI — keeps script JSON files light enough for grimoire tools."""
-    img = trim(img).resize((px, px), Image.LANCZOS)
-    b = io.BytesIO()
-    img.quantize(colors, method=Image.Quantize.FASTOCTREE).save(b, "PNG")
-    return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+MAX_ICON_CHARS = 10_000     # botc-storyteller 等魔典工具：内嵌图标超过 1 万字就不会传到玩家手机上
+
+
+def embed(img, px=128, colors=64, limit=MAX_ICON_CHARS):
+    """Small palette PNG as a data URI — keeps script JSON files light enough for grimoire tools.
+    Keeps the edge at `px` if it can and drops colours first; only then makes the icon smaller."""
+    img = trim(img)
+    tries = [(px, colors)] + [t for t in ((px, 32), (px, 16), (96, 32), (96, 16), (80, 16), (64, 16), (48, 16)) if t[0] <= px and t != (px, colors)]
+    uri = ""
+    for size, cols in tries:
+        b = io.BytesIO()
+        img.resize((size, size), Image.LANCZOS).quantize(cols, method=Image.Quantize.FASTOCTREE).save(b, "PNG", optimize=False)
+        uri = "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+        if len(uri) <= limit:
+            break
+    return uri
 
 
 def shrink_json(path, out=None, px=128, colors=64, logo_w=360):

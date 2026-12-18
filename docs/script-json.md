@@ -12,8 +12,8 @@
 | `rules_title` `rules` | 额外规则：`[{"name": "可省略", "text": "……"}]`，会写进 `_meta.description` 和 `sheet.json` |
 | `description` | 想完全自己写 `_meta.description` 时用 |
 | `roles` | 角色列表，见下 |
-| `night` | `{"first": [角色名…], "other": [角色名…]}`，按行动先后；首夜用 `"@info"` 标出爪牙/恶魔信息的位置 |
-| `jinxes` | `[[角色A, 角色B, 文字], …]` |
+| `night` | `{"first": [角色名…], "other": [角色名…]}`，按行动先后；首夜用 `"爪牙信息"`、`"恶魔信息"`（或一个 `"@info"`）标出信息的位置。也可以直接写在顶层的 `first` / `other` |
+| `jinxes` | `[[角色A, 角色B, 文字], …]`，或 `[{"a": …, "b": …, "text": …}]` |
 
 每个角色：
 
@@ -76,19 +76,20 @@
 | `reminders` / `remindersGlobal` | 提示标记。官方角色沿用官方的 |
 | `firstNight` / `otherNight` | 夜晚行动顺序，0 = 不行动，数字小的先行动 |
 | `firstNightReminder` / `otherNightReminder` | 给说书人的夜晚提示语 |
-| `jinxes` | 相克规则，写在两个角色中的一个上 |
+| `jinxes` | 相克规则，写在两个角色中的一个上；另有一条 `team: "a jinxed"` 的同内容条目 |
 | `_meta.logo` | 剧本标题图，网址或内嵌；用 `python -m botc_sheet logo` 生成 |
 
-## 夜晚顺序的约定
+## 和魔典工具对齐的几处
 
-排版时首夜一侧的顺序是：黄昏 → **序号小于 100 的角色** → 爪牙信息 → 恶魔信息 → **其余角色** → 黎明。所以：
+生成的 JSON 按 [botc-storyteller](https://github.com/kevinnie2003/botc-storyteller)（说书人魔典工具）读剧本的方式来写，其他常见的中文魔典工具也是这一套：
 
-- 需要在爪牙/恶魔信息之前行动的角色（哲学家、失忆者、疯子、卡扎利这类）：`firstNight` 用 3.1、3.2…
-- 其余首夜行动的角色：从 3100 起，每个隔 100。
-- 其他夜晚：10、20、30…
-- 能力写着 `每个夜晚*` 的角色，`firstNight` 应为 0。
+- **夜晚顺序**：首夜“爪牙信息”在 2000、“恶魔信息”在 3000，角色按先后排在它们前后（信息之前 1010、1020…，两条信息之间 2010…，之后 3010…）；其他夜晚 100、200…。源文件里用 `"爪牙信息"`、`"恶魔信息"` 标位置，两条连着时写一个 `"@info"` 就行。
+- **相克规则**写两份：挂在角色的 `jinxes: [{id, reason}]` 上（官方剧本工具的格式），同时各写成一条 `{"name": "角色A & 角色B", "team": "a jinxed", "ability": "……"}`（集石格式）。两类工具都能显示。
+- **额外规则**写进 `_meta.status: [{name, skill}]`，魔典工具会把它列在“特殊规则”里；`_meta.description` 里也带一份给人看。
+- **内嵌图标**每张不超过 1 万字（128px、64 色基本都够，不够时自动减色、再缩小）。超过这个大小，botc-storyteller 不会把图标传到玩家手机上。
+- 能力写着 `每个夜晚*` 的角色不应排进首夜，`build` 会提醒。
 
-别处来的 JSON 用的是另一套编号时，在 `sheet.json` 里改 `night.info_after`，或者直接用 `night.first` / `night.other` 写死顺序。
+排剧本图片时用的是同一套规则，所以别处拿来的 JSON（包括 botc-storyteller“图片生成剧本”导出的）可以直接 `init` + `render`：`_meta.minionInfo / demonInfo` 写了就按它放“爪”“魔”，没写就看编号是哪一套（一两位数的放 4.5、7.5，几百几千的放 2000、3000）。
 
 ## 文件大小
 

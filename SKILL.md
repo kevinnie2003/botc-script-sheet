@@ -68,11 +68,11 @@ python -m botc_sheet build script.src.json
 `build` 会自动完成：
 
 - **id**：`前缀_拼音`（`sydz_lieshou`），避免和工具内置角色撞车；`edition: "custom"`。
-- **夜晚顺序**：`night` 里按行动先后写角色名即可，自动换成数字。首夜用 `"@info"` 标出爪牙/恶魔信息的位置，在它前面的角色会排在信息之前。
-- **图标**：`icon` 是网址就原样保留；是本地图片就**压成 128px / 64 色内嵌**，保证文件够小（有的魔典工具会忽略过大的图标）。没写 `icon` 时会找 `icons/<id>.png`。
+- **夜晚顺序**：`night` 里按行动先后写角色名即可，自动换成数字。首夜用 `"@info"`（或分开写 `"爪牙信息"`、`"恶魔信息"`）标出信息的位置，在它前面的角色会排在信息之前。
+- **图标**：`icon` 是网址就原样保留；是本地图片就**压成 128px / 64 色内嵌**，每张不超过 1 万字（超过的话 botc-storyteller 不会把图标传到玩家手机上）。没写 `icon` 时会找 `icons/<id>.png`。
 - **setup**：能力里有方括号就是 `true`。
-- **_meta**：名称、作者、描述（含额外规则）；重新生成时保留已有的 logo。
-- **相克**：写成 `[角色A, 角色B, 文字]`，挂在 A 上。相克规则不是额外规则，两者不要混。
+- **_meta**：名称、作者、描述；额外规则同时写进 `_meta.status`，魔典工具会列在“特殊规则”里；重新生成时保留已有的 logo。
+- **相克**：写成 `[角色A, 角色B, 文字]`，生成时官方格式（角色的 `jinxes`）和集石格式（单独一条 `a jinxed`）各写一份，两类魔典工具都能显示。相克规则不是额外规则，两者不要混。
 - 同目录有 `sheet.json` 时，同步其中的英文名、额外规则、补充说明（角色的 `"note"`）。
 - 最后打印人数、两晚的行动顺序和发现的问题——**把行动顺序念给作者确认**。
 
@@ -82,6 +82,7 @@ python -m botc_sheet build script.src.json
 
 - `reminders`：官方角色沿用官方标记，不要自己发明；原创角色按需要加。
 - 已有成品 JSON 想改：`python -m botc_sheet unbuild 剧本.json` 转回源文件，改完再 `build`。
+- **只有一张现成的剧本图片**：说书人魔典工具 [botc-storyteller](https://kevinnie2003.github.io/botc-storyteller/) 的“图片生成剧本”可以直接读图出 JSON（图标、提示、标记从它的剧本库补），导出后 `unbuild` 就能接着改；没有它时按 [extras/json-from-sheet-image](extras/json-from-sheet-image/SKILL.md) 手工照图写源文件。它读图得到的结构（`roles`、`first`、`other`、`rules: [{name, skill}]`、`jinxes: [{a, b, text}]`）`build` 也直接认。
 - 完整字段见 [docs/script-json.md](docs/script-json.md)。
 
 ```bash

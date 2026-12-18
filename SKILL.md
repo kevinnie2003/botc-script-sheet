@@ -80,7 +80,7 @@ python -m botc_sheet embed-icons 剧本.json --icons icons     # 以 128px/64 �
 模板不满意时，用同一份文档里的“返修提示词”让用户改图，而不是自己用程序硬修；程序只负责把纸面颜色校到统一的米色（`background.recolor`）。
 
 **B. 经典风格（代码绘制）**
-`"background": {"mode": "classic", "theme": "navy"}`：深色波纹底、米色纸面、两侧夜晚条，额外规则在正文末尾的灰框里。主题色：`navy / crimson / forest / plum / ink`。不需要任何图片。
+`"background": {"mode": "classic", "theme": "navy"}`：深色波纹底、米色纸面；版式接近钟楼剧本博物馆的排法——两侧是竖排的“首个夜晚 / 其他夜晚”和紧凑排列的图标，“剧本作者”在标题下方，“支持 7-15 人”在第一行小标题右侧，底部是“*代表 非首个夜晚”，额外规则在正文末尾的灰框里。主题色：`navy / crimson / forest / plum / ink`。不需要任何图片。
 
 无论哪种风格，**纸面底色必须是钟楼百科那种米色（`#ECE3D0` 左右）**，不能偏黄、偏灰或偏白：经典风格已内置；图片模板用 `background.recolor` 校色，或让用户按返修提示词重出。
 

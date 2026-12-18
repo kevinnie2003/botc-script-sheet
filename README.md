@@ -9,6 +9,7 @@
 | | 图片模板 | 经典风格 |
 | --- | --- | --- |
 | 背景 | 图像模型（如 GPT image）按提示词生成的空白模板 | 代码绘制：深色波纹底 + 米色纸面 |
+| 版式 | 夜晚图标铺满两侧条，规则在右上角纸条 | 接近钟楼剧本博物馆的排法：两侧竖排标题 + 紧凑图标，“剧本作者”在标题下，“支持 7-15 人”在首行右侧，规则在正文末尾 |
 | 需要素材 | 一张 1024×1536 的模板图 | 不需要 |
 | 适合 | 想要贴合剧本主题的美术 | 快速出图、统一版式 |
 | 配置 | `"background": {"mode": "image", "file": "bg.png"}` | `"background": {"mode": "classic", "theme": "navy"}` |
@@ -79,7 +80,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 | 军团征兵 | `examples/juntuanzhengbing` | 图片模板（军营），带规则纸条和补充说明 |
 | 天外来客 | `examples/tianwailaike` | 图片模板（夜空），无纸条，成品裁切 |
 | 逆流而下 | `examples/niliuerxia` | 图片模板（海浪）`sheet.json`；经典风格 `sheet-classic.json` |
-| 血染阿瓦隆 | `examples/xueranawalong` | 仅成品图 |
+| 血染阿瓦隆 | `examples/xueranawalong` | 图片模板（王宫），私货规则纸条；角色名后标注原型角色 |
 
 每个目录里有剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。
 

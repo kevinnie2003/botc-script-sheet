@@ -39,7 +39,7 @@ DEFAULT_STYLE = {
     "strip_text": "#f3ead2",
     "byline": "#f3ead2",
     "byline_shadow": "0 1px 3px #000,0 0 6px rgba(0,0,0,.7)",
-    "strip": "spread",           # 夜晚条标题：spread = 只有标题，lined = 标题下加一道分隔线（经典风格）
+    "strip": "spread",           # 夜晚条：spread = 图标铺满整条；packed = 两列竖排标题 + 图标紧凑排列（经典风格）
     "rules": "note",             # 额外规则放哪：note = 右上角纸条，bottom = 正文末尾的灰框
     "players_in_header": False,
     "footer": "#f3ead2",
@@ -197,7 +197,10 @@ def role_html(r, cfg, ic, style, kw, kind):
            + (f'<span class="en">{html.escape(en)}</span>' if en else "") + "</div>",
            f'<div class="ab">{colorize(r.get("ability", ""), kw, style)}</div>']
     merged = {}                                   # 文字相同的相克合并成一条，图标并排
+    hidden = [tuple(h) for h in cfg.get("hide_jinxes", [])]   # 已经写进额外规则、不想在角色下重复的相克
     for j in r.get("jinxes") or []:
+        if (r["id"], j["id"]) in hidden:
+            continue
         merged.setdefault(j.get("reason", ""), []).append(j["id"])
     for reason, ids in merged.items():
         label = cfg.get("jinx_label", "相克规则")
@@ -224,7 +227,10 @@ def strip_html(order, label, ic, style):
             cells.append(f'<div class="tk"><span class="tok {"plain" if style["token"] == "text" else style["token"]}">{ch}</span></div>')
         else:
             cells.append(f'<div class="tk">{ic.img(item, "si", 128)}</div>')
-    lab = f'<div class="sl">{html.escape(label)}</div>'
+    if style.get("strip") == "packed" and len(label) == 4:      # 两列竖排：首个｜夜晚
+        lab = f'<div class="sl"><span>{html.escape(label[0])}<br>{html.escape(label[1])}</span><span>{html.escape(label[2])}<br>{html.escape(label[3])}</span></div>'
+    else:
+        lab = f'<div class="sl">{html.escape(label)}</div>'
     return f'{lab}<div class="sc">{"".join(cells)}</div>'
 
 
@@ -293,6 +299,13 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 .rules-box h5.rt0{text-align:center;color:%(text)s;letter-spacing:.2em;margin-bottom:calc(2px*var(--s))}
 .rules-box p{margin:0 0 calc(3px*var(--s));font-size:calc(12.2px*var(--s));line-height:1.45}
 .rules-box p b{font-weight:600}
+.strip.packed .sl{display:flex;gap:2px;font-family:"SheetSans",sans-serif;font-weight:900;font-size:17px;line-height:1.1;letter-spacing:0;color:#fff;padding:0 0 10px;white-space:normal}
+.strip.packed{justify-content:center}
+.strip.packed .sc{flex:0 1 auto;justify-content:flex-start;gap:7px}
+.strip.packed .tk{flex:0 1 31px}
+.strip.packed .tk svg,.strip.packed .tk img{max-height:31px}
+.strip.packed .tok{max-height:28px;font-size:15px;border-width:1.5px}
+#footer.big div{font-family:"SheetSans",sans-serif;font-weight:900;font-size:16px;letter-spacing:.04em;opacity:1;margin:0;line-height:1.25}
 .strip.lined .sl{font-size:13px;padding:0 0 9px;margin-bottom:10px;border-bottom:1px solid rgba(214,196,150,.5);width:78%%;text-align:center}
 .dbg{position:absolute;border:2px dashed #ff2bd6;color:#ff2bd6;font:700 12px monospace;background:rgba(255,43,214,.08);z-index:9}
 """
@@ -394,8 +407,8 @@ def build_html(cfg, scale=3, debug=False):
         body.append(f'<div id="note" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)"><div>{inner}</div></div>')
     # 页脚
     if lay.get("footer"):
-        lines = cfg.get("footer", ["* 代表非首个夜晚", "非官方玩家自制剧本"])
-        body.append(f'<div id="footer" class="abs" style="left:{lay["footer"][0]}px;top:{lay["footer"][1]}px">'
+        lines = cfg.get("footer", background.CLASSIC_FOOTER if style.get("footer_big") else ["* 代表非首个夜晚", "非官方玩家自制剧本"])
+        body.append(f'<div id="footer" class="abs{" big" if style.get("footer_big") else ""}" style="left:{lay["footer"][0]}px;top:{lay["footer"][1]}px">'
                     + "".join(f"<div>{html.escape(t)}</div>" for t in lines) + "</div>")
     if debug:
         for k, v in lay.items():

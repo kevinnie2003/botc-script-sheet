@@ -37,6 +37,7 @@
 
   "english": {"角色id": "Slayer"},   // 角色英文名，可不填
   "notes":   {"角色id": "补充说明文字"},
+  "hide_jinxes": [["角色id", "相克对象id"]],  // 这条相克不在角色下方显示（比如已经写进额外规则）
   "sections": null,                  // 自定义分区，见下
   "night": {"info_after": 100},      // 或 "first": […], "other": […] 写死顺序
   "footer": ["* 代表非首个夜晚", "非官方玩家自制剧本"],
@@ -84,6 +85,8 @@
 | --- | --- | --- |
 | `mark` | `♠` | 小标题前的符号：`♠ ♥ ♦ ♣`、任意字符，或空 |
 | `token` | `circle` | `circle` 月亮/太阳图标 + 红底圆牌的爪/魔；`plain` 爪/魔只写字；`text` 月/爪/魔/日全写字 |
+| `strip` | `spread` | 夜晚条：`spread` 图标铺满整条；`packed` 竖排标题 + 紧凑图标（经典风格默认） |
+| `players_in_header` | `false` | 把“支持 N 人”放到第一行小标题右侧（经典风格默认开） |
 | `rules` | `note` | 额外规则位置：`note` 右上角纸条，`bottom` 正文末尾灰框 |
 | `good` `evil` `fabled` `loric` | | 角色名和小标题颜色 |
 | `kw_good` `kw_evil` `kw_gold` | | 正文关键词颜色 |

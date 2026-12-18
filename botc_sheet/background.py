@@ -100,12 +100,14 @@ CLASSIC_LAYOUT = {
     "main": [106, 176, 812, 1182],
     "left": [10, 190, 66, 1046],
     "right": [948, 190, 66, 1046],
-    "title": [512, 84, 640, 148],
-    "byline": [826, 143],
-    "footer": [512, 1410],
+    "title": [512, 76, 640, 132],
+    "byline": [512, 150],
+    "footer": [512, 1408],
 }
 # 经典风格下与图片模板不同的默认样式
-CLASSIC_STYLE = {"mark": "", "token": "circle", "strip": "lined", "rules": "bottom", "byline_px": 15}
+CLASSIC_STYLE = {"mark": "", "token": "circle", "strip": "packed", "rules": "bottom", "byline_px": 15,
+                 "players_in_header": True, "footer_big": True}
+CLASSIC_FOOTER = ["*代表", "非首个夜晚"]
 
 
 def _panel(x, y, w, h, r):
@@ -164,5 +166,8 @@ def classic_svg(theme="navy"):
         x, y, w, h = CLASSIC_LAYOUT[key]
         out.append(f'<path d="{_strip(x - 2, y - 26, w + 4, h + 52)}" fill="{strip}" stroke="{gold}" stroke-width="1.6"/>'
                    f'<path d="{_strip(x + 3, y - 19, w - 6, h + 38, 18)}" fill="none" stroke="{gold}" stroke-width=".6" opacity=".55"/>')
+    fx, fy = CLASSIC_LAYOUT["footer"]
+    out.append(f'<path d="M{fx - 130} {H + 4} C{fx - 118} {fy - 34} {fx - 60} {fy - 40} {fx} {fy - 42} C{fx + 60} {fy - 40} {fx + 118} {fy - 34} {fx + 130} {H + 4} Z" '
+               f'fill="{strip}" stroke="{gold}" stroke-width="1.6"/>')
     out.append("</svg>")
     return "".join(out)

@@ -41,7 +41,8 @@ def cmd_init(a):
     cfg["rules"] = []
     cfg["english"] = {r["id"]: "" for r in roles}
     cfg["notes"] = {}
-    cfg["footer"] = ["* 代表非首个夜晚", "非官方玩家自制剧本"]
+    if a.bg:
+        cfg["footer"] = ["* 代表非首个夜晚", "非官方玩家自制剧本"]
     with open(dst, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
     print(f"已写入 {dst}。下一步：python -m botc_sheet render {dst} --debug  检查各区域位置")

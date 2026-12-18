@@ -1,0 +1,34 @@
+{
+  "script": "血染阿瓦隆.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {"mode": "image", "file": "bg.png",
+                 "recolor": {"rects": [[96, 232, 824, 1160], [636, 72, 320, 170]], "target": "#ECE3D0"}},
+  "size": [1024, 1536],
+  "layout": {
+    "main": [128, 256, 764, 1112],
+    "left": [28, 268, 60, 1070],
+    "right": [932, 268, 60, 1070],
+    "title": [336, 108, 520, 160],
+    "byline": [340, 206],
+    "note": [660, 100, 276, 112, -1],
+    "footer": [512, 1444]
+  },
+  "title": {"style": "gradient", "font": "kaisei", "scheme": "G", "schemes": {"0": "R", "1": "R"},
+            "sizes": [1.2, 1.15, 1, 1, 1], "bold": 0.02},
+  "rules_title": "私货规则",
+  "rules": [
+    {"name": "梅林 & 莫德雷德", "text": "莫德雷德在场时，莫德雷德以及恶魔和爪牙会在梅林所看到的魔典中被显示为善良角色。"}
+  ],
+  "hide_jinxes": [["avalon_meilin", "avalon_modeleide"]],
+  "style": {"mark": "✤"},
+  "english": {
+    "avalon_modeleide": "（罂粟种植者·强化）", "avalon_moganna": "（祖母）", "avalon_cike": "（游侠）", "avalon_lvqishi": "（赌徒）",
+    "avalon_aobolong": "（小精灵）", "avalon_guiniweier": "（真心人）", "avalon_weiweian": "（湖中仙女）", "avalon_mengyan": "（筑梦师）",
+    "avalon_ageguiwen": "（造谣者）", "avalon_xieedezhongchen": "（村夫）", "avalon_bailong": "（船长）", "avalon_nimiao": "（原创）",
+    "avalon_dushe": "（月光骑士）", "avalon_lansiluote": "（原创）", "avalon_futigeng": "（酒鬼）", "avalon_shengbei": "（原创）",
+    "avalon_shizhongjian": "（魔像）", "avalon_fazhang": "（解谜大师）", "avalon_meilin": "（间谍）", "avalon_kai": "（狐妖）",
+    "avalon_paixiweier": "（原创）", "avalon_beideweier": "（主谋）", "avalon_yase": "（奥德赛·亚瑟）"
+  },
+  "footer": ["* 代表非首个夜晚", "非官方玩家自制剧本"]
+}

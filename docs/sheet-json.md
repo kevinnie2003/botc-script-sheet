@@ -18,6 +18,7 @@
   //   有额外规则时标题靠左、规则放右上角纸卷（博物馆的排法），太长放不下才回到正文末尾；"style": {"rules": "bottom"} 固定放末尾
   //   "title": {"image": "title.png"} 用作者自己的标题图（透明底 PNG，比如 GPT image 出的美术字），按标题区大小放进去
   //   "style" 里 "name_px" / "body_px" / "body_lh" / "body_weight" / "icon" 调角色名、正文字号行距粗细和图标大小
+  //   （下面几项三种风格都有）
   //   "glossary": false 不要底部的名词解释框（默认自动：能力里有疯狂、复活、可能、中毒/醉酒才放，放不下就不放）；也可以写 [{"name": "…", "text": "…"}] 自己定
   //   "color_role_names": false 能力里的角色名不按阵营上色
   //   "hide_roles": ["某规则"] 不印某个角色（比如只是用来放规则的传奇角色）

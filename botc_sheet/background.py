@@ -111,11 +111,11 @@ CLASSIC_LAYOUT_RULES = {"title": [258, 53, 372, 98], "byline": [384, 106], "topn
 CLASSIC_STYLE = {
     "mark": "", "token": "ring", "strip": "packed", "rules": "auto", "players_in_header": True, "footer_big": True,
     "byline_px": 13, "byline": "#2a2522", "byline_shadow": "none", "byline_plain": True, "header_line": "#3a3632",
-    "good": "#1f6f9c", "evil": "#8c2a26", "kw_good": "#1f5f8c", "kw_evil": "#9c2f2a", "text": "#26221f", "body_weight": 500, "name_px": 18.5, "body_px": 13.5, "body_lh": 1.22, "body_ls": .04, "icon": 54, "museum_marks": True, "solo_center": True, "glossary": "auto",
+    "good": "#1f6f9c", "evil": "#8c2a26", "kw_good": "#1f5f8c", "kw_evil": "#9c2f2a", "text": "#26221f", "body_weight": 500, "name_px": 18.5, "body_px": 13.5, "body_lh": 1.22, "body_ls": .04, "icon": 54,
     "footer": "#ffffff", "strip_label": "#ffffff", "max_scale": 1.1,
 }
 CLASSIC_FOOTER = ["*代表", "非首个夜晚"]
-# 经典风格多上色的词（博物馆的习惯：好事蓝、坏事红、说书人裁定的棕）
+# 多上色的词，三种风格都用（博物馆的习惯：好事蓝、坏事红、说书人裁定的棕）
 CLASSIC_KEYWORDS = {
     "good": [b + s for b in ("镇民", "外来者", "善良") for s in ("角色", "玩家", "阵营")] + ["存活", "不会死亡", "正确", "魔典", "复活"],
     "evil": [b + s for b in ("爪牙", "恶魔", "邪恶") for s in ("角色", "玩家", "阵营")] + ["死于处决", "被处决", "已死亡", "即将死亡", "自杀", "阵营落败", "落败", "错误信息", "错误"],

@@ -51,6 +51,9 @@ DEFAULT_STYLE = {
     "name_px": 17.5,             # 角色名字号
     "body_px": 12.6,             # 能力正文字号、行距
     "body_lh": 1.44,
+    "museum_marks": True,        # 括号里的说明用斜体，[+1 外来者] 这类加灰底
+    "solo_center": True,         # 一行只有一个角色时居中
+    "glossary": "auto",          # 底部名词解释框：auto = 放得下才放，False = 不要
     "icon": 46,                  # 角色图标边长（模板像素，会随整体缩放）
     "max_scale": 1.30,           # 内容少时最多放大到多少
     "min_scale": 0.62,
@@ -212,7 +215,7 @@ def colorize(text, kw, style):
     res = "".join(out)
     if style.get("museum_marks"):                    # 博物馆的排法：括号里的补充说明用斜体，[+1 外来者] 这类配置变动加灰底
         res = re.sub(r"（[^（）]*）|\([^()]*\)", lambda m: f'<i class="pa">{m.group()}</i>', res)
-        res = re.sub(r"\[[^\[\]]*\]", lambda m: f'<span class="su">{m.group()}</span>', res)
+        res = re.sub(r"\[[^\[\]]*\]", lambda m: f'<span class="su{" nw" if len(re.sub("<[^>]+>", "", m.group())) <= 12 else ""}">{m.group()}</span>', res)
     return res
 
 
@@ -332,9 +335,9 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 .en{font-family:"SheetSerif",Georgia,serif;font-weight:400;font-size:calc(11.5px*var(--s));color:%(english)s;letter-spacing:.04em}
 .k-good .nm{color:%(good)s}.k-evil .nm{color:%(evil)s}.k-fabled .nm{color:%(fabled)s}.k-loric .nm{color:%(loric)s}.k-traveler .nm{color:%(traveler)s}
 .ab{font-weight:%(body_weight)s;font-size:calc(%(body_px)spx*var(--s));line-height:%(body_lh)s;margin-top:calc(1.5px*var(--s));text-align:justify;word-break:break-all;line-break:strict}
-.ab .pa{font-style:italic}.ab .su b{color:inherit;font-weight:inherit}.ab .su{background:rgba(110,102,90,.22);border-radius:2px;padding:0 .15em}
+.ab .pa{font-style:italic}.ab .su b{color:inherit;font-weight:inherit}.ab .su.nw{white-space:nowrap}.ab .su{background:rgba(110,102,90,.22);border-radius:2px;padding:0 .15em}
 .ab{letter-spacing:%(body_ls)sem}
-.sec-row.solo .cols{width:58%%;margin:0 auto}
+.sec-row.solo .cols{width:72%%;margin:0 auto}
 .gloss{margin:calc(10px*var(--s)) calc(70px*var(--s)) 0;padding:calc(6px*var(--s)) calc(16px*var(--s)) calc(7px*var(--s));border:calc(2px*var(--s)) solid #6d665c;
   border-radius:calc(10px*var(--s));background:rgba(120,112,100,.30)}
 .gloss h5{margin:calc(2px*var(--s)) 0 0;font-family:"SheetSerif",serif;font-weight:900;font-size:calc(15px*var(--s));line-height:1.2}
@@ -429,7 +432,7 @@ def build_html(cfg, scale=3, debug=False):
     meta, roles = load_script(cfg)
     style = {**DEFAULT_STYLE, **cfg.get("style", {})}
     kw = {**DEFAULT_KEYWORDS, **cfg.get("keywords", {})}
-    if cfg.get("background", {"mode": "classic"}).get("mode", "image") in ("classic", "simple"):
+    if True:                                         # 三种风格都一样上色
         kw = {**DEFAULT_KEYWORDS, **{k: DEFAULT_KEYWORDS.get(k, []) + v for k, v in background.CLASSIC_KEYWORDS.items()}}
         if cfg.get("color_role_names", True):        # 能力里提到本剧本的角色名，按那个角色的阵营上色（两个字以上的名字才认）
             for r in roles:

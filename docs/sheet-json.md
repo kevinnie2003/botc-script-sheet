@@ -14,7 +14,17 @@
     "recolor": {"rects": [[106, 238, 810, 1082]], "target": "#ECE3D0"}   // 把这些矩形里的纸面校成米色
   },
   // ② 经典风格（代码绘制），layout 有内置默认值，一般不用写
-  // "background": {"mode": "classic", "theme": "navy"},   // navy / crimson / forest / plum / ink
+  // "background": {"mode": "classic", "theme": "olive"},  // olive / crimson / navy / autumn / forest / plum / ink；不写 title 就按剧本名从经典标题里挑一个（每个剧本不一样）；`titles` 出备选图，作者挑了写 "title": 编号
+  //   有额外规则时标题靠左、规则放右上角纸卷（博物馆的排法），太长放不下才回到正文末尾；"style": {"rules": "bottom"} 固定放末尾
+  //   "title": {"image": "title.png"} 用作者自己的标题图（透明底 PNG，比如 GPT image 出的美术字），按标题区大小放进去
+  //   "style" 里 "name_px" / "body_px" / "body_lh" / "body_weight" / "icon" 调角色名、正文字号行距粗细和图标大小
+  //   "glossary": false 不要底部的名词解释框（默认自动：能力里有疯狂、复活、可能、中毒/醉酒才放，放不下就不放）；也可以写 [{"name": "…", "text": "…"}] 自己定
+  //   "color_role_names": false 能力里的角色名不按阵营上色
+  //   "hide_roles": ["某规则"] 不印某个角色（比如只是用来放规则的传奇角色）
+  //   可加 "decor": "leaves"（内置简单图案：leaves / stars / suits，默认 none）
+  //   可加 "overlays": [{"file": "corner.png", "x": 0, "y": 0, "w": 180, "rot": 0}]（作者自己的装饰图）
+  // ③ 波纹风格（代码绘制）
+  // "background": {"mode": "wave", "theme": "navy"},      // navy / crimson / forest / plum / ink
 
   "size": [1024, 1536],
   "crop": [56, 1412],               // 可选：成品只保留这段高度
@@ -57,8 +67,8 @@
 | --- | --- |
 | `style` | `gradient`（默认）/ `cards` 扑克牌 / `chips` 筹码 / `neon` 霓虹 / `seal` 毛笔+朱印 |
 | `font` | `python -m botc_sheet fonts` 列出的名字，或 .ttf 路径 |
-| `scheme` | 整体配色：`G` 鎏金 `R` 血红 `I` 象牙白 `K` 黑金 `E` 幽绿 `S` 银蓝 `N` 深蓝 `B` 亮蓝 `D` 黑红 `P` 蓝紫 |
-| `schemes` | 逐字配色：列表 `["D","D","N","B"]`，或 `{"0": "R", "-1": "R"}` |
+| `scheme` | 整体配色：`G` 鎏金 `R` 血红 `I` 象牙白 `K` 黑金 `E` 幽绿 `S` 银蓝 `N` 深蓝 `B` 亮蓝 `D` 黑红 `P` 蓝紫 `T` 墨灰 `C` 砖红 |
+| `schemes` | 逐字配色：列表 `["D","D","N","B"]`，或 `{"0": "R", "-1": "R"}`，或 `"half:C"`（后一半的字用 C） |
 | `sizes` / `rots` / `dys` | 逐字大小倍率 / 旋转角度 / 上下偏移，写法同上 |
 | `jitter` | 0 = 整齐，1 = 大小角度错落（默认） |
 | `drips` | 滴血：`"red"`（默认，只给红色字）/ `true` / `false` / 下标列表 |
@@ -84,12 +94,12 @@
 | 键 | 默认 | 说明 |
 | --- | --- | --- |
 | `mark` | `♠` | 小标题前的符号：`♠ ♥ ♦ ♣`、任意字符，或空 |
-| `token` | `circle` | `circle` 月亮/太阳图标 + 红底圆牌的爪/魔；`plain` 爪/魔只写字；`text` 月/爪/魔/日全写字 |
+| `token` | `circle` | `circle` 月亮/太阳图标 + 红底圆牌的爪/魔；`ring` 白圈白字的爪/魔（经典风格默认）；`plain` 爪/魔只写字；`text` 月/爪/魔/日全写字 |
 | `strip` | `spread` | 夜晚条：`spread` 图标铺满整条；`packed` 竖排标题 + 紧凑图标（经典风格默认） |
 | `players_in_header` | `false` | 把“支持 N 人”放到第一行小标题右侧（经典风格默认开） |
 | `rules` | `note` | 额外规则位置：`note` 右上角纸条，`bottom` 正文末尾灰框 |
 | `good` `evil` `fabled` `loric` | | 角色名和小标题颜色 |
-| `kw_good` `kw_evil` `kw_gold` | | 正文关键词颜色 |
+| `kw_good` `kw_evil` `kw_gold` `kw_mad` | | 正文关键词颜色 |
 | `icon` | 46 | 角色图标大小 |
 | `max_scale` / `min_scale` | 1.30 / 0.62 | 正文自动缩放的范围 |
 | `byline` `footer` `strip_label` | | 署名、页脚、夜晚条标题的颜色 |

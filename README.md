@@ -8,13 +8,15 @@
 
 | | 图片模板 | 经典风格 |
 | --- | --- | --- |
-| 背景 | 图像模型（如 GPT image）按提示词生成的空白模板 | 代码绘制：深色波纹底 + 米色纸面 |
+| 背景 | 图像模型（如 GPT image）按提示词生成的空白模板 | 代码绘制：整页纸面、两侧深色窄条和细线；装饰按剧本主题另加 |
 | 版式 | 夜晚图标铺满两侧条，规则在右上角纸条 | 接近钟楼剧本博物馆的排法：两侧竖排标题 + 紧凑图标，“剧本作者”在标题下，“支持 7-15 人”在首行右侧，规则在正文末尾 |
 | 需要素材 | 一张 1024×1536 的模板图 | 不需要 |
 | 适合 | 想要贴合剧本主题的美术 | 快速出图、统一版式 |
-| 配置 | `"background": {"mode": "image", "file": "bg.png"}` | `"background": {"mode": "classic", "theme": "navy"}` |
+| 配置 | `"background": {"mode": "image", "file": "bg.png"}` | `"background": {"mode": "classic", "theme": "olive"}` |
 
-两种风格共用同一套排版：角色按阵营分区、两栏；关键词上色；相克规则在角色下方的灰框；两侧是首个夜晚 / 其他夜晚的行动顺序（只放图标）；纸面底色统一为钟楼百科的米色 `#ECE3D0`。文字、图标、标题都由程序排版，图像模型只负责画背景。
+另有一个代码绘制的**波纹风格**（`"mode": "wave"`，深色波纹底 + 米色纸面，版式和图片模板相同）。
+
+几种风格共用同一套排版：角色按阵营分区、两栏；关键词上色；相克规则在角色下方的灰框；两侧是首个夜晚 / 其他夜晚的行动顺序（只放图标）；纸面底色统一为钟楼百科的米色 `#ECE3D0`。文字、图标、标题都由程序排版，图像模型只负责画背景。
 
 ## 流程
 
@@ -84,7 +86,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 | 死有对证 | `examples/siyouduizheng` | 图片模板（赌场），扑克牌标题；附 `title-options.jpg` |
 | 军团征兵 | `examples/juntuanzhengbing` | 图片模板（军营），带规则纸条和补充说明 |
 | 天外来客 | `examples/tianwailaike` | 图片模板（夜空），无纸条，成品裁切 |
-| 逆流而下 | `examples/niliuerxia` | 图片模板（海浪）`sheet.json`；经典风格 `sheet-classic.json` |
+| 逆流而下 | `examples/niliuerxia` | 图片模板（海浪）`sheet.json`；经典风格 `sheet-classic.json`；波纹风格 `sheet-wave.json` |
 | 血染阿瓦隆 | `examples/xueranawalong` | 图片模板（王宫），私货规则纸条；角色名后标注原型角色 |
 
 每个目录里有源文件 `script.src.json`、剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。

@@ -1,4 +1,5 @@
 """Lay out a script sheet: script JSON + sheet.json (layout/style) → HTML → screenshot → JPG."""
+import base64
 import html
 import io
 import json
@@ -33,6 +34,7 @@ DEFAULT_STYLE = {
     "kw_good": "#1d4f91",        # 正文里的关键词
     "kw_evil": "#b3171c",
     "kw_gold": "#b0780c",
+    "kw_mad": "#7b3fa0",         # “疯狂”是紫色
     "mark": "♠",                 # 小标题前的符号：♠♥♦♣，或任意字符，或 ""
     "token": "circle",           # 夜晚标记：circle = 月亮/太阳图标 + 红底圆牌的爪/魔；plain = 爪/魔只写字；text = 月/爪/魔/日 全写字
     "strip_label": "#ecd9a0",
@@ -46,6 +48,9 @@ DEFAULT_STYLE = {
     "note_text": "#3a2c1c",
     "note_name": "#8c1d1d",
     "jinx_bg": "rgba(110,102,90,.26)",
+    "name_px": 17.5,             # 角色名字号
+    "body_px": 12.6,             # 能力正文字号、行距
+    "body_lh": 1.44,
     "icon": 46,                  # 角色图标边长（模板像素，会随整体缩放）
     "max_scale": 1.30,           # 内容少时最多放大到多少
     "min_scale": 0.62,
@@ -56,6 +61,7 @@ DEFAULT_KEYWORDS = {
     "good": ["善良阵营", "善良玩家", "善良角色", "善良的", "善良", "镇民", "外来者"],
     "evil": ["邪恶阵营", "邪恶玩家", "邪恶角色", "邪恶的", "邪恶", "恶魔", "爪牙", "死亡", "处决", "醉酒", "中毒", "起死回生"],
     "gold": ["审判日"],
+    "mad": ["“疯狂”", "\"疯狂\"", "「疯狂」", "‘疯狂’", "疯狂"],      # 博物馆连引号一起是紫色
 }
 
 MOON = ('<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#131c3a" stroke="#d9b65e" stroke-width="2.5"/>'
@@ -116,6 +122,8 @@ def split_script(data):
 def load_script(cfg):
     data = json.load(open(_p(cfg, cfg["script"]), encoding="utf-8"))
     meta, roles, rules = split_script(data)
+    hide = set(cfg.get("hide_roles", []))            # 不印在图上的角色（比如只是用来放规则的传奇角色），按名字或 id
+    roles = [r for r in roles if r.get("name") not in hide and r.get("id") not in hide]
     cfg["_meta_rules"] = rules
     cfg["_meta"] = meta
     return meta, roles
@@ -177,6 +185,11 @@ def build_sections(roles, cfg):
             if a["kind"] == "evil" and a["title"].endswith("恶魔") and len(a["roles"]) == 1 and b["kind"] in ("fabled", "loric") and len(b["roles"]) == 1:
                 rows[i:i + 2] = [[a, b]]
                 break
+        # 奇遇角色和传奇角色并排（博物馆的排法：奇遇在左，传奇在右）
+        flat = [r[0]["kind"] if len(r) == 1 else "" for r in rows]
+        if "fabled" in flat and "loric" in flat:
+            f, l = rows[flat.index("fabled")][0], rows[flat.index("loric")][0]
+            rows = [r for r in rows if not (len(r) == 1 and r[0]["kind"] in ("fabled", "loric"))] + [[l, f]]
     return [[s for s in row if s["roles"]] for row in rows if any(s["roles"] for s in row)]
 
 
@@ -184,7 +197,7 @@ def build_sections(roles, cfg):
 def colorize(text, kw, style):
     """Escape and wrap alignment keywords in coloured spans (longest match first)."""
     table = {}
-    for group, cls in (("good", "kg"), ("evil", "ke"), ("gold", "ko")):
+    for group, cls in (("good", "kg"), ("evil", "ke"), ("gold", "ko"), ("mad", "km")):
         for w in kw.get(group, []):
             table[w] = cls
     if not table:
@@ -196,7 +209,11 @@ def colorize(text, kw, style):
         out.append(f'<b class="{table[m.group()]}">{html.escape(m.group())}</b>')
         pos = m.end()
     out.append(html.escape(text[pos:]))
-    return "".join(out)
+    res = "".join(out)
+    if style.get("museum_marks"):                    # 博物馆的排法：括号里的补充说明用斜体，[+1 外来者] 这类配置变动加灰底
+        res = re.sub(r"（[^（）]*）|\([^()]*\)", lambda m: f'<i class="pa">{m.group()}</i>', res)
+        res = re.sub(r"\[[^\[\]]*\]", lambda m: f'<span class="su">{m.group()}</span>', res)
+    return res
 
 
 def mark_html(mark, color):
@@ -300,7 +317,7 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 .sec{flex:1 1 0;min-width:0}
 .sh{display:flex;align-items:center;gap:calc(7px*var(--s));margin:calc(3px*var(--s)) 0 calc(5px*var(--s));
   font-family:"SheetSerif","Noto Serif CJK SC",serif;font-weight:900;font-size:calc(21px*var(--s));letter-spacing:.06em;line-height:1.15}
-.sh i{flex:1;height:0;border-top:calc(1.2px*var(--s)) solid currentColor;opacity:.55;margin-left:calc(4px*var(--s))}
+.sh i{flex:1;height:0;border-top:calc(1.2px*var(--s)) solid %(header_line)s;opacity:%(header_line_op)s;margin-left:calc(4px*var(--s))}
 .mk{width:calc(20px*var(--s));height:calc(21px*var(--s));flex:none}
 .mkt{font-size:calc(20px*var(--s));line-height:1}
 .cols{column-count:2;column-gap:calc(%(gap)spx*var(--s))}
@@ -311,11 +328,19 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
   font:700 calc(18px*var(--s)) "SheetSerif",serif}
 .rt{flex:1;min-width:0}
 .rn{display:flex;align-items:baseline;gap:calc(9px*var(--s));line-height:1.2}
-.nm{font-family:"SheetSerif","Noto Serif CJK SC",serif;font-weight:900;font-size:calc(17.5px*var(--s));letter-spacing:.03em}
+.nm{font-family:"SheetSerif","Noto Serif CJK SC",serif;font-weight:900;font-size:calc(%(name_px)spx*var(--s));letter-spacing:.03em}
 .en{font-family:"SheetSerif",Georgia,serif;font-weight:400;font-size:calc(11.5px*var(--s));color:%(english)s;letter-spacing:.04em}
 .k-good .nm{color:%(good)s}.k-evil .nm{color:%(evil)s}.k-fabled .nm{color:%(fabled)s}.k-loric .nm{color:%(loric)s}.k-traveler .nm{color:%(traveler)s}
-.ab{font-size:calc(12.6px*var(--s));line-height:1.44;margin-top:calc(1.5px*var(--s));text-align:justify;word-break:break-all;line-break:strict}
-.ab b{font-weight:600}.kg{color:%(kw_good)s}.ke{color:%(kw_evil)s}.ko{color:%(kw_gold)s}
+.ab{font-weight:%(body_weight)s;font-size:calc(%(body_px)spx*var(--s));line-height:%(body_lh)s;margin-top:calc(1.5px*var(--s));text-align:justify;word-break:break-all;line-break:strict}
+.ab .pa{font-style:italic}.ab .su b{color:inherit;font-weight:inherit}.ab .su{background:rgba(110,102,90,.22);border-radius:2px;padding:0 .15em}
+.ab{letter-spacing:%(body_ls)sem}
+.sec-row.solo .cols{width:58%%;margin:0 auto}
+.gloss{margin:calc(10px*var(--s)) calc(70px*var(--s)) 0;padding:calc(6px*var(--s)) calc(16px*var(--s)) calc(7px*var(--s));border:calc(2px*var(--s)) solid #6d665c;
+  border-radius:calc(10px*var(--s));background:rgba(120,112,100,.30)}
+.gloss h5{margin:calc(2px*var(--s)) 0 0;font-family:"SheetSerif",serif;font-weight:900;font-size:calc(15px*var(--s));line-height:1.2}
+.gloss p{margin:0 0 calc(2px*var(--s));font-weight:%(body_weight)s;font-size:calc(11.4px*var(--s));line-height:1.3;letter-spacing:%(body_ls)sem}
+.gloss p b{font-weight:700}
+.ab b{font-weight:%(kw_weight)s}.kg{color:%(kw_good)s}.ke{color:%(kw_evil)s}.ko{color:%(kw_gold)s}.km{color:%(kw_mad)s}
 .jx{display:flex;align-items:center;gap:calc(7px*var(--s));margin-top:calc(4px*var(--s));padding:calc(3.5px*var(--s)) calc(10px*var(--s));
   background:%(jinx_bg)s;border-radius:calc(7px*var(--s));font-size:calc(10px*var(--s));line-height:1.35;font-weight:700;font-style:italic;color:#2f2a25}
 .jx.nt{padding-left:calc(14px*var(--s))}
@@ -335,6 +360,13 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 #byline{transform:translate(-50%%,-50%%);white-space:nowrap;font-family:"SheetSerif",serif;font-weight:900;font-size:%(byline_px)spx;
   letter-spacing:.12em;color:%(byline)s;text-shadow:%(byline_shadow)s}
 #byline s{text-decoration:none;opacity:.55;margin:0 .9em;font-weight:400}
+#topnote{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:6px 18px;font-family:"SheetSerif",serif;color:#3a2f22;
+  background:linear-gradient(180deg,#e3cfa6,#d9c297 60%%,#d2b98b);border:1px solid #b79f72;border-radius:3px 9px 4px 8px;
+  box-shadow:0 2px 5px rgba(60,40,10,.28),inset 0 0 14px rgba(120,90,40,.22)}
+#topnote h4{margin:0 0 3px;text-align:center;font-weight:900;font-size:17px;letter-spacing:.14em;display:flex;align-items:center;justify-content:center;gap:12px}
+#topnote h4 i{width:8px;height:8px;background:#6b5536;transform:rotate(45deg)}
+#topnote p{margin:0 0 2px;font-weight:700;font-size:var(--fs);line-height:1.42;text-align:justify}
+#topnote p b{font-weight:900}
 #note{display:flex;flex-direction:column;justify-content:center;font-family:"SheetSerif",serif;color:%(note_text)s;--n:1}
 #note h4{margin:0 0 calc(5px*var(--n));text-align:center;font-weight:900;font-size:calc(15px*var(--n));letter-spacing:.22em}
 #note h4::before,#note h4::after{content:"✥";font-size:.8em;margin:0 .7em;opacity:.7;letter-spacing:0}
@@ -358,6 +390,8 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 .strip.packed .tok{max-height:28px;font-size:15px;border-width:1.5px}
 #footer.big div{font-family:"SheetSans",sans-serif;font-weight:900;font-size:16px;letter-spacing:.04em;opacity:1;margin:0;line-height:1.25}
 .strip.lined .sl{font-size:13px;padding:0 0 9px;margin-bottom:10px;border-bottom:1px solid rgba(214,196,150,.5);width:78%%;text-align:center}
+.tok.ring{border-radius:50%%;border:1.6px solid rgba(255,255,255,.85);color:#fff;background:rgba(255,255,255,.06);font-weight:700}
+#byline.plain{font-family:"SheetSans",sans-serif;font-weight:500;letter-spacing:.06em}
 .dbg{position:absolute;border:2px dashed #ff2bd6;color:#ff2bd6;font:700 12px monospace;background:rgba(255,43,214,.08);z-index:9}
 """
 
@@ -368,6 +402,11 @@ FIT_JS = """
   const set = v => main.style.setProperty('--s', v.toFixed(3));
   set(s);
   while (fit.scrollHeight > main.clientHeight && s > args.min) { s -= 0.005; set(s); }
+  const gloss = fit.querySelector('.gloss[data-auto="1"]');
+  if (gloss && s < 0.99) {                           // 名词解释框挤得正文要缩小时，不要它
+    gloss.remove(); s = args.max; set(s);
+    while (fit.scrollHeight > main.clientHeight && s > args.min) { s -= 0.005; set(s); }
+  }
   // 还有少量余高时，均匀加在各段之间，避免底部空一截
   const rows = fit.querySelectorAll('.sec-row'), spare = main.clientHeight - fit.scrollHeight;
   if (spare > 0 && rows.length > 1) {
@@ -390,21 +429,49 @@ def build_html(cfg, scale=3, debug=False):
     meta, roles = load_script(cfg)
     style = {**DEFAULT_STYLE, **cfg.get("style", {})}
     kw = {**DEFAULT_KEYWORDS, **cfg.get("keywords", {})}
+    if cfg.get("background", {"mode": "classic"}).get("mode", "image") in ("classic", "simple"):
+        kw = {**DEFAULT_KEYWORDS, **{k: DEFAULT_KEYWORDS.get(k, []) + v for k, v in background.CLASSIC_KEYWORDS.items()}}
+        if cfg.get("color_role_names", True):        # 能力里提到本剧本的角色名，按那个角色的阵营上色（两个字以上的名字才认）
+            for r in roles:
+                g = {"townsfolk": "good", "outsider": "good", "minion": "evil", "demon": "evil"}.get((r.get("team") or "").lower())
+                if g and len(r.get("name", "")) >= 2 and not any(r["name"] in v for v in kw.values()):
+                    kw[g] = kw[g] + [r["name"]]
+        kw = {**kw, **cfg.get("keywords", {})}
     bg = cfg.get("background", {"mode": "classic"})
     lay = dict(cfg.get("layout", {}))
-    bg_svg = ""
-    if bg.get("mode", "image") in ("classic", "simple"):
+    bg_svg, mode = "", bg.get("mode", "image")
+    title_spec, footer_default = cfg.get("title"), ["* 代表非首个夜晚", "非官方玩家自制剧本"]
+    if mode in ("classic", "simple"):
         W, H = background.CLASSIC_SIZE
         lay = {**background.CLASSIC_LAYOUT, **lay}
         style = {**DEFAULT_STYLE, **background.CLASSIC_STYLE, **cfg.get("style", {})}
-        bg_svg = background.classic_svg(bg.get("theme", "navy"))
-        bg_css = ""
+        bg_svg, bg_css = background.classic_svg(bg.get("theme", "olive"), bg.get("decor", "none"), bg.get("overlays"), cfg["_dir"]), ""
+        footer_default = background.CLASSIC_FOOTER
+    elif mode == "wave":
+        W, H = background.WAVE_SIZE
+        lay = {**background.WAVE_LAYOUT, **lay}
+        style = {**DEFAULT_STYLE, **background.WAVE_STYLE, **cfg.get("style", {})}
+        bg_svg, bg_css = background.wave_svg(bg.get("theme", "navy")), ""
+        footer_default = background.WAVE_FOOTER
     else:
         uri, W, H = background.prepare(_p(cfg, bg["file"]), cfg.get("size", [1024])[0], scale, bg.get("recolor"))
         bg_css = f'url("{uri}")'
     ic = Icons(cfg, roles)
     name = cfg.get("name") or meta.get("name") or "未命名剧本"
     author = cfg.get("author") or meta.get("author") or ""
+
+    rules = cfg["rules"] if "rules" in cfg else cfg.get("_meta_rules", [])     # sheet.json 没写就用剧本 JSON 里的特殊规则
+    top_fs = 0
+    if mode in ("classic", "simple"):
+        if not isinstance(title_spec, dict) and title_spec is not False:   # 不写就按剧本名挑一个；写数字是 titles 备选图上的编号
+            title_spec = background.classic_title(name, bg.get("theme", "olive"), title_spec if isinstance(title_spec, int) else None)
+        if rules and style.get("rules") in ("auto", "top"):
+            n = sum(len(r.get("text", "")) + len(r.get("name", "")) + 2 for r in rules)
+            tw, th = background.CLASSIC_LAYOUT_RULES["topnote"][2:]
+            fs = min(12.5, ((tw - 36) * (th - (34 if cfg.get("rules_title") or len(rules) == 1 else 14)) / (1.5 * max(n, 1))) ** .5)
+            if fs >= 8.4 or style.get("rules") == "top":
+                top_fs = max(fs, 7.2)
+                lay = {**lay, **background.CLASSIC_LAYOUT_RULES, **cfg.get("layout", {})}
 
     body = [bg_svg]
     # 正文
@@ -422,15 +489,37 @@ def build_html(cfg, scale=3, debug=False):
                         f'<span>{html.escape(s["title"])}</span><i></i>{tail}</div><div class="cols">'
                         + "".join(role_html(r, cfg, ic, style, kw, s["kind"]) for r in s["roles"]) + "</div></div>")
         one = half or len(row[0]["roles"]) == 1          # 只有一个角色时让它占满整行
-        rows_html.append(f'<div class="sec-row{" half" if one else ""}">{"".join(secs)}</div>')
-    rules = cfg["rules"] if "rules" in cfg else cfg.get("_meta_rules", [])     # sheet.json 没写就用剧本 JSON 里的特殊规则
-    if rules and (style.get("rules") == "bottom" or not lay.get("note")):
+        solo = style.get("solo_center") and len(row) == 1 and len(row[0]["roles"]) == 1 and len(row[0]["roles"][0].get("ability", "")) < 90
+        rows_html.append(f'<div class="sec-row{" half" if one else ""}{" solo" if solo else ""}">{"".join(secs)}</div>')
+    if top_fs:
+        x0, y0, w0, h0 = lay["topnote"]
+        inner = f'<h4><i></i>{html.escape(cfg["rules_title"])}<i></i></h4>' if cfg.get("rules_title") else ""
+        for r in rules:
+            nm = f'<b>{html.escape(r["name"])}：</b>' if r.get("name") and (len(rules) > 1 or cfg.get("rules_title")) else ""
+            if r.get("name") and not nm:
+                inner += f'<h4><i></i>{html.escape(r["name"])}<i></i></h4>'
+            inner += f'<p>{nm}{colorize(r["text"], kw, style)}</p>'
+        body.append(f'<div id="topnote" class="abs" style="left:{x0}px;top:{y0}px;width:{w0}px;height:{h0}px;--fs:{top_fs:.2f}px">{inner}</div>')
+        rules = []
+    if rules and (style.get("rules") in ("bottom", "auto", "top") or not lay.get("note")):
         inner = ""
         for r in rules:
             inner += (f'<h5>{html.escape(r["name"])}</h5>' if r.get("name") else "") + f'<p>{colorize(r["text"], kw, style)}</p>'
         head = f'<h5 class="rt0">{html.escape(cfg["rules_title"])}</h5>' if cfg.get("rules_title") else ""
         rows_html.append(f'<div class="rules-box">{head}{inner}</div>')
         rules = []
+    gl = cfg.get("glossary", style.get("glossary", False))
+    if gl:                                           # 底部的名词解释框（博物馆的官方剧本都有）；放不下时自动去掉
+        text_all = " ".join(r.get("ability", "") for r in roles)
+        terms = [t for t in background.GLOSSARY if (gl is True or gl == "auto" or t[0] in gl) and any(k in text_all for k in t[1])]
+        if isinstance(gl, list):
+            terms += [(g["name"], [], g["text"], g.get("kind", "evil")) for g in gl if isinstance(g, dict)]
+        else:                                        # 自动：疯狂、复活、可能里放最靠前的一个，再加中毒/醉酒，最多两条
+            terms = terms[:1] + [t for t in terms[1:] if t[0].startswith("中毒")] if terms and not terms[0][0].startswith("中毒") else terms[:1]
+        if terms:
+            inner = "".join(f'<h5 style="color:{style.get(kind, style["evil"]) if kind in ("good", "evil") else kind}">{html.escape(nm)}</h5><p>{colorize(tx, kw, style)}</p>'
+                            for nm, _, tx, kind in terms[:3])
+            rows_html.append(f'<div class="gloss" data-auto="{0 if isinstance(gl, list) else 1}">{inner}</div>')
     body.append(f'<div id="main" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div id="fit">{"".join(rows_html)}</div></div>')
     # 两侧夜晚顺序
     for key, which, label in (("left", "first", "首个夜晚"), ("right", "other", "其他夜晚")):
@@ -441,12 +530,18 @@ def build_html(cfg, scale=3, debug=False):
     # 标题
     if lay.get("title") and cfg.get("title") is not False:
         cx, cy, tw, th = lay["title"]
-        body.append(f'<svg class="abs" style="left:0;top:0;overflow:visible" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-                    + title.placed(name, cfg.get("title") or {}, cx, cy, tw, th) + "</svg>")
+        if isinstance(title_spec, dict) and title_spec.get("image"):       # 作者自己的标题图（透明底 PNG），按标题区大小放进去
+            with open(_p(cfg, title_spec["image"]), "rb") as f:
+                uri = "data:image/png;base64," + base64.b64encode(f.read()).decode()
+            k = title_spec.get("scale", 1)
+            body.append(f'<img class="abs" src="{uri}" style="left:{cx - tw * k / 2}px;top:{cy - th * k / 2}px;width:{tw * k}px;height:{th * k}px;object-fit:contain">')
+        else:
+          body.append(f'<svg class="abs" style="left:0;top:0;overflow:visible" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+                      + title.placed(name, title_spec or {}, cx, cy, tw, th) + "</svg>")
     if lay.get("byline"):
         tpl = cfg.get("byline", "剧本作者：{author}" if style.get("players_in_header") else "作者：{author}<s>|</s>支持 {players} 人")
         text = tpl.format(author=html.escape(author), players=cfg.get("players", "7-15"), name=html.escape(name))
-        body.append(f'<div id="byline" class="abs" style="left:{lay["byline"][0]}px;top:{lay["byline"][1]}px">{text}</div>')
+        body.append(f'<div id="byline" class="abs{" plain" if style.get("byline_plain") else ""}" style="left:{lay["byline"][0]}px;top:{lay["byline"][1]}px">{text}</div>')
     # 右上角规则纸条
     if lay.get("note") and rules:
         x, y, w, h = lay["note"][:4]
@@ -458,7 +553,7 @@ def build_html(cfg, scale=3, debug=False):
         body.append(f'<div id="note" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg)"><div>{inner}</div></div>')
     # 页脚
     if lay.get("footer"):
-        lines = cfg.get("footer", background.CLASSIC_FOOTER if style.get("footer_big") else ["* 代表非首个夜晚", "非官方玩家自制剧本"])
+        lines = cfg.get("footer", footer_default)
         body.append(f'<div id="footer" class="abs{" big" if style.get("footer_big") else ""}" style="left:{lay["footer"][0]}px;top:{lay["footer"][1]}px">'
                     + "".join(f"<div>{html.escape(t)}</div>" for t in lines) + "</div>")
     if debug:
@@ -472,7 +567,9 @@ def build_html(cfg, scale=3, debug=False):
             else:
                 body.append(f'<div class="dbg" style="left:{v[0] - 60}px;top:{v[1] - 9}px;width:120px;height:18px">{k}</div>')
     css = CSS % {**style, "sans": fonts.font_path("sans"), "serif": fonts.font_path("serif"), "W": W, "H": H, "bg": bg_css,
-                 "gap": style["columns_gap"], "byline_px": style.get("byline_px", 12.5)}
+                 "gap": style["columns_gap"], "byline_px": style.get("byline_px", 12.5),
+                 "header_line": style.get("header_line") or "currentColor", "header_line_op": 1 if style.get("header_line") else .55,
+                 "body_weight": style.get("body_weight", 400), "kw_weight": 700, "body_ls": style.get("body_ls", 0)}
     doc = f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(body)}</body></html>'
     return doc, (W, H), style, ic
 

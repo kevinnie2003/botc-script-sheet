@@ -36,7 +36,8 @@ def cmd_init(a):
             print("⚠ 没能自动找到纸面区域，请手动填写 layout", file=sys.stderr)
     else:
         cfg["background"] = {"mode": "classic", "theme": a.theme}
-    cfg["title"] = {"style": "gradient", "font": "huangyou", "scheme": "G", "schemes": {"0": "R"}}
+    if a.bg:                                         # 经典风格不写 title 就用它自带的毛笔标题
+        cfg["title"] = {"style": "gradient", "font": "huangyou", "scheme": "G", "schemes": {"0": "R"}}
     cfg["rules_title"] = "额外规则"
     cfg["rules"] = []
     cfg["english"] = {r["id"]: "" for r in roles}
@@ -96,7 +97,11 @@ def _header_doc(cfg, variants, scale=1):
     if bg.get("mode", "image") in ("classic", "simple"):
         W, H = background.CLASSIC_SIZE
         lay = {**background.CLASSIC_LAYOUT, **lay}
-        back = background.classic_svg(bg.get("theme", "navy"))
+        back = background.classic_svg(bg.get("theme", "olive"), bg.get("decor", "none"), bg.get("overlays"), cfg["_dir"])
+    elif bg.get("mode") == "wave":
+        W, H = background.WAVE_SIZE
+        lay = {**background.WAVE_LAYOUT, **lay}
+        back = background.wave_svg(bg.get("theme", "navy"))
     else:
         uri, W, H = background.prepare(render._p(cfg, bg["file"]), cfg.get("size", [1024])[0], 2, bg.get("recolor"))
         back = f'<img src="{uri}" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px">'
@@ -123,6 +128,9 @@ def _header_doc(cfg, variants, scale=1):
 def cmd_titles(a):
     cfg = render.load_config(a.config)
     variants = list(title.PRESETS)
+    classic = cfg.get("background", {}).get("mode", "classic") in ("classic", "simple")
+    if classic:                                      # 经典风格：纸面上用的那一组，颜色跟着主题
+        variants = background.classic_titles(cfg.get("background", {}).get("theme", "olive"))
     if a.presets:
         variants = [(p.get("label", f"自定义 {i + 1}"), p) for i, p in enumerate(json.load(open(a.presets, encoding="utf-8")))]
     doc, size = _header_doc(cfg, variants)
@@ -131,14 +139,18 @@ def cmd_titles(a):
     img.convert("RGB").save(out, quality=90)
     print(f"已生成 {out}（共 {len(variants)} 个，编号从 1 起）")
     for i, (label, spec) in enumerate(variants):
-        print(f'{i + 1:2d}  {label}\n    "title": {json.dumps(spec, ensure_ascii=False)}')
+        print(f'{i + 1:2d}  {label}\n    "title": {i + 1 if classic and not a.presets else json.dumps(spec, ensure_ascii=False)}')
 
 
 def cmd_logo(a):
     cfg = render.load_config(a.config)
     meta, _ = render.load_script(cfg)
     name = cfg.get("name") or meta.get("name")
-    t = title.build(name, cfg.get("title") or {})
+    spec = cfg.get("title") or {}
+    if not isinstance(spec, dict) or (not spec and cfg.get("background", {}).get("mode", "classic") in ("classic", "simple")):
+        m, _ = render.load_script(cfg)
+        spec = background.classic_title(cfg.get("name") or m.get("name") or "", cfg.get("background", {}).get("theme", "olive"), spec if isinstance(spec, int) else None)
+    t = title.build(name, spec)
     w, h = int(t["w"]) + 2, int(t["h"]) + 2
     doc = (f'<!doctype html><body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
            f'viewBox="0 0 {w} {h}">{t["svg"]}</svg></body>')
@@ -214,7 +226,7 @@ def main(argv=None):
     p.set_defaults(fn=cmd_render)
     p = sub.add_parser("init", help="根据剧本 JSON（和背景图）生成 sheet.json 初稿")
     p.add_argument("script"); p.add_argument("--bg", help="AI 生成的背景模板；不给则用代码背景")
-    p.add_argument("--theme", default="navy", help="经典风格主题：" + " / ".join(background.THEMES))
+    p.add_argument("--theme", default="olive", help="经典风格主题：" + " / ".join(background.THEMES))
     p.add_argument("-o", "--out"); p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_init)
     p = sub.add_parser("check", help="检查剧本 JSON：人数、夜晚顺序、缺图标、相克等")

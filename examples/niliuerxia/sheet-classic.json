@@ -6,14 +6,6 @@
     "mode": "classic",
     "theme": "navy"
   },
-  "title": {
-    "style": "gradient",
-    "font": "mashan",
-    "scheme": "P",
-    "size": 190,
-    "drips": false,
-    "spacing": 18
-  },
   "sections": [
     [
       "townsfolk"
@@ -73,5 +65,6 @@
     "nlex_jiangren": "Oarsman"
   },
   "rules_title": "",
-  "rules": []
+  "rules": [],
+  "title": 5
 }

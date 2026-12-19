@@ -16,6 +16,7 @@ which fonts the browser has, and each character can get its own size, tilt and c
 import math
 import os
 import random
+import re
 
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
@@ -38,6 +39,8 @@ SCHEMES = {
     "N": ([("0", "#3f72b8"), (".55", "#173a78"), ("1", "#0a1c44")], "#e2efff", "#020814"),     # 深蓝
     "B": ([("0", "#c6eeff"), (".5", "#39a9f0"), ("1", "#1562c2")], "#ffffff", "#04183a"),      # 亮蓝
     "P": ([("0", "#eef2ff"), (".5", "#9aa2f5"), ("1", "#6a4fd0")], None, "#0b0f2c"),           # 蓝紫
+    "T": ([("0", "#56505a"), (".5", "#463f47"), ("1", "#363039")], None, "#efe7d6"),           # 墨灰（经典风格，浅色描边）
+    "C": ([("0", "#b8584a"), (".5", "#a44a3f"), ("1", "#8c3a32")], None, "#efe7d6"),           # 砖红（经典风格，浅色描边）
     "D": ([("0", "#8e1a1f"), (".55", "#4a0b10"), ("1", "#1c0406")], "#f6e2d6", "#000000"),     # 黑红
 }
 
@@ -115,6 +118,24 @@ def _grad(gid, stops):
             + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops) + "</linearGradient>")
 
 
+def _hex(c):
+    c = c.lstrip("#")
+    return [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def _mix(a, b, t):
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(_hex(a), _hex(b)))
+
+
+def scheme(name):
+    """A named scheme, or a colour of your own: "#2b5b6a"（纸面上用，浅色描边）."""
+    if name in SCHEMES:
+        return SCHEMES[name]
+    if isinstance(name, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", name):
+        return ([("0", _mix(name, "#ffffff", .2)), (".5", name), ("1", _mix(name, "#000000", .3))], None, "#f1e9d8")
+    raise SystemExit(f"未知配色 {name!r}；可用：{', '.join(SCHEMES)}，或 #rrggbb")
+
+
 def _shadow(uid, dy=6, blur=5, op=.8):
     return (f'<filter id="{uid}sh" x="-20%" y="-30%" width="140%" height="180%">'
             f'<feDropShadow dx="0" dy="{dy}" stdDeviation="{blur}" flood-color="#000" flood-opacity="{op}"/></filter>')
@@ -145,7 +166,14 @@ def _gradient(text, spec, uid):
     x = 0.0
     chars = []
     for i, ch in enumerate(text):
-        sch = _per_char(spec.get("schemes"), i, default, n)
+        sch_spec = spec.get("schemes")
+        if isinstance(sch_spec, str) and sch_spec.startswith("half:"):      # "half:C" = 后一半的字用 C 配色
+            sch = sch_spec[5:] if i >= (n + 1) // 2 else default
+        elif isinstance(sch_spec, str) and sch_spec.startswith("blend:"):   # "blend:#1f6f7a>#c2632b" = 逐字从一个颜色过渡到另一个
+            c1, c2 = sch_spec[6:].split(">")
+            sch = _mix(c1, c2, i / max(1, n - 1))
+        else:
+            sch = _per_char(sch_spec, i, default, n)
         k = _per_char(spec.get("sizes"), i, 1 + jitter * (0.10 if i == 0 else rnd.uniform(-.07, .05)))
         rot = _per_char(spec.get("rots"), i, jitter * rnd.uniform(-5, 5))
         dy = _per_char(spec.get("dys"), i, jitter * rnd.uniform(-7, 7))
@@ -175,10 +203,9 @@ def _gradient(text, spec, uid):
     x1 = max(c[2][2] for c in chars) + pad
     y1 = max(c[2][3] for c in chars) + pad * 1.6
     used = sorted({c[1] for c in chars})
-    for sname in used:
-        if sname not in SCHEMES:
-            raise SystemExit(f"未知配色 {sname!r}；可用：{', '.join(SCHEMES)}")
-    defs = _shadow(uid) + "".join(_grad(f"{uid}g{sname}", SCHEMES[sname][0]) for sname in used)
+    gid = {sname: f"{uid}g{k}" for k, sname in enumerate(used)}
+    sh = spec.get("shadow", True)
+    defs = (_shadow(uid, 4, 3.5, sh) if isinstance(sh, float) else _shadow(uid)) + "".join(_grad(gid[sname], scheme(sname)[0]) for sname in used)
     if rough:
         defs += (f'<filter id="{uid}ro" x="-10%" y="-10%" width="120%" height="130%"><feTurbulence type="fractalNoise" '
                  f'baseFrequency=".04" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="{rough}"/></filter>')
@@ -188,16 +215,17 @@ def _gradient(text, spec, uid):
     body = ""
     for layer in (0, 1, 2):                   # 先画所有字的外描边，避免相邻字互相压住
         for d, sname, _ in chars:
-            stops, light, dark = SCHEMES[sname]
+            stops, light, dark = scheme(sname)
             if layer == 0:
                 body += f'<path d="{d}" fill="{dark}" stroke="{dark}" stroke-width="{so + sb + (sl if light else 0):.1f}" stroke-linejoin="round"/>'
             elif layer == 1 and light:
                 body += f'<path d="{d}" fill="{light}" stroke="{light}" stroke-width="{sl + sb:.1f}" stroke-linejoin="round"/>'
             elif layer == 2:
-                extra = f' stroke="url(#{uid}g{sname})" stroke-width="{sb:.1f}" stroke-linejoin="round"' if sb else ""
-                body += f'<path d="{d}" fill="url(#{uid}g{sname})"{extra}/>'
+                extra = f' stroke="url(#{gid[sname]})" stroke-width="{sb:.1f}" stroke-linejoin="round"' if sb else ""
+                body += f'<path d="{d}" fill="url(#{gid[sname]})"{extra}/>'
     inner = f'<g filter="url(#{uid}ro)">{body}</g>' if rough else body
-    svg = f'<defs>{defs}</defs><g transform="translate({-x0:.1f} {-y0:.1f})" filter="url(#{uid}sh)">{inner}</g>'
+    flt = f' filter="url(#{uid}sh)"' if spec.get("shadow", True) else ""
+    svg = f'<defs>{defs}</defs><g transform="translate({-x0:.1f} {-y0:.1f})"{flt}>{inner}</g>'
     return {"svg": svg, "w": x1 - x0, "h": y1 - y0}
 
 

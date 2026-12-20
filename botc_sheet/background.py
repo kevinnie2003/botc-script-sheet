@@ -101,8 +101,8 @@ THEMES = {
 CLASSIC_SIZE = (1024, 1384)
 CLASSIC_LAYOUT = {
     "main": [72, 116, 880, 1180],
-    "left": [3, 236, 54, 900],
-    "right": [967, 236, 54, 900],
+    "left": [3, 236, 54, 1030],
+    "right": [967, 236, 54, 1030],
     "title": [500, 55, 600, 104], "byline": [690, 106], "footer": [512, 1350],
 }
 # 经典风格下与图片模板不同的默认样式
@@ -112,7 +112,7 @@ CLASSIC_STYLE = {
     "mark": "", "token": "ring", "strip": "packed", "rules": "auto", "players_in_header": True, "footer_big": True,
     "byline_px": 13, "byline": "#2a2522", "byline_shadow": "none", "byline_plain": True, "header_line": "#3a3632",
     "good": "#1f6f9c", "evil": "#8c2a26", "kw_good": "#1f5f8c", "kw_evil": "#9c2f2a", "text": "#26221f", "body_weight": 500, "name_px": 18.5, "body_px": 13.5, "body_lh": 1.22, "body_ls": .04, "icon": 54,
-    "footer": "#ffffff", "strip_label": "#ffffff", "max_scale": 1.1,
+    "footer": "#ffffff", "strip_label": "#ffffff", "max_scale": 1.1, "min_scale": 0.5, "spare_gap": 70, "bottom_room": 24,
 }
 CLASSIC_FOOTER = ["*代表", "非首个夜晚"]
 # 多上色的词，三种风格都用（博物馆的习惯：好事蓝、坏事红、说书人裁定的棕）

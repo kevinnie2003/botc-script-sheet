@@ -284,7 +284,7 @@ def role_html(r, cfg, ic, style, kw, kind):
     return "".join(out)
 
 
-def strip_html(order, label, ic, style):
+def strip_html(order, label, ic, style, height=0):
     cells = []
     for item in order:
         if item in ("dusk", "dawn") and style["token"] == "text":
@@ -302,7 +302,11 @@ def strip_html(order, label, ic, style):
         lab = f'<div class="sl"><span>{html.escape(label[0])}<br>{html.escape(label[1])}</span><span>{html.escape(label[2])}<br>{html.escape(label[3])}</span></div>'
     else:
         lab = f'<div class="sl">{html.escape(label)}</div>'
-    return f'{lab}<div class="sc">{"".join(cells)}</div>'
+    var = ""
+    if style.get("strip") == "packed" and height:              # 图标按数量定大小（最大 44），从窄条顶上往下排
+        size = max(16, min(style.get("strip_icon", 44), (height - 60) // max(1, len(cells)) - 7))
+        var = f' style="--tk:{size}px;gap:{min(7, size / 4):.1f}px"'
+    return f'{lab}<div class="sc"{var}>{"".join(cells)}</div>'
 
 
 CSS = r"""
@@ -386,11 +390,11 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 .rules-box p{margin:0 0 calc(3px*var(--s));font-size:calc(12.2px*var(--s));line-height:1.45}
 .rules-box p b{font-weight:600}
 .strip.packed .sl{display:flex;gap:2px;font-family:"SheetSans",sans-serif;font-weight:900;font-size:17px;line-height:1.1;letter-spacing:0;color:#fff;padding:0 0 10px;white-space:normal}
-.strip.packed{justify-content:center}
+.strip.packed{justify-content:flex-start}
 .strip.packed .sc{flex:0 1 auto;justify-content:flex-start;gap:7px}
-.strip.packed .tk{flex:0 1 31px}
-.strip.packed .tk svg,.strip.packed .tk img{max-height:31px}
-.strip.packed .tok{max-height:28px;font-size:15px;border-width:1.5px}
+.strip.packed .tk{flex:0 0 var(--tk,31px)}
+.strip.packed .tk svg,.strip.packed .tk img,.strip.packed .tk .noicon{max-height:var(--tk,31px)}
+.strip.packed .tok{max-height:calc(var(--tk,31px)*.9);font-size:calc(var(--tk,31px)*.48);border-width:1.5px}
 #footer.big div{font-family:"SheetSans",sans-serif;font-weight:900;font-size:16px;letter-spacing:.04em;opacity:1;margin:0;line-height:1.25}
 .strip.lined .sl{font-size:13px;padding:0 0 9px;margin-bottom:10px;border-bottom:1px solid rgba(214,196,150,.5);width:78%%;text-align:center}
 .tok.ring{border-radius:50%%;border:1.6px solid rgba(255,255,255,.85);color:#fff;background:rgba(255,255,255,.06);font-weight:700}
@@ -404,16 +408,17 @@ FIT_JS = """
   let s = args.max;
   const set = v => main.style.setProperty('--s', v.toFixed(3));
   set(s);
-  while (fit.scrollHeight > main.clientHeight && s > args.min) { s -= 0.005; set(s); }
+  const room = main.clientHeight - (args.room || 0);   // 底部留给墨迹的位置，最后一个框不会贴着它、被裁掉
+  while (fit.scrollHeight > room && s > args.min) { s -= 0.005; set(s); }
   const gloss = fit.querySelector('.gloss[data-auto="1"]');
   if (gloss && s < 0.99) {                           // 名词解释框挤得正文要缩小时，不要它
     gloss.remove(); s = args.max; set(s);
-    while (fit.scrollHeight > main.clientHeight && s > args.min) { s -= 0.005; set(s); }
+    while (fit.scrollHeight > room && s > args.min) { s -= 0.005; set(s); }
   }
-  // 还有少量余高时，均匀加在各段之间，避免底部空一截
-  const rows = fit.querySelectorAll('.sec-row'), spare = main.clientHeight - fit.scrollHeight;
+  // 还有余高时，平均加在各段之间，不让底部空一大截
+  const rows = fit.querySelectorAll('.sec-row'), spare = room - fit.scrollHeight;
   if (spare > 0 && rows.length > 1) {
-    const add = Math.min(spare / (rows.length - 1), 16 * s);
+    const add = Math.min(spare / (rows.length - 1), (args.spare || 16) * s);
     rows.forEach((r, i) => { if (i < rows.length - 1) r.style.marginBottom = (5 * s + add) + 'px'; });
   }
   const note = document.getElementById('note');
@@ -423,7 +428,7 @@ FIT_JS = """
     setn(n);
     while ((inner.scrollHeight > note.clientHeight || inner.scrollWidth > note.clientWidth) && n > 0.5) { n -= 0.02; setn(n); }
   }
-  return {scale: s, overflow: fit.scrollHeight - main.clientHeight};
+  return {scale: s, overflow: fit.scrollHeight - room};
 }
 """
 
@@ -529,7 +534,7 @@ def build_html(cfg, scale=3, debug=False):
         if lay.get(key):
             x, y, w, h = lay[key]
             body.append(f'<div class="abs strip {style.get("strip", "spread")}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">'
-                        + strip_html(night_order(roles, cfg, which), cfg.get("strip_labels", {}).get(which, label), ic, style) + "</div>")
+                        + strip_html(night_order(roles, cfg, which), cfg.get("strip_labels", {}).get(which, label), ic, style, h) + "</div>")
     # 标题
     if lay.get("title") and cfg.get("title") is not False:
         cx, cy, tw, th = lay["title"]
@@ -541,7 +546,7 @@ def build_html(cfg, scale=3, debug=False):
         else:
           body.append(f'<svg class="abs" style="left:0;top:0;overflow:visible" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
                       + title.placed(name, title_spec or {}, cx, cy, tw, th) + "</svg>")
-    if lay.get("byline"):
+    if lay.get("byline") and (author.strip() or "byline" in cfg or not style.get("players_in_header")):   # 没写作者就不写“剧本作者：”
         tpl = cfg.get("byline", "剧本作者：{author}" if style.get("players_in_header") else "作者：{author}<s>|</s>支持 {players} 人")
         text = tpl.format(author=html.escape(author), players=cfg.get("players", "7-15"), name=html.escape(name))
         body.append(f'<div id="byline" class="abs{" plain" if style.get("byline_plain") else ""}" style="left:{lay["byline"][0]}px;top:{lay["byline"][1]}px">{text}</div>')
@@ -607,7 +612,7 @@ def render(cfg_path, out=None, scale=None, debug=False):
     cfg = load_config(cfg_path)
     scale = scale or cfg.get("scale", 3)
     doc, size, style, ic = build_html(cfg, scale, debug)
-    img, res = screenshot(doc, size, scale, FIT_JS, {"max": style["max_scale"], "min": style["min_scale"]})
+    img, res = screenshot(doc, size, scale, FIT_JS, {"max": style["max_scale"], "min": style["min_scale"], "spare": style.get("spare_gap", 16), "room": style.get("bottom_room", 0)})
     if cfg.get("crop"):
         y0, y1 = cfg["crop"]
         img = img.crop((0, int(y0 * scale), img.width, int(y1 * scale)))

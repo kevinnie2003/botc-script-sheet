@@ -6,7 +6,9 @@
   "prefix": "sydz",
   "rules_title": "额外规则",
   "rules": [
-    {"text": "为了确保审判日降临，说书人可以在最后一晚保护一些死亡，随后告知保护的死亡有哪些。"}
+    {
+      "text": "为了确保审判日降临，说书人可以在最后一晚保护一些死亡，随后告知保护的死亡有哪些。"
+    }
   ],
   "roles": [
     {
@@ -15,7 +17,9 @@
       "team": "townsfolk",
       "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/6/6e/Slayer.png",
-      "reminders": ["失去能力"]
+      "reminders": [
+        "失去能力"
+      ]
     },
     {
       "name": "游侠",
@@ -23,7 +27,10 @@
       "team": "townsfolk",
       "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：如果他是爪牙，他死亡；如果他是镇民，你死亡。",
       "icon": "icons/sydz_youxia.png",
-      "reminders": ["死亡", "失去能力"],
+      "reminders": [
+        "死亡",
+        "失去能力"
+      ],
       "other": "如果游侠还未使用能力：他可以选择一名玩家。"
     },
     {
@@ -32,7 +39,10 @@
       "team": "townsfolk",
       "ability": "在你的首个夜晚，你会得知一个在场的爪牙角色。每局游戏限一次，你可以在白天公开选择一名玩家：如果他是你得知的角色，他死亡。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/4/44/Daoke.png",
-      "reminders": ["追杀", "失去能力"],
+      "reminders": [
+        "追杀",
+        "失去能力"
+      ],
       "first": "向刀客展示一个在场的爪牙角色。"
     },
     {
@@ -41,7 +51,10 @@
       "team": "townsfolk",
       "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：如果当晚他被恶魔攻击，一名存活的邪恶玩家会代替他被攻击，且你重获能力。",
       "icon": "icons/sydz_langren.png",
-      "reminders": ["弹刀", "失去能力"],
+      "reminders": [
+        "弹刀",
+        "失去能力"
+      ],
       "other": "如果浪人还未使用能力：他可以选择一名玩家。"
     },
     {
@@ -50,7 +63,9 @@
       "team": "townsfolk",
       "ability": "每个白天，你可以公开发表一个声明。如果该声明正确，在当晚会有一名玩家死亡。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/a/a4/Gossip.png",
-      "reminders": ["死亡"],
+      "reminders": [
+        "死亡"
+      ],
       "other": "如果造谣者今天的声明正确：选择一名玩家死亡。"
     },
     {
@@ -59,7 +74,9 @@
       "team": "townsfolk",
       "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/8/8a/Gambler.png",
-      "reminders": ["死亡"],
+      "reminders": [
+        "死亡"
+      ],
       "other": "赌徒选择一名玩家和一个角色：如果猜错，赌徒死亡。"
     },
     {
@@ -68,7 +85,9 @@
       "team": "townsfolk",
       "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/4/43/Virgin.png",
-      "reminders": ["失去能力"]
+      "reminders": [
+        "失去能力"
+      ]
     },
     {
       "name": "半人马",
@@ -76,7 +95,10 @@
       "team": "townsfolk",
       "ability": "每个夜晚，你要选择一名其他玩家（与上个夜晚不同）：如果他的角色类型与你上个夜晚选择的玩家相同，他死亡。",
       "icon": "https://user-images.klutzbanana.com/rg8xi8e0d153ejq255gsstyf.png",
-      "reminders": ["被选择", "死亡"],
+      "reminders": [
+        "被选择",
+        "死亡"
+      ],
       "first": "半人马选择一名其他玩家：放置“被选择”标记。",
       "other": "半人马选择一名其他玩家（与上个夜晚不同）：如果角色类型与上次选择的玩家相同，该玩家死亡。"
     },
@@ -86,7 +108,9 @@
       "team": "townsfolk",
       "ability": "每个夜晚*，死亡延迟到你同意死亡名单之后才会发生。如果你不同意，当晚有且只有你死亡。",
       "icon": "icons/sydz_nvwushen.png",
-      "reminders": ["死亡"],
+      "reminders": [
+        "死亡"
+      ],
       "other": "向女武神展示今晚的死亡名单：如果她不同意，今晚只有她死亡。"
     },
     {
@@ -95,7 +119,10 @@
       "team": "townsfolk",
       "ability": "每局游戏限一次，在夜晚时*，你可以选择一名死亡的玩家：如果他是镇民，你会将他起死回生。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/b/b1/Professor.png",
-      "reminders": ["复活", "失去能力"],
+      "reminders": [
+        "复活",
+        "失去能力"
+      ],
       "other": "如果教授还未使用能力：他可以选择一名死亡的玩家。"
     },
     {
@@ -104,7 +131,9 @@
       "team": "townsfolk",
       "ability": "每个夜晚*，如果当天无人死于处决，你会被唤醒并要选择一名玩家：如果他是爪牙，他死亡。",
       "icon": "icons/sydz_yueguangqishi.png",
-      "reminders": ["死亡"],
+      "reminders": [
+        "死亡"
+      ],
       "other": "如果今天无人死于处决：唤醒月光骑士，他选择一名玩家。"
     },
     {
@@ -113,7 +142,10 @@
       "team": "townsfolk",
       "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，且当晚恶魔不能攻击。如果你杀死了恶魔，你和他交换角色和阵营。",
       "icon": "icons/sydz_liemoren.png",
-      "reminders": ["死亡", "失去能力"],
+      "reminders": [
+        "死亡",
+        "失去能力"
+      ],
       "other": "如果猎魔人还未使用能力：他可以选择一名玩家。"
     },
     {
@@ -122,7 +154,9 @@
       "team": "townsfolk",
       "ability": "每个夜晚*，你可以选择一名玩家：如果他使用过“限一次”的能力，他重新获得该能力，即使他已死亡。",
       "icon": "icons/sydz_yuehantituo.png",
-      "reminders": ["重获能力"],
+      "reminders": [
+        "重获能力"
+      ],
       "other": "约翰提托可以选择一名玩家：如果该玩家使用过“限一次”的能力，他重新获得该能力。"
     },
     {
@@ -131,7 +165,9 @@
       "team": "outsider",
       "ability": "每局游戏你只能发起提名一次。当你发起提名时，如果被你提名的玩家不是恶魔，他死亡。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/c/ce/Golem.png",
-      "reminders": ["无法提名"]
+      "reminders": [
+        "无法提名"
+      ]
     },
     {
       "name": "酒鬼",
@@ -139,7 +175,9 @@
       "team": "outsider",
       "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
-      "remindersGlobal": ["是酒鬼"]
+      "remindersGlobal": [
+        "是酒鬼"
+      ]
     },
     {
       "name": "隐士",
@@ -147,7 +185,11 @@
       "team": "outsider",
       "ability": "你拥有所有外来者能力。[-0~1外来者]",
       "icon": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png",
-      "reminders": ["1", "2", "3"]
+      "reminders": [
+        "1",
+        "2",
+        "3"
+      ]
     },
     {
       "name": "呆瓜",
@@ -157,13 +199,18 @@
       "icon": "https://clocktower-wiki.gstonegames.com/images/f/f6/Klutz.png"
     },
     {
-      "name": "曲作家",
-      "en": "Composer",
+      "name": "惊喜礼物",
+      "en": "Surprise Gift",
       "team": "minion",
-      "ability": "每个夜晚*，你可以选择一名玩家：当晚他要选择一名玩家，如果他选择了你，你死亡，否则他死亡。",
-      "icon": "icons/sydz_quzuojia.png",
-      "reminders": ["被选择", "死亡"],
-      "other": "曲作家可以选择一名玩家：唤醒该玩家，让他选择一名玩家。"
+      "ability": "每个夜晚，你可以选择一名玩家：直到你更改选择，如果他被其他玩家的能力选择，他死亡，且你失去能力。",
+      "icon": "icons/sydz_jingxiliwu.png",
+      "reminders": [
+        "礼物",
+        "死亡",
+        "失去能力"
+      ],
+      "other": "惊喜礼物可以选择一名玩家：移动“礼物”标记。带有“礼物”标记的玩家被其他玩家的能力选择时：他死亡，惊喜礼物失去能力。",
+      "first": "惊喜礼物可以选择一名玩家：放置“礼物”标记。"
     },
     {
       "name": "哥布林",
@@ -178,7 +225,9 @@
       "team": "minion",
       "ability": "每个夜晚，你要选择一个角色：下个白天，如果该角色在场，他会被公开询问一个是非问题。没有答对的玩家可能会被处决。",
       "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/e/e0/q5j2j5gs8pph5qj0ggibdqk0dgth31g.png",
-      "reminders": ["提问"],
+      "reminders": [
+        "提问"
+      ],
       "first": "斯芬克斯选择一个角色。",
       "other": "斯芬克斯选择一个角色。"
     },
@@ -188,26 +237,73 @@
       "team": "minion",
       "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，即使因为任何原因让他不会死亡。",
       "icon": "https://clocktower-wiki.gstonegames.com/images/6/69/Assassin.png",
-      "reminders": ["死亡", "失去能力"],
+      "reminders": [
+        "死亡",
+        "失去能力"
+      ],
       "other": "如果刺客还未使用能力：他可以选择一名玩家，该玩家死亡。"
     },
     {
       "name": "上膛左轮",
       "en": "Loaded Revolver",
       "team": "demon",
-      "ability": "每个夜晚*，你要选择一项：会有一名非镇民玩家死亡；或者选择一名玩家：他死亡，且所有玩家会立刻得知你选择了谁。",
+      "ability": "每个夜晚，所有爪牙要秘密决定由哪名玩家来手持上膛左轮并且“是恶魔”。每个夜晚*，你要选择一项：会有一名非镇民玩家死亡；或者选择一名玩家：他死亡，且所有玩家会立刻得知你选择了谁。[+1爪牙]",
       "icon": "icons/sydz_shangtangzuolun.png",
-      "reminders": ["死亡", "公开"],
-      "other": "上膛左轮选择一项。选项一：会有一名非镇民玩家死亡（由说书人决定）。选项二：上膛左轮选择一名玩家，他死亡，并向所有玩家公开他是谁。"
+      "reminders": [
+        "手持左轮",
+        "死亡",
+        "公开"
+      ],
+      "other": "唤醒所有爪牙，让他们决定由谁手持上膛左轮，移动“手持左轮”标记。随后唤醒手持上膛左轮的玩家，让他选择一项。选项一：会有一名非镇民玩家死亡（由说书人决定）。选项二：他选择一名玩家，该玩家死亡，并向所有玩家公开他选择了谁。",
+      "first": "唤醒所有爪牙，让他们以指向的方式决定由谁手持上膛左轮：给该玩家放置“手持左轮”标记，他现在是恶魔。"
     }
   ],
   "night": {
-    "first": ["@info", "斯芬克斯", "刀客", "半人马"],
-    "other": ["约翰提托", "斯芬克斯", "曲作家", "浪人", "游侠", "月光骑士", "赌徒", "猎魔人", "上膛左轮", "刺客", "半人马", "造谣者", "教授", "女武神"]
+    "first": [
+      "@info",
+      "上膛左轮",
+      "斯芬克斯",
+      "刀客",
+      "半人马",
+      "惊喜礼物"
+    ],
+    "other": [
+      "约翰提托",
+      "斯芬克斯",
+      "浪人",
+      "游侠",
+      "月光骑士",
+      "赌徒",
+      "猎魔人",
+      "上膛左轮",
+      "刺客",
+      "半人马",
+      "惊喜礼物",
+      "造谣者",
+      "教授",
+      "女武神"
+    ]
   },
   "jinxes": [
-    ["浪人", "上膛左轮", "上膛左轮选择第一选项时，只要选择非镇民玩家就可以成功发动技能。"],
-    ["约翰提托", "女武神", "女武神死亡后视为使用过“限一次”技能。"],
-    ["约翰提托", "贞洁者", "贞洁者首次被提名后也视为使用过“限一次”技能。"]
+    [
+      "浪人",
+      "上膛左轮",
+      "上膛左轮选择第一选项时，只要选择非镇民玩家就可以成功发动技能。"
+    ],
+    [
+      "约翰提托",
+      "女武神",
+      "女武神死亡后视为使用过“限一次”技能。"
+    ],
+    [
+      "约翰提托",
+      "贞洁者",
+      "贞洁者首次被提名后也视为使用过“限一次”技能。"
+    ],
+    [
+      "约翰提托",
+      "惊喜礼物",
+      "惊喜礼物失去能力后视为使用过“限一次”技能。"
+    ]
   ]
 }

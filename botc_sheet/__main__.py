@@ -150,12 +150,16 @@ def cmd_logo(a):
     if not isinstance(spec, dict) or (not spec and cfg.get("background", {}).get("mode", "classic") in ("classic", "simple")):
         m, _ = render.load_script(cfg)
         spec = background.classic_title(cfg.get("name") or m.get("name") or "", cfg.get("background", {}).get("theme", "olive"), spec if isinstance(spec, int) else None)
-    t = title.build(name, spec)
-    w, h = int(t["w"]) + 2, int(t["h"]) + 2
-    doc = (f'<!doctype html><body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-           f'viewBox="0 0 {w} {h}">{t["svg"]}</svg></body>')
-    img, _ = render.screenshot(doc, (w, h), 2, transparent=True)
-    img = img.convert("RGBA")
+    if isinstance(spec, dict) and spec.get("image"):       # 作者自己的标题图，直接拿来当 logo
+        from PIL import Image
+        img = Image.open(render._p(cfg, spec["image"])).convert("RGBA")
+    else:
+        t = title.build(name, spec)
+        w, h = int(t["w"]) + 2, int(t["h"]) + 2
+        doc = (f'<!doctype html><body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+               f'viewBox="0 0 {w} {h}">{t["svg"]}</svg></body>')
+        img, _ = render.screenshot(doc, (w, h), 2, transparent=True)
+        img = img.convert("RGBA")
     img = img.crop(img.getbbox())
     out = a.out or render._p(cfg, "logo.png")
     img.save(out)

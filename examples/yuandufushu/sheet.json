@@ -37,37 +37,8 @@
   },
   "notes": {},
   "title": {
-    "style": "gradient",
-    "font": "zhimang",
-    "scheme": "#26302a",
-    "schemes": {
-      "1": "#b8862b"
-    },
-    "sizes": [
-      1.0,
-      1.45,
-      0.95,
-      1.2
-    ],
-    "rots": [
-      -4,
-      3,
-      -2,
-      5
-    ],
-    "dys": [
-      4,
-      -6,
-      6,
-      -2
-    ],
-    "bold": 0.04,
-    "rough": 4,
-    "spacing": -14,
-    "size": 210,
-    "drips": false,
-    "shadow": 0.35,
-    "outline": 0.03
+    "image": "title.png",
+    "scale": 1.05
   },
   "byline": "剧本作者：{author}<s>|</s>部分角色出自《奥德赛 Odyssey》《小二，上酒！》"
 }

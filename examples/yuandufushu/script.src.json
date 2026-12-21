@@ -132,7 +132,7 @@
    "name": "掀桌人",
    "en": "Table Flipper",
    "team": "townsfolk",
-   "ability": "每局游戏限一次，在审判日降临前的白天，你可以公开宣布掀桌：从现在起胜负结果对调。",
+   "ability": "每局游戏限一次，在审判日降临前的白天，你可以公开宣布掀桌：从现在起胜负结果对调，即使你已死亡。",
    "reminders": [
     "已掀桌",
     "失去能力"
@@ -154,6 +154,13 @@
    "reminders": [
     "风车"
    ]
+  },
+  {
+   "name": "河童",
+   "en": "Kappa",
+   "team": "outsider",
+   "ability": "在审判日，你可以从说书人处得知外来者玩家的数量。[任意数量外来者]",
+   "icon": "https://pic.yupi.icu/1/1785165376895-4c0a743d-3bc8-4e9a-bb62-34a806ef4552.png?imageSlim"
   },
   {
    "name": "地狱弃子",
@@ -188,25 +195,6 @@
    "other": "让投毒者选择一名玩家。标记那名玩家中毒。"
   },
   {
-   "name": "精神病患者",
-   "en": "Psychopath",
-   "team": "minion",
-   "ability": "每个白天，在提名开始前，你可以公开选择一名玩家：他死亡。如果你被处决，提名你的玩家需要和你猜拳，只有你输了你才会死亡。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/psychopath.png"
-  },
-  {
-   "name": "恐惧之灵",
-   "en": "Fearmonger",
-   "team": "minion",
-   "ability": "每个夜晚，你要选择一名玩家：如果你提名他且他被处决，他的阵营落败。当你首次选择或更换目标时，所有玩家都会得知你选择了新的玩家。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/fearmonger.png",
-   "reminders": [
-    "恐惧蔓延"
-   ],
-   "first": "恐惧之灵指向一名玩家，放置恐惧标记。宣布恐惧之灵选中或改变了目标。",
-   "other": "恐惧之灵指向一名玩家。如果与之前选择的不同，则更换恐惧标记并宣布恐惧之灵选中或改变了目标。"
-  },
-  {
    "name": "麻风侏儒",
    "en": "Leper Gnome",
    "team": "minion",
@@ -216,6 +204,33 @@
     "失去能力"
    ],
    "other": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
+  },
+  {
+   "name": "青衣楼",
+   "en": "Qingyi Tower",
+   "team": "minion",
+   "ability": "如果你死于处决，每个夜晚*，你要选择一名玩家：他死亡。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/8/87/coaa0eaobjz3o24copldwb6ugpi0ggo.png",
+   "reminders": [
+    "追杀",
+    "死亡"
+   ],
+   "other": "如果青衣楼死于处决，在其角色标记旁放置“追杀”提示标记。在夜晚时，如果其角色标记旁有“追杀”提示标记，唤醒青衣楼，让其选择一名玩家，在其角色标记旁放置“死亡”标记。"
+  },
+  {
+   "name": "巫师",
+   "en": "Wizard",
+   "team": "minion",
+   "ability": "每局游戏限一次，你可以向说书人许愿。如果愿望被实现，可能会伴随着代价和线索。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/wizard.png",
+   "reminders": [
+    "失去能力",
+    "兑现",
+    "代价",
+    "线索"
+   ],
+   "first": "根据巫师的许愿决定是否需要唤醒巫师、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
+   "other": "如果有必要，让巫师的能力生效。"
   },
   {
    "name": "米诺陶",
@@ -257,7 +272,6 @@
    "@info",
    "水手",
    "投毒者",
-   "恐惧之灵",
    "调音师",
    "巫女",
    "占卜师"
@@ -266,10 +280,10 @@
    "麻风侏儒",
    "水手",
    "投毒者",
-   "恐惧之灵",
    "米诺陶",
    "骷髅王",
    "劣魔",
+   "青衣楼",
    "造谣者",
    "捕虫少年",
    "巫女",

@@ -18,7 +18,7 @@
   //   有额外规则时标题靠左、规则放右上角纸卷（博物馆的排法），太长放不下才回到正文末尾；"style": {"rules": "bottom"} 固定放末尾
   //   "title": {"image": "title.png"} 用作者自己的标题图（透明底 PNG，比如 GPT image 出的美术字），按标题区大小放进去
   //   "style" 里 "name_px" / "body_px" / "body_lh" / "body_weight" / "icon" 调角色名、正文字号行距粗细和图标大小
-  //   "style" 里 "strip_icon"（两侧图标最大多大，默认 44）、"spare_gap"（内容少时每处最多加多少空白，默认 70）、"bottom_room"（底部给墨迹留多少，默认 24）
+  //   "style" 里 "strip_icon"（两侧图标最大多大，默认 44）、"strip_center"（两侧从同一高度起排、图标多的一侧整页居中，默认开）、"spare_gap"（内容少时每处最多加多少空白，默认 70）、"bottom_room"（底部给墨迹留多少，默认 24）
   //   （下面几项三种风格都有）
   //   "glossary": false 不要底部的名词解释框（默认自动：能力里有疯狂、复活、可能、中毒/醉酒才放，放不下就不放）；也可以写 [{"name": "…", "text": "…"}] 自己定
   //   "color_role_names": false 能力里的角色名不按阵营上色

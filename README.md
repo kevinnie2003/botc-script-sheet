@@ -79,7 +79,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 
 ## 示例
 
-`examples/` 里是剧本作者**过客**的五个剧本，经作者同意作为示例：
+`examples/` 里是剧本作者**过客**的五个剧本（经作者同意作为示例），和**小鸭鸭**的《愿赌服输》：
 
 | 剧本 | 目录 | 风格 |
 | --- | --- | --- |
@@ -88,6 +88,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 | 天外来客 | `examples/tianwailaike` | 图片模板（夜空），无纸条，成品裁切 |
 | 逆流而下 | `examples/niliuerxia` | 图片模板（海浪）`sheet.json`；经典风格 `sheet-classic.json`；波纹风格 `sheet-wave.json` |
 | 血染阿瓦隆 | `examples/xueranawalong` | 图片模板（王宫），私货规则纸条；角色名后标注原型角色 |
+| 愿赌服输 | `examples/yuandufushu` | 经典风格（墨绿），官方加《奥德赛》角色，原创角色掀桌人；附 `title-options.jpg` |
 
 每个目录里有源文件 `script.src.json`、剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。
 

@@ -1,0 +1,39 @@
+{
+  "script": "愿赌服输.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "classic",
+    "theme": "forest"
+  },
+  "rules_title": "",
+  "rules": [],
+  "english": {
+    "ydfs_zhanbushi": "Fortune Teller",
+    "ydfs_songzangzhe": "Undertaker",
+    "ydfs_shuishou": "Sailor",
+    "ydfs_zhenjiezhe": "Virgin",
+    "ydfs_lieshou": "Slayer",
+    "ydfs_zaoyaozhe": "Gossip",
+    "ydfs_tiaoyinshi": "Tuner",
+    "ydfs_qiaozhongren": "Bellringer",
+    "ydfs_buchongshaonian": "Bug Catcher",
+    "ydfs_meirenyu": "Mermaid",
+    "ydfs_wunv": "Miko",
+    "ydfs_weijingren": "Viking",
+    "ydfs_xianzhuoren": "Table Flipper",
+    "ydfs_yiduanfenzi": "Heretic",
+    "ydfs_tangjihede": "Don Quixote",
+    "ydfs_diyuqizi": "Hell's Outcast",
+    "ydfs_haimaowang": "Pirate Cat King",
+    "ydfs_touduzhe": "Poisoner",
+    "ydfs_jingshenbinghuanzhe": "Psychopath",
+    "ydfs_kongjuzhiling": "Fearmonger",
+    "ydfs_mafengzhuru": "Leper Gnome",
+    "ydfs_minuotao": "Minotaur",
+    "ydfs_kulouwang": "Skeleton King",
+    "ydfs_liemo": "Dretch"
+  },
+  "notes": {},
+  "title": 7
+}

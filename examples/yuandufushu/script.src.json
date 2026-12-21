@@ -1,0 +1,281 @@
+{
+ "name": "愿赌服输",
+ "author": "小鸭鸭",
+ "players": "7-15",
+ "out": "愿赌服输.json",
+ "prefix": "ydfs",
+ "rules_title": "",
+ "rules": [],
+ "roles": [
+  {
+   "name": "占卜师",
+   "en": "Fortune Teller",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择两名玩家：你会得知他们之中是否有恶魔。会有一名善良玩家始终被你的能力当作恶魔。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/fortune_teller.png",
+   "reminders": [
+    "干扰项"
+   ],
+   "first": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
+   "other": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
+  },
+  {
+   "name": "送葬者",
+   "en": "Undertaker",
+   "team": "townsfolk",
+   "ability": "每个夜晚*，你会得知今天白天死于处决的玩家的角色。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/undertaker.png",
+   "reminders": [
+    "死于今日"
+   ],
+   "other": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
+  },
+  {
+   "name": "水手",
+   "en": "Sailor",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一名存活的玩家：你或他之一会醉酒直到下个黄昏。你不会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/sailor.png",
+   "reminders": [
+    "醉酒"
+   ],
+   "first": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。",
+   "other": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
+  },
+  {
+   "name": "贞洁者",
+   "en": "Virgin",
+   "team": "townsfolk",
+   "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/virgin.png",
+   "reminders": [
+    "失去能力"
+   ]
+  },
+  {
+   "name": "猎手",
+   "en": "Slayer",
+   "team": "townsfolk",
+   "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
+   "reminders": [
+    "失去能力"
+   ]
+  },
+  {
+   "name": "造谣者",
+   "en": "Gossip",
+   "team": "townsfolk",
+   "ability": "每个白天，你可以公开发表一个声明。如果该声明正确，在当晚会有一名玩家死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/gossip.png",
+   "reminders": [
+    "死亡"
+   ],
+   "other": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
+  },
+  {
+   "name": "调音师",
+   "en": "Tuner",
+   "team": "townsfolk",
+   "ability": "在你的首个夜晚，你会得知一个外来者角色和一个爪牙角色。其中有且只有一个角色在场。",
+   "icon": "https://user-images.klutzbanana.com/z66b81a3z21wi2p8amldz2et.png",
+   "first": "向调音师展示一个外来者角色和一个爪牙角色，其中有且只有一个在场。"
+  },
+  {
+   "name": "敲钟人",
+   "en": "Bellringer",
+   "team": "townsfolk",
+   "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f7/tc8u62bzlhocoj4xi4k19507q0jhff2.png",
+   "reminders": [
+    "失去能力"
+   ]
+  },
+  {
+   "name": "捕虫少年",
+   "en": "Bug Catcher",
+   "team": "townsfolk",
+   "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f4/ay47438v0z2dropnxmg73wrvqb6emos.png",
+   "reminders": [
+    "什么虫"
+   ],
+   "other": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
+  },
+  {
+   "name": "美人鱼",
+   "en": "Mermaid",
+   "team": "townsfolk",
+   "ability": "每个白天，你可以公开接受一名其他玩家对你的赞美：邪恶角色的能力对他无效，直到你接受了另一名玩家的赞美。",
+   "icon": "https://user-images.klutzbanana.com/p00np4m37ob9vrm41bzj86kn.png",
+   "reminders": [
+    "免疫邪恶"
+   ]
+  },
+  {
+   "name": "巫女",
+   "en": "Miko",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择两名邻座的其他玩家：你会得知他们之中是否有爪牙。",
+   "icon": "https://user-images.klutzbanana.com/szqlv11m04gtam84idrnp0jc.png",
+   "first": "让巫女选择两名邻座的其他玩家。如果其中有爪牙，点头示意，否则摇头。",
+   "other": "让巫女选择两名邻座的其他玩家。如果其中有爪牙，点头示意，否则摇头。"
+  },
+  {
+   "name": "维京人",
+   "en": "Viking",
+   "team": "townsfolk",
+   "ability": "当你在死后首次投票时，当前被提名的玩家立即被处决。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/2e/m5k9xm3o1z0v6djohvgzfe4vcyqzxse.png"
+  },
+  {
+   "name": "掀桌人",
+   "en": "Table Flipper",
+   "team": "townsfolk",
+   "ability": "每局游戏限一次，在审判日降临前的白天，你可以公开宣布掀桌：从现在起胜负结果对调。",
+   "reminders": [
+    "已掀桌",
+    "失去能力"
+   ]
+  },
+  {
+   "name": "异端分子",
+   "en": "Heretic",
+   "team": "outsider",
+   "ability": "对调胜负结果，即使你已死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png"
+  },
+  {
+   "name": "堂吉诃德",
+   "en": "Don Quixote",
+   "team": "outsider",
+   "ability": "一名玩家会被镇民玩家的能力当做恶魔角色（风车），即使你已死亡。你可以从说书人处得知风车是谁，然后风车会改为另一名玩家。",
+   "icon": "https://www.merlin-botc.com/resources/community-icons/odyssey_v1_033.png",
+   "reminders": [
+    "风车"
+   ]
+  },
+  {
+   "name": "地狱弃子",
+   "en": "Hell's Outcast",
+   "team": "outsider",
+   "ability": "每个白天提名开始前，爪牙可以公开拥立地狱弃子：你立即转变为邪恶并与恶魔交换角色，然后他醉酒。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/b/b1/iw0lh8c4qy36ogdm5ta92pmmnbu3xqk.png",
+   "reminders": [
+    "罢黜"
+   ]
+  },
+  {
+   "name": "海猫王",
+   "en": "Pirate Cat King",
+   "team": "outsider",
+   "ability": "死亡玩家可以上交投票标记成为寻宝人。审判日降临时，如果你已经死亡，所有寻宝人平分12枚投票标记。",
+   "icon": "https://user-images.klutzbanana.com/l93iyr4uz6wk5ort21z9kl4k.png",
+   "reminders": [
+    "寻宝人"
+   ]
+  },
+  {
+   "name": "投毒者",
+   "en": "Poisoner",
+   "team": "minion",
+   "ability": "每个夜晚，你要选择一名玩家：他在当晚和明天白天中毒。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/poisoner.png",
+   "reminders": [
+    "中毒"
+   ],
+   "first": "让投毒者选择一名玩家。标记那名玩家中毒。",
+   "other": "让投毒者选择一名玩家。标记那名玩家中毒。"
+  },
+  {
+   "name": "精神病患者",
+   "en": "Psychopath",
+   "team": "minion",
+   "ability": "每个白天，在提名开始前，你可以公开选择一名玩家：他死亡。如果你被处决，提名你的玩家需要和你猜拳，只有你输了你才会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/psychopath.png"
+  },
+  {
+   "name": "恐惧之灵",
+   "en": "Fearmonger",
+   "team": "minion",
+   "ability": "每个夜晚，你要选择一名玩家：如果你提名他且他被处决，他的阵营落败。当你首次选择或更换目标时，所有玩家都会得知你选择了新的玩家。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/fearmonger.png",
+   "reminders": [
+    "恐惧蔓延"
+   ],
+   "first": "恐惧之灵指向一名玩家，放置恐惧标记。宣布恐惧之灵选中或改变了目标。",
+   "other": "恐惧之灵指向一名玩家。如果与之前选择的不同，则更换恐惧标记并宣布恐惧之灵选中或改变了目标。"
+  },
+  {
+   "name": "麻风侏儒",
+   "en": "Leper Gnome",
+   "team": "minion",
+   "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
+   "icon": "https://user-images.klutzbanana.com/ln2wnbmz203d8qv6osbqd0ch.png",
+   "reminders": [
+    "失去能力"
+   ],
+   "other": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
+  },
+  {
+   "name": "米诺陶",
+   "en": "Minotaur",
+   "team": "demon",
+   "ability": "每个夜晚*，你要选择一名存活玩家：他死亡。审判日降临前，如果所有邪恶玩家均死于处决，你的阵营获胜。",
+   "icon": "https://www.merlin-botc.com/uploads/icons/36618bbb424202f7888b9665df8ddc4954aecf906174af5e8bf18856afc1ffd1.png",
+   "reminders": [
+    "死亡"
+   ],
+   "other": "让他选择一名存活玩家。"
+  },
+  {
+   "name": "骷髅王",
+   "en": "Skeleton King",
+   "team": "demon",
+   "ability": "每个夜晚*，你要选择一名玩家：他死亡。当你以通常条件获胜时，曾上交投票标记的镇民也会获胜。[+1外来者]",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/2a/9i0bz43ysbjl9rhc11t1vebdz5bvxui.png",
+   "reminders": [
+    "死亡"
+   ],
+   "other": "让他选择一名玩家。"
+  },
+  {
+   "name": "劣魔",
+   "en": "Dretch",
+   "team": "demon",
+   "ability": "每个夜晚*，会有一名玩家死亡。你可以在被提名后呼唤同伴：如果存活玩家中邪恶玩家更少，一名爪牙会变成劣魔。",
+   "icon": "https://user-images.klutzbanana.com/j9p73552cb5uz63sumcd0xt8.png",
+   "reminders": [
+    "死亡",
+    "是劣魔"
+   ],
+   "other": "由说书人决定，让哪一名玩家死亡。"
+  }
+ ],
+ "night": {
+  "first": [
+   "@info",
+   "水手",
+   "投毒者",
+   "恐惧之灵",
+   "调音师",
+   "巫女",
+   "占卜师"
+  ],
+  "other": [
+   "麻风侏儒",
+   "水手",
+   "投毒者",
+   "恐惧之灵",
+   "米诺陶",
+   "骷髅王",
+   "劣魔",
+   "造谣者",
+   "捕虫少年",
+   "巫女",
+   "占卜师",
+   "送葬者"
+  ]
+ },
+ "jinxes": []
+}

@@ -530,9 +530,23 @@ def build_html(cfg, scale=3, debug=False):
             rows_html.append(f'<div class="gloss" data-auto="{0 if isinstance(gl, list) else 1}">{inner}</div>')
     body.append(f'<div id="main" class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div id="fit">{"".join(rows_html)}</div></div>')
     # 两侧夜晚顺序
+    shift = 0
+    if style.get("strip") == "packed" and style.get("strip_center", True):
+        # 博物馆的排法：两侧从同一高度起排，较长的一侧在整页上下居中
+        tall, top = 0, None
+        for key, which in (("left", "first"), ("right", "other")):
+            if lay.get(key):
+                n = max(1, len(night_order(roles, cfg, which)))
+                size = max(16, min(style.get("strip_icon", 44), (lay[key][3] - 60) // n - 7))
+                tall = max(tall, 50 + n * size + (n - 1) * min(7, size / 4))
+                top = lay[key][1] if top is None else min(top, lay[key][1])
+        if top is not None:
+            shift = max(0, round(H / 2 - tall / 2 - top))
     for key, which, label in (("left", "first", "首个夜晚"), ("right", "other", "其他夜晚")):
         if lay.get(key):
             x, y, w, h = lay[key]
+            if shift:
+                y, h = y + shift, h - shift
             body.append(f'<div class="abs strip {style.get("strip", "spread")}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">'
                         + strip_html(night_order(roles, cfg, which), cfg.get("strip_labels", {}).get(which, label), ic, style, h) + "</div>")
     # 标题

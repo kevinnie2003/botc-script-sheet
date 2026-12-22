@@ -24,21 +24,34 @@
   "otherNightReminder": ""
  },
  {
-  "id": "ydfs_diaochayuan",
-  "name": "调查员",
+  "id": "ydfs_tiaoyinshi",
+  "name": "调音师",
   "team": "townsfolk",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/investigator.png",
+  "image": "https://user-images.klutzbanana.com/z66b81a3z21wi2p8amldz2et.png",
   "edition": "custom",
-  "ability": "在你的首个夜晚，你会得知两名玩家和一个爪牙角色：这两名玩家之一是该角色（或者你会得知没有爪牙在场）。",
+  "ability": "在你的首个夜晚，你会得知一个外来者角色和一个爪牙角色。其中有且只有一个角色在场。",
   "setup": false,
-  "reminders": [
-   "爪牙",
-   "错误"
-  ],
+  "reminders": [],
   "firstNight": 3040,
   "otherNight": 0,
-  "firstNightReminder": "唤醒调查员，对他指向两名玩家，并展示一个爪牙角色标记。这两名玩家其中之一是这个爪牙。",
+  "firstNightReminder": "向调音师展示一个外来者角色和一个爪牙角色，其中有且只有一个在场。",
   "otherNightReminder": ""
+ },
+ {
+  "id": "ydfs_qiqiujiashiyuan",
+  "name": "气球驾驶员",
+  "team": "townsfolk",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/balloonist.png",
+  "edition": "custom",
+  "ability": "每个夜晚，你会得知一名与上个夜晚得知的玩家角色类型不同的玩家。[+0~1外来者]",
+  "setup": true,
+  "reminders": [
+   "得知"
+  ],
+  "firstNight": 3060,
+  "otherNight": 1500,
+  "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
+  "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
  },
  {
   "id": "ydfs_zhanbushi",
@@ -51,26 +64,10 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3060,
-  "otherNight": 1500,
+  "firstNight": 3070,
+  "otherNight": 1600,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
- },
- {
-  "id": "ydfs_songzangzhe",
-  "name": "送葬者",
-  "team": "townsfolk",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/undertaker.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你会得知今天白天死于处决的玩家的角色。",
-  "setup": false,
-  "reminders": [
-   "死于今日"
-  ],
-  "firstNight": 0,
-  "otherNight": 1600,
-  "firstNightReminder": "",
-  "otherNightReminder": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
  },
  {
   "id": "ydfs_shuishou",
@@ -87,6 +84,22 @@
   "otherNight": 200,
   "firstNightReminder": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。",
   "otherNightReminder": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
+ },
+ {
+  "id": "ydfs_songzangzhe",
+  "name": "送葬者",
+  "team": "townsfolk",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/undertaker.png",
+  "edition": "custom",
+  "ability": "每个夜晚*，你会得知今天白天死于处决的玩家的角色。",
+  "setup": false,
+  "reminders": [
+   "死于今日"
+  ],
+  "firstNight": 0,
+  "otherNight": 1700,
+  "firstNightReminder": "",
+  "otherNightReminder": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
  },
  {
   "id": "ydfs_lvdianlaoban",
@@ -106,20 +119,20 @@
   "otherNightReminder": "唤醒旅店老板，让他选择两名玩家。这两名玩家今晚不死，同时需要决定他俩其中谁因为旅店老板能力醉酒。"
  },
  {
-  "id": "ydfs_lieshou",
-  "name": "猎手",
+  "id": "ydfs_dutu",
+  "name": "赌徒",
   "team": "townsfolk",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/gambler.png",
   "edition": "custom",
-  "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
+  "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
   "setup": false,
   "reminders": [
-   "失去能力"
+   "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 0,
+  "otherNight": 500,
   "firstNightReminder": "",
-  "otherNightReminder": ""
+  "otherNightReminder": "唤醒赌徒，让他进行猜测。如果猜测错误，他死亡。"
  },
  {
   "id": "ydfs_zaoyaozhe",
@@ -138,26 +151,28 @@
   "otherNightReminder": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
  },
  {
-  "id": "ydfs_tiaoyinshi",
-  "name": "调音师",
+  "id": "ydfs_wenzhangguan",
+  "name": "纹章官",
   "team": "townsfolk",
-  "image": "https://user-images.klutzbanana.com/z66b81a3z21wi2p8amldz2et.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/a/a8/ij0g7xz6h9hi95dn37udc7hazon9sgp.png",
   "edition": "custom",
-  "ability": "在你的首个夜晚，你会得知一个外来者角色和一个爪牙角色。其中有且只有一个角色在场。",
-  "setup": false,
-  "reminders": [],
+  "ability": "每局游戏限一次，在夜晚时，你可以选择一名其他玩家：你会得知两名玩家。这三名玩家的角色类型各不相同。[+1外来者]",
+  "setup": true,
+  "reminders": [
+   "失去能力"
+  ],
   "firstNight": 3050,
-  "otherNight": 0,
-  "firstNightReminder": "向调音师展示一个外来者角色和一个爪牙角色，其中有且只有一个在场。",
-  "otherNightReminder": ""
+  "otherNight": 1400,
+  "firstNightReminder": "让他选择一名其他玩家，然后告知他两名玩家。",
+  "otherNightReminder": "让他选择一名其他玩家，然后告知他两名玩家。"
  },
  {
-  "id": "ydfs_qiaozhongren",
-  "name": "敲钟人",
+  "id": "ydfs_lieshou",
+  "name": "猎手",
   "team": "townsfolk",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f7/tc8u62bzlhocoj4xi4k19507q0jhff2.png",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
   "edition": "custom",
-  "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
+  "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
   "setup": false,
   "reminders": [
    "失去能力"
@@ -166,54 +181,6 @@
   "otherNight": 0,
   "firstNightReminder": "",
   "otherNightReminder": ""
- },
- {
-  "id": "ydfs_buchongshaonian",
-  "name": "捕虫少年",
-  "team": "townsfolk",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f4/ay47438v0z2dropnxmg73wrvqb6emos.png",
-  "edition": "custom",
-  "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
-  "setup": false,
-  "reminders": [
-   "什么虫"
-  ],
-  "firstNight": 0,
-  "otherNight": 1400,
-  "firstNightReminder": "",
-  "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
- },
- {
-  "id": "ydfs_meirenyu",
-  "name": "美人鱼",
-  "team": "townsfolk",
-  "image": "https://user-images.klutzbanana.com/p00np4m37ob9vrm41bzj86kn.png",
-  "edition": "custom",
-  "ability": "每个白天，你可以公开接受一名其他玩家对你的赞美：邪恶角色的能力对他无效，直到你接受了另一名玩家的赞美。",
-  "setup": false,
-  "reminders": [
-   "免疫邪恶"
-  ],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
- },
- {
-  "id": "ydfs_dutu",
-  "name": "赌徒",
-  "team": "townsfolk",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/gambler.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
-  "setup": false,
-  "reminders": [
-   "死亡"
-  ],
-  "firstNight": 0,
-  "otherNight": 500,
-  "firstNightReminder": "",
-  "otherNightReminder": "唤醒赌徒，让他进行猜测。如果猜测错误，他死亡。"
  },
  {
   "id": "ydfs_xianzhuoren",
@@ -233,28 +200,16 @@
   "otherNightReminder": ""
  },
  {
-  "id": "ydfs_yiduanfenzi",
-  "name": "异端分子",
-  "team": "outsider",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png",
+  "id": "ydfs_qiaozhongren",
+  "name": "敲钟人",
+  "team": "townsfolk",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f7/tc8u62bzlhocoj4xi4k19507q0jhff2.png",
   "edition": "custom",
-  "ability": "对调胜负结果，即使你已死亡。",
+  "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
   "setup": false,
-  "reminders": [],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
- },
- {
-  "id": "ydfs_yinshi",
-  "name": "隐士",
-  "team": "outsider",
-  "image": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png",
-  "edition": "custom",
-  "ability": "你拥有所有外来者能力。[-0~1外来者]",
-  "setup": true,
-  "reminders": [],
+  "reminders": [
+   "失去能力"
+  ],
   "firstNight": 0,
   "otherNight": 0,
   "firstNightReminder": "",
@@ -277,6 +232,20 @@
   "otherNightReminder": ""
  },
  {
+  "id": "ydfs_yinshi",
+  "name": "隐士",
+  "team": "outsider",
+  "image": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png",
+  "edition": "custom",
+  "ability": "你拥有所有外来者能力。[-0~1外来者]",
+  "setup": true,
+  "reminders": [],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
+ },
+ {
   "id": "ydfs_yuezhizi",
   "name": "月之子",
   "team": "outsider",
@@ -293,6 +262,20 @@
   "otherNightReminder": "如果月之子在今天白天的时候使用自己的能力选择了一名善良玩家，那名玩家死亡。"
  },
  {
+  "id": "ydfs_yiduanfenzi",
+  "name": "异端分子",
+  "team": "outsider",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png",
+  "edition": "custom",
+  "ability": "对调胜负结果，即使你已死亡。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
+ },
+ {
   "id": "ydfs_touduzhe",
   "name": "投毒者",
   "team": "minion",
@@ -307,22 +290,6 @@
   "otherNight": 300,
   "firstNightReminder": "让投毒者选择一名玩家。标记那名玩家中毒。",
   "otherNightReminder": "让投毒者选择一名玩家。标记那名玩家中毒。"
- },
- {
-  "id": "ydfs_mafengzhuru",
-  "name": "麻风侏儒",
-  "team": "minion",
-  "image": "https://user-images.klutzbanana.com/ln2wnbmz203d8qv6osbqd0ch.png",
-  "edition": "custom",
-  "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
-  "setup": false,
-  "reminders": [
-   "失去能力"
-  ],
-  "firstNight": 0,
-  "otherNight": 100,
-  "firstNightReminder": "",
-  "otherNightReminder": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
  },
  {
   "id": "ydfs_qingyilou",
@@ -358,6 +325,22 @@
   "otherNightReminder": "如果红唇女郎的能力曾被触发，唤醒她并告知她变成了哪个恶魔角色。"
  },
  {
+  "id": "ydfs_mafengzhuru",
+  "name": "麻风侏儒",
+  "team": "minion",
+  "image": "https://user-images.klutzbanana.com/ln2wnbmz203d8qv6osbqd0ch.png",
+  "edition": "custom",
+  "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
+  "setup": false,
+  "reminders": [
+   "失去能力"
+  ],
+  "firstNight": 0,
+  "otherNight": 100,
+  "firstNightReminder": "",
+  "otherNightReminder": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
+ },
+ {
   "id": "ydfs_minuotao",
   "name": "米诺陶",
   "team": "demon",
@@ -390,23 +373,6 @@
   "otherNightReminder": "让他选择一名玩家。"
  },
  {
-  "id": "ydfs_senie",
-  "name": "色孽",
-  "team": "demon",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/67/n8a983v42jlys4lkdmlu0ssxs0i9c8y.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你要选择一名玩家：他死亡，且你可以让他得知你是色孽。最近一名得知你是色孽的玩家胜负条件与你相同，即使你已死亡。",
-  "setup": false,
-  "reminders": [
-   "死亡",
-   "魅惑"
-  ],
-  "firstNight": 0,
-  "otherNight": 800,
-  "firstNightReminder": "",
-  "otherNightReminder": "唤醒色孽，让他选择一名玩家：他死亡。色孽可以让他得知自己是色孽，如果这样做，把“魅惑”标记移到他身上。"
- },
- {
   "id": "ydfs_po",
   "name": "珀",
   "team": "demon",
@@ -422,5 +388,22 @@
   "otherNight": 900,
   "firstNightReminder": "",
   "otherNightReminder": "唤醒珀，他可以攻击一名玩家或不进行攻击，如果他上一次选择了不进行攻击，则此次必须攻击三名玩家。"
+ },
+ {
+  "id": "ydfs_senie",
+  "name": "色孽",
+  "team": "demon",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/67/n8a983v42jlys4lkdmlu0ssxs0i9c8y.png",
+  "edition": "custom",
+  "ability": "每个夜晚*，你要选择一名玩家：他死亡，且你可以让他得知你是色孽。最近一名得知你是色孽的玩家胜负条件与你相同，即使你已死亡。",
+  "setup": false,
+  "reminders": [
+   "死亡",
+   "魅惑"
+  ],
+  "firstNight": 0,
+  "otherNight": 800,
+  "firstNightReminder": "",
+  "otherNightReminder": "唤醒色孽，让他选择一名玩家：他死亡。色孽可以让他得知自己是色孽，如果这样做，把“魅惑”标记移到他身上。"
  }
 ]

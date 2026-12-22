@@ -18,7 +18,7 @@
    "镇民",
    "错误"
   ],
-  "firstNight": 3030,
+  "firstNight": 3040,
   "otherNight": 0,
   "firstNightReminder": "展示那个镇民角色标记。指向被你标记“镇民”和“错误”的两名玩家。",
   "otherNightReminder": ""
@@ -32,7 +32,7 @@
   "ability": "在你的首个夜晚，你会得知一个外来者角色和一个爪牙角色。其中有且只有一个角色在场。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3040,
+  "firstNight": 3050,
   "otherNight": 0,
   "firstNightReminder": "向调音师展示一个外来者角色和一个爪牙角色，其中有且只有一个在场。",
   "otherNightReminder": ""
@@ -51,7 +51,7 @@
    "醉酒",
    "醉酒"
   ],
-  "firstNight": 3050,
+  "firstNight": 3060,
   "otherNight": 0,
   "firstNightReminder": "告知铁匠有多少名外来者在场。",
   "otherNightReminder": ""
@@ -67,7 +67,7 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3060,
+  "firstNight": 3070,
   "otherNight": 1400,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
@@ -83,7 +83,7 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3070,
+  "firstNight": 3080,
   "otherNight": 1500,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
@@ -219,6 +219,22 @@
   "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
  },
  {
+  "id": "ydfs_shirenmo",
+  "name": "食人魔",
+  "team": "outsider",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/ogre.png",
+  "edition": "custom",
+  "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你转变为他的阵营，即使你已醉酒或中毒，但你不知道你转变后的阵营。",
+  "setup": false,
+  "reminders": [
+   "挚友"
+  ],
+  "firstNight": 3030,
+  "otherNight": 0,
+  "firstNightReminder": "唤醒食人魔，让他选择一名玩家。如果他选择了邪恶玩家，将他的角色标记在魔典中倒置以表示他转变为邪恶阵营。",
+  "otherNightReminder": ""
+ },
+ {
   "id": "ydfs_yinshi",
   "name": "隐士",
   "team": "outsider",
@@ -226,20 +242,6 @@
   "edition": "custom",
   "ability": "你拥有所有外来者能力。[-0~1外来者]",
   "setup": true,
-  "reminders": [],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
- },
- {
-  "id": "ydfs_shengtu",
-  "name": "圣徒",
-  "team": "outsider",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/saint.png",
-  "edition": "custom",
-  "ability": "如果你死于处决，你的阵营落败。",
-  "setup": false,
   "reminders": [],
   "firstNight": 0,
   "otherNight": 0,

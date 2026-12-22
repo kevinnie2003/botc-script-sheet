@@ -22,8 +22,8 @@
     "ydfs_lieshou": "Slayer",
     "ydfs_zhuangjia": "The House",
     "ydfs_buchongshaonian": "Bug Catcher",
+    "ydfs_shirenmo": "Ogre",
     "ydfs_yinshi": "Hermit",
-    "ydfs_shengtu": "Saint",
     "ydfs_daigua": "Klutz",
     "ydfs_yiduanfenzi": "Heretic",
     "ydfs_touduzhe": "Poisoner",
@@ -40,5 +40,15 @@
     "image": "title.png",
     "scale": 1.05
   },
-  "byline": "剧本作者：{author}<s>|</s>部分角色出自《奥德赛 Odyssey》《小二，上酒！》"
+  "byline": "剧本作者：{author}<s>|</s>部分角色出自《奥德赛 Odyssey》《小二，上酒！》",
+  "glossary": [
+    {
+      "name": "审判日",
+      "text": "首个存活玩家不足五名的白天（旅行者不计算在内），由说书人宣布。每局游戏最多只有一个审判日。"
+    },
+    {
+      "name": "中毒 / 醉酒",
+      "text": "中毒或醉酒的玩家会失去能力，但他自己不会得知，说书人会让他以为能力仍在生效。他因能力得到的信息可能是错误信息。"
+    }
+  ]
 }

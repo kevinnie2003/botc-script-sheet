@@ -154,18 +154,22 @@
    "other": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
   },
   {
+   "name": "食人魔",
+   "en": "Ogre",
+   "team": "outsider",
+   "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你转变为他的阵营，即使你已醉酒或中毒，但你不知道你转变后的阵营。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/ogre.png",
+   "reminders": [
+    "挚友"
+   ],
+   "first": "唤醒食人魔，让他选择一名玩家。如果他选择了邪恶玩家，将他的角色标记在魔典中倒置以表示他转变为邪恶阵营。"
+  },
+  {
    "name": "隐士",
    "en": "Hermit",
    "team": "outsider",
    "ability": "你拥有所有外来者能力。[-0~1外来者]",
    "icon": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png"
-  },
-  {
-   "name": "圣徒",
-   "en": "Saint",
-   "team": "outsider",
-   "ability": "如果你死于处决，你的阵营落败。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/saint.png"
   },
   {
    "name": "呆瓜",
@@ -279,6 +283,7 @@
    "@info",
    "水手",
    "投毒者",
+   "食人魔",
    "洗衣妇",
    "调音师",
    "铁匠",

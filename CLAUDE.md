@@ -55,7 +55,7 @@
 
 - `botc_sheet/`：`build.py` 做 JSON，`render.py` 排版，`title.py` 标题艺术字，`background.py` 模板处理和经典风格背景，`icons.py` 图标，`__main__.py` 命令行。
 - `prompts/`：背景模板、图标的提示词和返修提示词。作者对模板提过的意见（去 AI 味、夜景不要反光、纸面颜色）都在里面，遇到新的同类意见往里加。
-- `examples/`：过客的五个剧本，和用户自己的《愿赌服输》（`yuandufushu/`，作者署名小鸭鸭，经典风格，官方加奥德赛角色，原创角色掀桌人，标题是作者用 GPT 出的美术字 `title.png`），都是作者的作品，不在 MIT 范围内。每个目录有源文件、JSON、`sheet.json`、`bg.png`、成品图；逆流而下另有经典风格的 `sheet-classic.json` 和波纹风格的 `sheet-wave.json`。
+- `examples/`：过客的五个剧本，和用户自己的《愿赌服输》（`yuandufushu/`，作者署名小鸭鸭，经典风格，官方加奥德赛角色，原创角色庄家，标题是作者用 GPT 出的美术字 `title.png`），都是作者的作品，不在 MIT 范围内。每个目录有源文件、JSON、`sheet.json`、`bg.png`、成品图；逆流而下另有经典风格的 `sheet-classic.json` 和波纹风格的 `sheet-wave.json`。
 - `extras/json-from-sheet-image/`：照一张现成的剧本图写 JSON 的流程。
 
 ## 还没做、没验证的

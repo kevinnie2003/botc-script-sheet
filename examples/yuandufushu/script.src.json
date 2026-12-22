@@ -9,7 +9,6 @@
  "roles": [
   {
    "name": "洗衣妇",
-   "en": "Washerwoman",
    "team": "townsfolk",
    "ability": "在你的首个夜晚，你会得知两名玩家和一个镇民角色：这两名玩家之一是该角色。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/washerwoman.png",
@@ -21,7 +20,6 @@
   },
   {
    "name": "调音师",
-   "en": "Tuner",
    "team": "townsfolk",
    "ability": "在你的首个夜晚，你会得知一个外来者角色和一个爪牙角色。其中有且只有一个角色在场。",
    "icon": "https://user-images.klutzbanana.com/z66b81a3z21wi2p8amldz2et.png",
@@ -29,7 +27,6 @@
   },
   {
    "name": "铁匠",
-   "en": "Blacksmith",
    "team": "townsfolk",
    "ability": "在你的首个夜晚，你会得知有多少名外来者在场。所有外来者醉酒。[+1外来者]",
    "icon": "https://www.bloodstar.xyz/p/Airell_clocktower/Assets_of_Lei_Gallery/blacksmith_assets_of_lei_gallery.png",
@@ -43,7 +40,6 @@
   },
   {
    "name": "气球驾驶员",
-   "en": "Balloonist",
    "team": "townsfolk",
    "ability": "每个夜晚，你会得知一名与上个夜晚得知的玩家角色类型不同的玩家。[+0~1外来者]",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/balloonist.png",
@@ -55,7 +51,6 @@
   },
   {
    "name": "占卜师",
-   "en": "Fortune Teller",
    "team": "townsfolk",
    "ability": "每个夜晚，你要选择两名玩家：你会得知他们之中是否有恶魔。会有一名善良玩家始终被你的能力当作恶魔。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/fortune_teller.png",
@@ -67,7 +62,6 @@
   },
   {
    "name": "水手",
-   "en": "Sailor",
    "team": "townsfolk",
    "ability": "每个夜晚，你要选择一名存活的玩家：你或他之一会醉酒直到下个黄昏。你不会死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/sailor.png",
@@ -79,7 +73,6 @@
   },
   {
    "name": "送葬者",
-   "en": "Undertaker",
    "team": "townsfolk",
    "ability": "每个夜晚*，你会得知今天白天死于处决的玩家的角色。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/undertaker.png",
@@ -90,7 +83,6 @@
   },
   {
    "name": "旅店老板",
-   "en": "Innkeeper",
    "team": "townsfolk",
    "ability": "每个夜晚*，你要选择两名玩家：他们当晚不会死亡，但其中一人会醉酒到下个黄昏。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/innkeeper.png",
@@ -102,7 +94,6 @@
   },
   {
    "name": "赌徒",
-   "en": "Gambler",
    "team": "townsfolk",
    "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/gambler.png",
@@ -113,7 +104,6 @@
   },
   {
    "name": "造谣者",
-   "en": "Gossip",
    "team": "townsfolk",
    "ability": "每个白天，你可以公开发表一个声明。如果该声明正确，在当晚会有一名玩家死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/gossip.png",
@@ -124,7 +114,6 @@
   },
   {
    "name": "猎手",
-   "en": "Slayer",
    "team": "townsfolk",
    "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
@@ -134,7 +123,6 @@
   },
   {
    "name": "庄家",
-   "en": "The House",
    "team": "townsfolk",
    "ability": "每局游戏限一次，在审判日降临前的白天，你可以公开宣布换庄：从现在起胜负结果对调，即使你已死亡。",
    "reminders": [
@@ -144,7 +132,6 @@
   },
   {
    "name": "捕虫少年",
-   "en": "Bug Catcher",
    "team": "townsfolk",
    "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
    "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f4/ay47438v0z2dropnxmg73wrvqb6emos.png",
@@ -155,7 +142,6 @@
   },
   {
    "name": "食人魔",
-   "en": "Ogre",
    "team": "outsider",
    "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你转变为他的阵营，即使你已醉酒或中毒，但你不知道你转变后的阵营。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/ogre.png",
@@ -166,28 +152,24 @@
   },
   {
    "name": "隐士",
-   "en": "Hermit",
    "team": "outsider",
    "ability": "你拥有所有外来者能力。[-0~1外来者]",
    "icon": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png"
   },
   {
    "name": "呆瓜",
-   "en": "Klutz",
    "team": "outsider",
    "ability": "当你得知你死亡时，你要公开选择一名存活的玩家：如果他是邪恶的，你的阵营落败。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/klutz.png"
   },
   {
    "name": "异端分子",
-   "en": "Heretic",
    "team": "outsider",
    "ability": "对调胜负结果，即使你已死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png"
   },
   {
    "name": "投毒者",
-   "en": "Poisoner",
    "team": "minion",
    "ability": "每个夜晚，你要选择一名玩家：他在当晚和明天白天中毒。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/poisoner.png",
@@ -199,7 +181,6 @@
   },
   {
    "name": "青衣楼",
-   "en": "Azure Pavilion",
    "team": "minion",
    "ability": "如果你死于处决，每个夜晚*，你要选择一名玩家：他死亡。",
    "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/8/87/coaa0eaobjz3o24copldwb6ugpi0ggo.png",
@@ -211,7 +192,6 @@
   },
   {
    "name": "红唇女郎",
-   "en": "Scarlet Woman",
    "team": "minion",
    "ability": "如果大于等于五名玩家存活时（旅行者不计算在内）恶魔死亡，你变成那个恶魔。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/scarlet_woman.png",
@@ -222,7 +202,6 @@
   },
   {
    "name": "麻风侏儒",
-   "en": "Leper Gnome",
    "team": "minion",
    "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
    "icon": "https://user-images.klutzbanana.com/ln2wnbmz203d8qv6osbqd0ch.png",
@@ -233,7 +212,6 @@
   },
   {
    "name": "米诺陶",
-   "en": "Minotaur",
    "team": "demon",
    "ability": "每个夜晚*，你要选择一名存活玩家：他死亡。审判日降临前，如果所有邪恶玩家均死于处决，你的阵营获胜。",
    "icon": "https://www.merlin-botc.com/uploads/icons/36618bbb424202f7888b9665df8ddc4954aecf906174af5e8bf18856afc1ffd1.png",
@@ -244,7 +222,6 @@
   },
   {
    "name": "骷髅王",
-   "en": "Skeleton King",
    "team": "demon",
    "ability": "每个夜晚*，你要选择一名玩家：他死亡。当你以通常条件获胜时，曾上交投票标记的镇民也会获胜。[+1外来者]",
    "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/2a/9i0bz43ysbjl9rhc11t1vebdz5bvxui.png",
@@ -255,7 +232,6 @@
   },
   {
    "name": "珀",
-   "en": "Po",
    "team": "demon",
    "ability": "每个夜晚*，你可以选择一名玩家：他死亡。如果你上次选择时没有选择任何玩家，当晚你要选择三名玩家：他们死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/po.png",
@@ -267,7 +243,6 @@
   },
   {
    "name": "色孽",
-   "en": "Slaanesh",
    "team": "demon",
    "ability": "每个夜晚*，你要选择一名玩家：他死亡，且你可以让他得知你是色孽。最近一名得知你是色孽的玩家胜负条件与你相同，即使你已死亡。",
    "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/67/n8a983v42jlys4lkdmlu0ssxs0i9c8y.png",

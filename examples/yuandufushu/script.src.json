@@ -8,6 +8,30 @@
  "rules": [],
  "roles": [
   {
+   "name": "洗衣妇",
+   "en": "Washerwoman",
+   "team": "townsfolk",
+   "ability": "在你的首个夜晚，你会得知两名玩家和一个镇民角色：这两名玩家之一是该角色。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/washerwoman.png",
+   "reminders": [
+    "镇民",
+    "错误"
+   ],
+   "first": "展示那个镇民角色标记。指向被你标记“镇民”和“错误”的两名玩家。"
+  },
+  {
+   "name": "调查员",
+   "en": "Investigator",
+   "team": "townsfolk",
+   "ability": "在你的首个夜晚，你会得知两名玩家和一个爪牙角色：这两名玩家之一是该角色（或者你会得知没有爪牙在场）。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/investigator.png",
+   "reminders": [
+    "爪牙",
+    "错误"
+   ],
+   "first": "唤醒调查员，对他指向两名玩家，并展示一个爪牙角色标记。这两名玩家其中之一是这个爪牙。"
+  },
+  {
    "name": "占卜师",
    "en": "Fortune Teller",
    "team": "townsfolk",
@@ -43,14 +67,16 @@
    "other": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
   },
   {
-   "name": "贞洁者",
-   "en": "Virgin",
+   "name": "旅店老板",
+   "en": "Innkeeper",
    "team": "townsfolk",
-   "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/virgin.png",
+   "ability": "每个夜晚*，你要选择两名玩家：他们当晚不会死亡，但其中一人会醉酒到下个黄昏。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/innkeeper.png",
    "reminders": [
-    "失去能力"
-   ]
+    "不会死亡",
+    "醉酒"
+   ],
+   "other": "唤醒旅店老板，让他选择两名玩家。这两名玩家今晚不死，同时需要决定他俩其中谁因为旅店老板能力醉酒。"
   },
   {
    "name": "猎手",
@@ -113,20 +139,15 @@
    ]
   },
   {
-   "name": "巫女",
-   "en": "Miko",
+   "name": "赌徒",
+   "en": "Gambler",
    "team": "townsfolk",
-   "ability": "每个夜晚，你要选择两名邻座的其他玩家：你会得知他们之中是否有爪牙。",
-   "icon": "https://user-images.klutzbanana.com/szqlv11m04gtam84idrnp0jc.png",
-   "first": "让巫女选择两名邻座的其他玩家。如果其中有爪牙，点头示意，否则摇头。",
-   "other": "让巫女选择两名邻座的其他玩家。如果其中有爪牙，点头示意，否则摇头。"
-  },
-  {
-   "name": "维京人",
-   "en": "Viking",
-   "team": "townsfolk",
-   "ability": "当你在死后首次投票时，当前被提名的玩家立即被处决。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/2e/m5k9xm3o1z0v6djohvgzfe4vcyqzxse.png"
+   "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/gambler.png",
+   "reminders": [
+    "死亡"
+   ],
+   "other": "唤醒赌徒，让他进行猜测。如果猜测错误，他死亡。"
   },
   {
    "name": "掀桌人",
@@ -146,41 +167,32 @@
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png"
   },
   {
-   "name": "堂吉诃德",
-   "en": "Don Quixote",
+   "name": "隐士",
+   "en": "Hermit",
    "team": "outsider",
-   "ability": "一名玩家会被镇民玩家的能力当做恶魔角色（风车），即使你已死亡。你可以从说书人处得知风车是谁，然后风车会改为另一名玩家。",
-   "icon": "https://www.merlin-botc.com/resources/community-icons/odyssey_v1_033.png",
+   "ability": "你拥有所有外来者能力。[-0~1外来者]",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png"
+  },
+  {
+   "name": "莽夫",
+   "en": "Goon",
+   "team": "outsider",
+   "ability": "每个夜晚，首个使用其自身能力选择了你的玩家会醉酒直到下个黄昏。你会转变为他的阵营。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/goon.png",
    "reminders": [
-    "风车"
+    "醉酒"
    ]
   },
   {
-   "name": "河童",
-   "en": "Kappa",
+   "name": "月之子",
+   "en": "Moonchild",
    "team": "outsider",
-   "ability": "在审判日，你可以从说书人处得知外来者玩家的数量。[任意数量外来者]",
-   "icon": "https://pic.yupi.icu/1/1785165376895-4c0a743d-3bc8-4e9a-bb62-34a806ef4552.png?imageSlim"
-  },
-  {
-   "name": "地狱弃子",
-   "en": "Hell's Outcast",
-   "team": "outsider",
-   "ability": "每个白天提名开始前，爪牙可以公开拥立地狱弃子：你立即转变为邪恶并与恶魔交换角色，然后他醉酒。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/b/b1/iw0lh8c4qy36ogdm5ta92pmmnbu3xqk.png",
+   "ability": "当你得知你死亡时，你要公开选择一名存活的玩家。如果他是善良的，在当晚他会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/moonchild.png",
    "reminders": [
-    "罢黜"
-   ]
-  },
-  {
-   "name": "海猫王",
-   "en": "Pirate Cat King",
-   "team": "outsider",
-   "ability": "死亡玩家可以上交投票标记成为寻宝人。审判日降临时，如果你已经死亡，所有寻宝人平分12枚投票标记。",
-   "icon": "https://user-images.klutzbanana.com/l93iyr4uz6wk5ort21z9kl4k.png",
-   "reminders": [
-    "寻宝人"
-   ]
+    "死亡"
+   ],
+   "other": "如果月之子在今天白天的时候使用自己的能力选择了一名善良玩家，那名玩家死亡。"
   },
   {
    "name": "投毒者",
@@ -218,19 +230,15 @@
    "other": "如果青衣楼死于处决，在其角色标记旁放置“追杀”提示标记。在夜晚时，如果其角色标记旁有“追杀”提示标记，唤醒青衣楼，让其选择一名玩家，在其角色标记旁放置“死亡”标记。"
   },
   {
-   "name": "巫师",
-   "en": "Wizard",
+   "name": "红唇女郎",
+   "en": "Scarlet Woman",
    "team": "minion",
-   "ability": "每局游戏限一次，你可以向说书人许愿。如果愿望被实现，可能会伴随着代价和线索。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/wizard.png",
+   "ability": "如果大于等于五名玩家存活时（旅行者不计算在内）恶魔死亡，你变成那个恶魔。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/scarlet_woman.png",
    "reminders": [
-    "失去能力",
-    "兑现",
-    "代价",
-    "线索"
+    "是恶魔"
    ],
-   "first": "根据巫师的许愿决定是否需要唤醒巫师、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
-   "other": "如果有必要，让巫师的能力生效。"
+   "other": "如果红唇女郎的能力曾被触发，唤醒她并告知她变成了哪个恶魔角色。"
   },
   {
    "name": "米诺陶",
@@ -255,16 +263,28 @@
    "other": "让他选择一名玩家。"
   },
   {
-   "name": "劣魔",
-   "en": "Dretch",
+   "name": "色孽",
+   "en": "Slaanesh",
    "team": "demon",
-   "ability": "每个夜晚*，会有一名玩家死亡。你可以在被提名后呼唤同伴：如果存活玩家中邪恶玩家更少，一名爪牙会变成劣魔。",
-   "icon": "https://user-images.klutzbanana.com/j9p73552cb5uz63sumcd0xt8.png",
+   "ability": "每个夜晚*，你要选择一名玩家：他死亡，且你可以让他得知你是色孽。最近一名得知你是色孽的玩家胜负条件与你相同，即使你已死亡。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/67/n8a983v42jlys4lkdmlu0ssxs0i9c8y.png",
    "reminders": [
     "死亡",
-    "是劣魔"
+    "魅惑"
    ],
-   "other": "由说书人决定，让哪一名玩家死亡。"
+   "other": "唤醒色孽，让他选择一名玩家：他死亡。色孽可以让他得知自己是色孽，如果这样做，把“魅惑”标记移到他身上。"
+  },
+  {
+   "name": "珀",
+   "en": "Po",
+   "team": "demon",
+   "ability": "每个夜晚*，你可以选择一名玩家：他死亡。如果你上次选择时没有选择任何玩家，当晚你要选择三名玩家：他们死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/po.png",
+   "reminders": [
+    "攻击三次",
+    "死亡"
+   ],
+   "other": "唤醒珀，他可以攻击一名玩家或不进行攻击，如果他上一次选择了不进行攻击，则此次必须攻击三名玩家。"
   }
  ],
  "night": {
@@ -272,21 +292,26 @@
    "@info",
    "水手",
    "投毒者",
+   "洗衣妇",
+   "调查员",
    "调音师",
-   "巫女",
    "占卜师"
   ],
   "other": [
    "麻风侏儒",
    "水手",
    "投毒者",
+   "旅店老板",
+   "赌徒",
    "米诺陶",
    "骷髅王",
-   "劣魔",
+   "色孽",
+   "珀",
+   "红唇女郎",
    "青衣楼",
+   "月之子",
    "造谣者",
    "捕虫少年",
-   "巫女",
    "占卜师",
    "送葬者"
   ]

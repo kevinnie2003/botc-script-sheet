@@ -82,7 +82,7 @@ python -m botc_sheet build script.src.json
 
 - `reminders`：官方角色沿用官方标记，不要自己发明；原创角色按需要加。
 - 已有成品 JSON 想改：`python -m botc_sheet unbuild 剧本.json` 转回源文件，改完再 `build`。
-- **只有一张现成的剧本图片**：[三叉戟](https://tridentbotc.com/)（仓库 botc-storyteller） 的“图片生成剧本”可以直接读图出 JSON（图标、提示、标记从它的剧本库补），导出后 `unbuild` 就能接着改；没有它时按 [extras/json-from-sheet-image](extras/json-from-sheet-image/SKILL.md) 手工照图写源文件。它读图得到的结构（`roles`、`first`、`other`、`rules: [{name, skill}]`、`jinxes: [{a, b, text}]`）`build` 也直接认。
+- **只有一张现成的剧本图片**：[三叉戟](https://tridentbotc.com/)（仓库 botc-storyteller）的“图片生成剧本”可以直接读图出 JSON（图标、提示、标记从它的剧本库补），导出后 `unbuild` 就能接着改；没有它时按 [extras/json-from-sheet-image](extras/json-from-sheet-image/SKILL.md) 手工照图写源文件。它读图得到的结构（`roles`、`first`、`other`、`rules: [{name, skill}]`、`jinxes: [{a, b, text}]`）`build` 也直接认。
 - 完整字段见 [docs/script-json.md](docs/script-json.md)。
 
 ```bash

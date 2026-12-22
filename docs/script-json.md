@@ -81,7 +81,7 @@
 
 ## 和魔典工具对齐的几处
 
-生成的 JSON 按 [botc-storyteller](https://github.com/kevinnie2003/botc-storyteller)（说书人魔典工具）读剧本的方式来写，其他常见的中文魔典工具也是这一套：
+生成的 JSON 按 [三叉戟](https://github.com/kevinnie2003/botc-storyteller)（仓库 botc-storyteller）读剧本的方式来写，其他常见的中文魔典工具也是这一套：
 
 - **夜晚顺序**：行动先后以源文件里写的顺序为准，编号怎么取有两种情况。
   - 有惯用编号可参考的角色保留原编号：用 `--official roles.json` 补全的官方角色用官方数据里的编号，源文件里给角色直接写了 `firstNight` / `otherNight` 的（比如从剧本库的 JSON `unbuild --keep-numbers` 得来）用写的那个。这样同一个角色在不同剧本里编号一致。其余角色排在前后两个角色的编号之间；原编号和你写的先后冲突时，以先后为准、重新取号。

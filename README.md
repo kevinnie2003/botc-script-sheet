@@ -92,7 +92,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 
 每个目录里有源文件 `script.src.json`、剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。
 
-`extras/json-from-sheet-image/` 是另一个方向的流程：拿到一张现成的剧本图片，照着它写出 JSON。说书人魔典工具 [botc-storyteller](https://github.com/kevinnie2003/botc-storyteller) 里有现成的“图片生成剧本”功能可以直接用。
+`extras/json-from-sheet-image/` 是另一个方向的流程：拿到一张现成的剧本图片，照着它写出 JSON。[三叉戟](https://github.com/kevinnie2003/botc-storyteller) 里有现成的“图片生成剧本”功能可以直接用。
 
 生成的 JSON 按 botc-storyteller 读剧本的方式来写（夜晚编号、相克条目、特殊规则、图标大小），细节见 [docs/script-json.md](docs/script-json.md)。
 

@@ -38,6 +38,25 @@
   "otherNightReminder": ""
  },
  {
+  "id": "ydfs_tiejiang",
+  "name": "铁匠",
+  "team": "townsfolk",
+  "image": "https://www.bloodstar.xyz/p/Airell_clocktower/Assets_of_Lei_Gallery/blacksmith_assets_of_lei_gallery.png",
+  "edition": "custom",
+  "ability": "在你的首个夜晚，你会得知有多少名外来者在场。所有外来者醉酒。[+1外来者]",
+  "setup": true,
+  "reminders": [
+   "醉酒",
+   "醉酒",
+   "醉酒",
+   "醉酒"
+  ],
+  "firstNight": 3050,
+  "otherNight": 0,
+  "firstNightReminder": "告知铁匠有多少名外来者在场。",
+  "otherNightReminder": ""
+ },
+ {
   "id": "ydfs_qiqiujiashiyuan",
   "name": "气球驾驶员",
   "team": "townsfolk",
@@ -49,7 +68,7 @@
    "得知"
   ],
   "firstNight": 3060,
-  "otherNight": 1500,
+  "otherNight": 1400,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
  },
@@ -65,7 +84,7 @@
    "干扰项"
   ],
   "firstNight": 3070,
-  "otherNight": 1600,
+  "otherNight": 1500,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
  },
@@ -97,7 +116,7 @@
    "死于今日"
   ],
   "firstNight": 0,
-  "otherNight": 1700,
+  "otherNight": 1600,
   "firstNightReminder": "",
   "otherNightReminder": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
  },
@@ -146,25 +165,9 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 1300,
+  "otherNight": 1200,
   "firstNightReminder": "",
   "otherNightReminder": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
- },
- {
-  "id": "ydfs_wenzhangguan",
-  "name": "纹章官",
-  "team": "townsfolk",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/a/a8/ij0g7xz6h9hi95dn37udc7hazon9sgp.png",
-  "edition": "custom",
-  "ability": "每局游戏限一次，在夜晚时，你可以选择一名其他玩家：你会得知两名玩家。这三名玩家的角色类型各不相同。[+1外来者]",
-  "setup": true,
-  "reminders": [
-   "失去能力"
-  ],
-  "firstNight": 3050,
-  "otherNight": 1400,
-  "firstNightReminder": "让他选择一名其他玩家，然后告知他两名玩家。",
-  "otherNightReminder": "让他选择一名其他玩家，然后告知他两名玩家。"
  },
  {
   "id": "ydfs_lieshou",
@@ -200,36 +203,20 @@
   "otherNightReminder": ""
  },
  {
-  "id": "ydfs_qiaozhongren",
-  "name": "敲钟人",
+  "id": "ydfs_buchongshaonian",
+  "name": "捕虫少年",
   "team": "townsfolk",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f7/tc8u62bzlhocoj4xi4k19507q0jhff2.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f4/ay47438v0z2dropnxmg73wrvqb6emos.png",
   "edition": "custom",
-  "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
+  "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
   "setup": false,
   "reminders": [
-   "失去能力"
+   "什么虫"
   ],
   "firstNight": 0,
-  "otherNight": 0,
+  "otherNight": 1300,
   "firstNightReminder": "",
-  "otherNightReminder": ""
- },
- {
-  "id": "ydfs_mangfu",
-  "name": "莽夫",
-  "team": "outsider",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/goon.png",
-  "edition": "custom",
-  "ability": "每个夜晚，首个使用其自身能力选择了你的玩家会醉酒直到下个黄昏。你会转变为他的阵营。",
-  "setup": false,
-  "reminders": [
-   "醉酒"
-  ],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
+  "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
  },
  {
   "id": "ydfs_yinshi",
@@ -246,20 +233,32 @@
   "otherNightReminder": ""
  },
  {
-  "id": "ydfs_yuezhizi",
-  "name": "月之子",
+  "id": "ydfs_shengtu",
+  "name": "圣徒",
   "team": "outsider",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/moonchild.png",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/saint.png",
   "edition": "custom",
-  "ability": "当你得知你死亡时，你要公开选择一名存活的玩家。如果他是善良的，在当晚他会死亡。",
+  "ability": "如果你死于处决，你的阵营落败。",
   "setup": false,
-  "reminders": [
-   "死亡"
-  ],
+  "reminders": [],
   "firstNight": 0,
-  "otherNight": 1200,
+  "otherNight": 0,
   "firstNightReminder": "",
-  "otherNightReminder": "如果月之子在今天白天的时候使用自己的能力选择了一名善良玩家，那名玩家死亡。"
+  "otherNightReminder": ""
+ },
+ {
+  "id": "ydfs_daigua",
+  "name": "呆瓜",
+  "team": "outsider",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/klutz.png",
+  "edition": "custom",
+  "ability": "当你得知你死亡时，你要公开选择一名存活的玩家：如果他是邪恶的，你的阵营落败。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
  },
  {
   "id": "ydfs_yiduanfenzi",

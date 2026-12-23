@@ -17,28 +17,13 @@
       "other": "如果恶魔杀死了孙子，祖母死亡。"
     },
     {
-      "name": "贞洁者",
-      "en": "Virgin",
+      "name": "刀客",
+      "en": "Swordman",
       "team": "townsfolk",
-      "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
-      "icon": "https://clocktower-wiki.gstonegames.com/images/4/43/Virgin.png",
-      "reminders": ["失去能力"]
-    },
-    {
-      "name": "巫女",
-      "en": "Miko",
-      "team": "townsfolk",
-      "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
-      "icon": "https://user-images.klutzbanana.com/vq1x05ebacm32doyk41rlcff.png",
-      "first": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
-      "other": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
-    },
-    {
-      "name": "博学者",
-      "en": "Savant",
-      "team": "townsfolk",
-      "ability": "每个白天，你可以私下询问说书人以得知两条信息：一个是正确的，一个是错误的。",
-      "icon": "https://clocktower-wiki.gstonegames.com/images/5/53/Savant.png"
+      "ability": "在你的首个夜晚，你会得知一个在场的爪牙角色。每局游戏限一次，你可以在白天公开选择一名玩家：如果他是你得知的角色，他死亡。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/44/Daoke.png",
+      "reminders": ["失去能力", "死亡"],
+      "first": "唤醒刀客，展示一个在场的爪牙角色。"
     },
     {
       "name": "气球驾驶员",
@@ -51,12 +36,31 @@
       "other": "唤醒气球驾驶员，指向一名角色类型与之前均不同的玩家。"
     },
     {
-      "name": "敲钟人",
-      "en": "Bellringer",
+      "name": "侍女",
+      "en": "Chambermaid",
       "team": "townsfolk",
-      "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
-      "icon": "icons/nlex_qiaozhongren.png",
-      "reminders": ["失去能力"]
+      "ability": "每个夜晚，你要选择除你以外的两名存活的玩家：你会得知他们中有几人在当晚因其自身能力而被唤醒。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/0/00/Chambermaid.png",
+      "first": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。",
+      "other": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。"
+    },
+    {
+      "name": "巫女",
+      "en": "Miko",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
+      "icon": "https://user-images.klutzbanana.com/vq1x05ebacm32doyk41rlcff.png",
+      "first": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
+      "other": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
+    },
+    {
+      "name": "城镇公告员",
+      "en": "Town Crier",
+      "team": "townsfolk",
+      "ability": "每个夜晚*，你会得知在今天白天时是否有爪牙发起过提名。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/b/b7/Towncrier.png",
+      "reminders": ["爪牙已提名"],
+      "other": "唤醒城镇公告员，以点头或摇头告知他今天白天是否有爪牙发起提名。"
     },
     {
       "name": "公证人",
@@ -66,43 +70,6 @@
       "icon": "https://user-images.klutzbanana.com/zkpt39ppzwwbol0rek64zj7u.png",
       "reminders": ["相同", "不同"],
       "other": "如果今天有玩家死于处决，唤醒他并告知他是或否。"
-    },
-    {
-      "name": "灵媒",
-      "en": "Medium",
-      "team": "townsfolk",
-      "ability": "如果镇民死于你发起的提名处决，当晚他会得知灵媒在场。",
-      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/7a/5vl99f3ewyaonshe60g4ni4pgv7z6i0.png",
-      "reminders": ["得知"],
-      "other": "如果“得知”提示标记被放置，唤醒放置有“得知”提示标记的玩家并告知他灵媒在场。"
-    },
-    {
-      "name": "刀客",
-      "en": "Swordman",
-      "team": "townsfolk",
-      "ability": "在你的首个夜晚，你会得知一个在场的爪牙角色。每局游戏限一次，你可以在白天公开选择一名玩家：如果他是你得知的角色，他死亡。",
-      "icon": "https://clocktower-wiki.gstonegames.com/images/4/44/Daoke.png",
-      "reminders": ["失去能力", "死亡"],
-      "first": "唤醒刀客，展示一个在场的爪牙角色。"
-    },
-    {
-      "name": "失忆者",
-      "en": "Amnesiac",
-      "team": "townsfolk",
-      "ability": "你不知道你的能力是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。",
-      "icon": "https://clocktower-wiki.gstonegames.com/images/5/55/Amnesiac.png",
-      "reminders": ["?"],
-      "first": "决定失忆者的能力，并根据具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
-      "other": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
-    },
-    {
-      "name": "侍女",
-      "en": "Chambermaid",
-      "team": "townsfolk",
-      "ability": "每个夜晚，你要选择除你以外的两名存活的玩家：你会得知他们中有几人在当晚因其自身能力而被唤醒。",
-      "icon": "https://clocktower-wiki.gstonegames.com/images/0/00/Chambermaid.png",
-      "first": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。",
-      "other": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。"
     },
     {
       "name": "僧侣",
@@ -115,13 +82,46 @@
       "other": "唤醒僧侣，让他选择除自己以外的一名玩家，那名玩家今晚免受恶魔负面效果影响。"
     },
     {
-      "name": "城镇公告员",
-      "en": "Town Crier",
+      "name": "博学者",
+      "en": "Savant",
       "team": "townsfolk",
-      "ability": "每个夜晚*，你会得知在今天白天时是否有爪牙发起过提名。",
-      "icon": "https://clocktower-wiki.gstonegames.com/images/b/b7/Towncrier.png",
-      "reminders": ["爪牙已提名"],
-      "other": "唤醒城镇公告员，以点头或摇头告知他今天白天是否有爪牙发起提名。"
+      "ability": "每个白天，你可以私下询问说书人以得知两条信息：一个是正确的，一个是错误的。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/53/Savant.png"
+    },
+    {
+      "name": "失忆者",
+      "en": "Amnesiac",
+      "team": "townsfolk",
+      "ability": "你不知道你的能力是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/55/Amnesiac.png",
+      "reminders": ["?"],
+      "first": "决定失忆者的能力，并根据具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
+      "other": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
+    },
+    {
+      "name": "敲钟人",
+      "en": "Bellringer",
+      "team": "townsfolk",
+      "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
+      "icon": "icons/nlex_qiaozhongren.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "贞洁者",
+      "en": "Virgin",
+      "team": "townsfolk",
+      "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/4/43/Virgin.png",
+      "reminders": ["失去能力"]
+    },
+    {
+      "name": "灵媒",
+      "en": "Medium",
+      "team": "townsfolk",
+      "ability": "如果镇民死于你发起的提名处决，当晚他会得知灵媒在场。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/7a/5vl99f3ewyaonshe60g4ni4pgv7z6i0.png",
+      "reminders": ["得知"],
+      "other": "如果“得知”提示标记被放置，唤醒放置有“得知”提示标记的玩家并告知他灵媒在场。"
     },
     {
       "name": "酒鬼",
@@ -177,6 +177,15 @@
       "other": "让街头风琴手选择自己是否醉酒。如果他点头，标记街头风琴手醉酒。如果他摇头，移除街头风琴手的醉酒标记。"
     },
     {
+      "name": "黑骑士",
+      "en": "Dark Knight",
+      "team": "minion",
+      "ability": "每个夜晚*，你会得知当天死亡的外来者玩家并要猜测他的角色：如果猜中，会有一名玩家死亡。[+1外来者]",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/4/4b/i8i1elon43bkr8we2ima1fjeusvoaqs.png",
+      "reminders": ["死亡"],
+      "other": "唤醒黑骑士，指向当天死亡的外来者，让他猜测其角色；猜中则一名玩家死亡。"
+    },
+    {
       "name": "帕克",
       "en": "Puck",
       "team": "minion",
@@ -193,15 +202,6 @@
       "icon": "https://user-images.klutzbanana.com/m1ypbbtj16u0b8abisxktj4g.png",
       "reminders": ["失去能力"],
       "other": "唤醒萨满，他可以选择四个不同类型的角色；不在场者由一名同类型玩家变成。"
-    },
-    {
-      "name": "黑骑士",
-      "en": "Dark Knight",
-      "team": "minion",
-      "ability": "每个夜晚*，你会得知当天死亡的外来者玩家并要猜测他的角色：如果猜中，会有一名玩家死亡。[+1外来者]",
-      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/4/4b/i8i1elon43bkr8we2ima1fjeusvoaqs.png",
-      "reminders": ["死亡"],
-      "other": "唤醒黑骑士，指向当天死亡的外来者，让他猜测其角色；猜中则一名玩家死亡。"
     },
     {
       "name": "逆渡",

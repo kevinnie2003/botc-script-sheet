@@ -23,47 +23,20 @@
   "otherNightReminder": "如果恶魔杀死了孙子，祖母死亡。"
  },
  {
-  "id": "nlex_zhenjiezhe",
-  "name": "贞洁者",
+  "id": "nlex_daoke",
+  "name": "刀客",
   "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/4/43/Virgin.png",
+  "image": "https://clocktower-wiki.gstonegames.com/images/4/44/Daoke.png",
   "edition": "custom",
-  "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
+  "ability": "在你的首个夜晚，你会得知一个在场的爪牙角色。每局游戏限一次，你可以在白天公开选择一名玩家：如果他是你得知的角色，他死亡。",
   "setup": false,
   "reminders": [
-   "失去能力"
+   "失去能力",
+   "死亡"
   ],
-  "firstNight": 0,
+  "firstNight": 3040,
   "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
- },
- {
-  "id": "nlex_wunv",
-  "name": "巫女",
-  "team": "townsfolk",
-  "image": "https://user-images.klutzbanana.com/vq1x05ebacm32doyk41rlcff.png",
-  "edition": "custom",
-  "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
-  "setup": false,
-  "reminders": [],
-  "firstNight": 3060,
-  "otherNight": 1500,
-  "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
-  "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
- },
- {
-  "id": "nlex_boxuezhe",
-  "name": "博学者",
-  "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/5/53/Savant.png",
-  "edition": "custom",
-  "ability": "每个白天，你可以私下询问说书人以得知两条信息：一个是正确的，一个是错误的。",
-  "setup": false,
-  "reminders": [],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
+  "firstNightReminder": "唤醒刀客，展示一个在场的爪牙角色。",
   "otherNightReminder": ""
  },
  {
@@ -83,20 +56,48 @@
   "otherNightReminder": "唤醒气球驾驶员，指向一名角色类型与之前均不同的玩家。"
  },
  {
-  "id": "nlex_qiaozhongren",
-  "name": "敲钟人",
+  "id": "nlex_shinv",
+  "name": "侍女",
   "team": "townsfolk",
-  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAwFBMVEXs6uLv7uHx8Oai0Nxgqcz18+qZsccun8soXalpj7oog70AMppwx9z7+LGNobyxsbFEbayz5e7/trb//wD//3gA//9/f39ypdqzvO7/f38AAO4AfsB/f///AP8/f78Af/8A/wA4yORLfsB//39/6f+qVVX/AADfv98AAADt5tcDZ7IDV6v+/v0CR6MFdbnS19Tu6+IFiMMHlsr59ekBN5uxxtCRt8wvd7Xj3NBvpscKo9BQh7nGy8zS5uVOl8RNeLGOjgz3AAAAQHRSTlMU6aH8/V/9/f3+/f39A/4D/g8DAQIBAgoJAgL9AgEEAgH//wIMAwEIAP39/QX9/fv7/f35/fz9/f39/f39+v39qhZZMAAAEGBJREFUeJztWweT66iyFgJFe8IJG+7u3peDAAECCWRZ6f//q1eNZE90OjN3t17VpeaMfabK7o8OXzfdKCj+4hX8E8D/KwBlWQZBUAZl+dcAKI+Cv34ehBsAgNByWct//mwA38qgjEJYUVAW37/9yQDKsijDitrtFmNEw18/SwfXAygiVG2TZG+MSboRRf/6OQiuBFD+XEQIJcZIprXRMsEoKB4+A8F1ALz+LeyedATjREuNw+BTrHAdgLsiCFUqkwSj3W5HcWJ0gqIy+PonAfj5exnQnulEUTUMilK8NwkOy8/g0au+oizKSGmTYGqHqq6rusb7LUZREXzcBlcB+FqU0ZgYQqmql6X2Btd/NoA9prRaAWBjXB1+CT5ug6tNABrAdJVfOZ3gOgzK4MOJ6ToAZRlU/77fk4MCUCI1rlH0IkP9QwEUJcJ7nWzHxQBE8lzVFNLCLx9kg+uMGARBVBFt9gnGW9IZxnNbUaXGEYXlxxBcAwDKkKII621iJBCxztveUkp3g7W4DsvyI654xWdhg0EZhNWIE6l1MmUY0d2O+qVwFX2Ijy5/FjywjMJqJEkCmTBJ006BbMCwo7iOfvoIHVwEcBcUZVjXODH7fbLf7/e6fZzvY6uo10Fd1Sj4CCFdAADqj9C4TZheAIAOSNZZO8L2qSdmFJU/HoznAZRlEYQ1JnvNTWIMyE+2eBzHqqIegEdQ1R9IzWcBgHw0bvfG7EE4yCfjQkaUIoR8IPr/AoIfs8M5AL4MGYkBAN7+xmyruh4xxluH3f39fTYRssWgEhT9Wjz8AwAENTELAECQEIsxIXttjDFtOmf9nJq91kkykSoKioffPh8A8B843n6fJISQxBgmTZIkpAMqUvF95xIgJxHXUfkjyfHsR+7ABC4xOtfaGEIgBmQ6L36APA+BF1hHNGdQpn42AG+DMdeaCya1N0U+zzPZbrcd3naeDZBPzwizafyhAuUcgIfyS4RwwqWUkjFm9pIzzrmQRuo8TZgkZM4IIRgrSnP26QD8/vGeC8HA08xeCs4ZE5xLk6dp2pNt99gTMiV7k0+JHsPg7nYbnP5EGQAJwJaZNpppzYRgkjGeTxPp4kEBBymMMbKYJNL8YJF4GkAQBGGdcCHkPtFccNE0guk2bQnpXKyUGtQIfOiJaLQECvXgEwGUd0WECGdcsFwyzoXgjcjz+TE1pifZnLZzhi2kxQr4GNVEblFQfB6Au/LXEDeN4F42/OaCa8mF0EkqNk2axRarBQD81PGPxcFJAEERoUmIRjQNlxL0L4TgXhWM8TkbEFpKkmpZtWrzMSwebk1KJwBAeg0t54wz+AHZvEkT3kgjpZHMKdj1igByYlXVicbh7UXySQBFEJJGcMakBPmgACk5Y0zu97qjL9aiAqK3KCj/+CQAfyu+oC3Qj2CMcUAA/sCWopTgmj7bvwdAa8wJiopvnwOg+J/yC8KJ9rpnXPCmEY1IOmlMojVB1WsVQF5IGQ6Dbzfa4JwTjlsN0Q8hwLwPTnjSmuSTjz5a1U8q8Hkp4x36Utx9EoC7nwJEtNG8AecXDW+aZlZYG0KcJyBaV888AAAQRlBQfPv+aRpQxBi510KADZgQPFEqJ6Oyqn5hACgLAQGWbR2Wxd2nAUDEaG72WjRcanDI3KqWKOrp5ykED0RAXSJBBX//HABQj25NIgUzkmvIhoaxbUU6ddQ9yK6BApZ3NU50W99aH5/WQPlfIdYa0r/mXEqtJZOkchh59q8O3r94gFeBJTlX4Y1UdAbATyHOJVgf2FcbzrTWmI7Lfl+xkEexcy3v0I2n5dMmKIsIJ4w1Pg9p36I0mtTe494AWNzBzjyl0W1NkzP1AGQjpj0T5UZrLYGFaL0S31MqqI7+qNzMx/C22vQcgCCMuRai4UC/CwDjI9BbvHoFADKSXajglpx8AYAnQBBs9gYCweD6yebHWuD4TsUtq6Pgb58CoHz4LVSQAv3JxIASjDEdnAlWKzzR8PoCKmji22xwtiiNEBTE/ky+Lj2NuHqphBdLOZZW0S1xcAFAC/nX6FUF8G60aqWep90fA7Oiyqvghq7RuXNBEY2J9P4HLqgXANgDqI51wGstYNHWt3SNzgNAZNGAluAKvhjBGD1T/1sj0AlOicHVGekMAAgD97tXv/au6LVAlFqc4AQApFgyhtdH4lkAZYi92sECZrUFqfBYP2OfNxBqImJ0fUq6oAEMedCvxQmNJEohqqqnLHBww/V1R1Wa2vDq8vysD5QhZk8RsJhBK4UUPlblr/mI7nYobv6jvjoULwHgXINkuQCAZS3FnXq172d4dlTNIq6DK9PyWQABUKFeXdDkjDMtpVW261D9PoCDH6YqvBLBBQ3EDYcY9D4AtYHkzCGXJO6F3712RORYUl+Zli9EgYOCFA5HEgBAZcC2qNOGKHp2kQ2po9+uicVLUcBFI3yPRmt/QGKyo93v2tjzAFTawFTtCh1c8AEHNTmXOgcAy0F5okRKlp0HgGgvr0NwXgMohuMp92dC3yURjE2042nfDieF7xQ071TOMIq+XGzgXgBAmGRaQk2qJbQJBJMJcjxX8QsbPJEANC+zfpqSLs4lvqJ5eSEZTYv/e0MIX5wzg2x+OJ4vbevd85MKguHuYK0jJJfbOvrjQjSeqwfKaIQEZDS05oTgAmiASWW1g2Y5+Jp1xDlrD+pQMEcaBhtbO1iMnVOeEs8hOAPgSxFiJgX3jVLoljGWM/67doOtEEXWka5zzoHFVw0MLu5I100t9DEkT1uTuGWWcBrC+aLUQYuIgQagPSkZZy3BSlkXE0JibKFVe+gVgT5irw7rnItdnM19kmgyhl98eXU7gDJCZNNA6MH+oT/F8s5Z7MhEOmwxyIaZxdEDFFoicP2tlLKYTKoOo6A42b87fTKC8/kMjRnhm1SCszlzuOuTqYt34H9eOGz4GSuqwTnXdVPf94TEzmFrLR7HMPpyCsKZRmXpedD3huBf2pMu2Zt7RRE4H1YKe+lPiUBZi7tpmrqMdFnWZ1k2GWOmxCTo9FTpJICHvwdhvOFs6VU24jGRjTAYPK2bSOecxWpHa0SfbV8pqujRAsMwxF3Xt4lmrIPOxW0AyiJSk/CbBy4UDeOP9zbOpMxz8EQfh8ra+FRa8tFhreumXDKmq/D97HgKwEP5JbTgfACAN1yI+T5rU8EEy2KFEIUojJ1VF9KiR2K7XGR1VHx959LLqT7hf36NKGFggJnxjWgf5zZNxWaTZgrt4myepw6kv1OWP1+HCTNVsbDv56YTAH7+N2hPcJ6mc84Ebx/TFHSRplkMikj7+8X36wsAQDb8QqhnKvzlHTp4H8BDUUQ1YW0/tynfNDxNNxuQ3z7OjymbY0sRRSfFqt2SEZftr0SF0undazfvAvDzuq3MXfwIjfnGN2qbjWjbNE2J9bJ3J6R70UM8DMMAUWoHO3iqqlWC0TtXDd4H4C+tTDZLN6B23yQUTZM+zlnmrFU7dUo8pUMcD4O7d0DH2dz3PU/nHvylVlZFb/uopwCE2MW5aPiczdAjbZomnee5bTt7fx/vTu0fAi+Os6yfH3swHyxgMslYOzlVh//7/bUfvgfAW2CcuJAO36/imyblTdqSLLuP1W63e0LgbTzE9x3p21bCSOWw/LCl8XEsOGs2aYyiN3T0HoCgLMOx3TCncM4b/xU+J2x4H8de+0/yITV2eS5Z08AwgfnBop/w+O7+0mX3uWwj0iZGRXH37RIAaNDVPc8Gm6VLIbK6YOdiqMSW7SOKVNxlbd7KRa6f6S0YPAzosUu5asFPO0RD6qD4/v0ygDLEMrZdKriEPrlHkM5g1c6BBhBVcUz6NGWCs6NUKQ8qWKTDe7nMW6CaYlw0fR0+vGpmvwXgby1ghyfojzPmNeg5QGw2rRvg9k6czaCbzdO2/XDJL8n5Yf9cyIRxn01g4Ck2TQxZ8RIAuLFT72ItvevAYcB704anj51SCrvsEWgJRjnyqHL2Svu+vclm0jdpzjfgDfBNGaVv2vlvAHwL/iUa7cShDmK+FvKK4GkWK2rve+PLo2ZROdgYNO+ReIOvwuEzeadUNscxX7+Bd5RCL/sCABiYOv+Ny5EEdMfz/l7t7mfQIj9M8bxMJrg8+B642QKA+eLRZVC8DGAEsEFrqVJv53qvAAC+cGz5YksvgvPc7Wg8M974rfkBjg8y7jUr/atcNbBi5n0/s36gNE7brBWCy0mpoXqnlf4awN03mBjLVQVQSXTQEMjX0gAWaIA3sC0veZHNIBoX+X7ezBhrs4EOmVXbXPDe0mGownfayG9MUEY28RuDAOJ5jLHLWjigSvjaZvFL7k8K3krgCQA1MSsf+IE/fIBAxMBMmU3Y185RAPeTzwO4K4rQHVxaZs7G3byOb1clgz96NXCe5/wYClInXm2HGEzX2Z7K2j5WaqdUGL17Jf4lgPKuKOtuCSiZxVB8LGzgt3SItzXI+dSvbuJB9O3RI9qWrKXiEPcOUS++LP54ryh8BcDnYf+tk7P3qfdxsdDasv0D8YAzzPPBT73Je3grmcwndywU4dSoBoXCwKeYt/LfAYATJmXrlPNNKa3ZYlTp7w6sfOu5selj5sNx/RvJ4SWfiFMvMzTs/uT58CWAr3CFvGWaDHEOOmd+Xs5TcG250ItcjAzpMbbtMRdIJlqXAZq2z46lOmweHkb4+fTp9I0GQsdaqwjj/s6KF7ScDCEjNqL16udCpJmlzg/UJFuUwKc4BdCHBtagFIWbfjD7OCX+NYCHokTdNNiWH3KMSMUSdyydM+diwtoWSiy4YU4zATmCrWbgbXzPTeZUXdPdMKgRdO+Vf26E81YDSrmWrQRzoFigoLTt49jB/R2od30ZNG+O3Oet0CmHK2hUKjVWyD8JUly66/jaB+6i2i0U+AwB8weEnsC1leX8vdvtFFW998E1AzLJ4K4x3aGxoqv0E55/DkAQ4iPreAg55DyZdWt1TRfpvipUvWdEb6qc9zlvMR2oQqFvCPjrwLf2CaEWsemaaReWT7ppgjNgXb86iezoAAC8nmQ2ENvJ3O7UuvWH4MpLTa8AlCWY4FmNIVs4iy9nDAVdKGDVpTClNOMw1dScxf4M1k24Dv3XBNf2yt8BUIQ1hi7Tyn6LfaWU7TxnsYuhMI3XJiWK06bZpD1rfXMG2QmjXx5uvHD/ph4AHdRK4Y4key1zvRQ7ewMNjyyOrVrWbqdUrdLGM4LDXjluGlFQfvAOCZSkEarriiLkG0DLUshnNH9zoK7GqkIIhSGKN2CubHC9c7EiXb0Lilvmtu/WA2XxUxCFaH2UAE7gcPbxVyT83UkURlEU+Kfuoqr39cHcb0Rvs0zVqCz++6O3aLz7BFG0PFb2fEWwguhg4uDXIKx6YGrepmk295ai8OYLzu8eTNYGMzxceFgvCG35S+CvXZN0I3ibtFlvaYWu9/4zAA4PNr49yh+wHJ7xAtqobd+mPZkgA8JN/0+6zLbe6j/uf5H7chjoK9xfwrqm0C1EarhtbH4JwFWrvIMHH2BWB3XHD91w/+CDQnD93MdMGEU/dsP+o08qLQl/Yb8fuuH/4Ueljm7/g884fMLzcuVD+Swy/gIAH1v/BPCXA/g/+6jB9RA/NpAAAAAASUVORK5CYII=",
+  "image": "https://clocktower-wiki.gstonegames.com/images/0/00/Chambermaid.png",
   "edition": "custom",
-  "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
+  "ability": "每个夜晚，你要选择除你以外的两名存活的玩家：你会得知他们中有几人在当晚因其自身能力而被唤醒。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 3070,
+  "otherNight": 1700,
+  "firstNightReminder": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。",
+  "otherNightReminder": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。"
+ },
+ {
+  "id": "nlex_wunv",
+  "name": "巫女",
+  "team": "townsfolk",
+  "image": "https://user-images.klutzbanana.com/vq1x05ebacm32doyk41rlcff.png",
+  "edition": "custom",
+  "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 3060,
+  "otherNight": 1500,
+  "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
+  "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
+ },
+ {
+  "id": "nlex_chengzhengonggaoyuan",
+  "name": "城镇公告员",
+  "team": "townsfolk",
+  "image": "https://clocktower-wiki.gstonegames.com/images/b/b7/Towncrier.png",
+  "edition": "custom",
+  "ability": "每个夜晚*，你会得知在今天白天时是否有爪牙发起过提名。",
   "setup": false,
   "reminders": [
-   "失去能力"
+   "爪牙已提名"
   ],
   "firstNight": 0,
-  "otherNight": 0,
+  "otherNight": 1200,
   "firstNightReminder": "",
-  "otherNightReminder": ""
+  "otherNightReminder": "唤醒城镇公告员，以点头或摇头告知他今天白天是否有爪牙发起提名。"
  },
  {
   "id": "nlex_gongzhengren",
@@ -122,36 +123,33 @@
   ]
  },
  {
-  "id": "nlex_lingmei",
-  "name": "灵媒",
+  "id": "nlex_sengl",
+  "name": "僧侣",
   "team": "townsfolk",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/7a/5vl99f3ewyaonshe60g4ni4pgv7z6i0.png",
+  "image": "https://clocktower-wiki.gstonegames.com/images/4/44/Monk.png",
   "edition": "custom",
-  "ability": "如果镇民死于你发起的提名处决，当晚他会得知灵媒在场。",
+  "ability": "每个夜晚*，你要选择除你以外的一名玩家：当晚恶魔的负面能力对他无效。",
   "setup": false,
   "reminders": [
-   "得知"
+   "保护"
   ],
   "firstNight": 0,
-  "otherNight": 1600,
+  "otherNight": 500,
   "firstNightReminder": "",
-  "otherNightReminder": "如果“得知”提示标记被放置，唤醒放置有“得知”提示标记的玩家并告知他灵媒在场。"
+  "otherNightReminder": "唤醒僧侣，让他选择除自己以外的一名玩家，那名玩家今晚免受恶魔负面效果影响。"
  },
  {
-  "id": "nlex_daoke",
-  "name": "刀客",
+  "id": "nlex_boxuezhe",
+  "name": "博学者",
   "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/4/44/Daoke.png",
+  "image": "https://clocktower-wiki.gstonegames.com/images/5/53/Savant.png",
   "edition": "custom",
-  "ability": "在你的首个夜晚，你会得知一个在场的爪牙角色。每局游戏限一次，你可以在白天公开选择一名玩家：如果他是你得知的角色，他死亡。",
+  "ability": "每个白天，你可以私下询问说书人以得知两条信息：一个是正确的，一个是错误的。",
   "setup": false,
-  "reminders": [
-   "失去能力",
-   "死亡"
-  ],
-  "firstNight": 3040,
+  "reminders": [],
+  "firstNight": 0,
   "otherNight": 0,
-  "firstNightReminder": "唤醒刀客，展示一个在场的爪牙角色。",
+  "firstNightReminder": "",
   "otherNightReminder": ""
  },
  {
@@ -171,50 +169,52 @@
   "otherNightReminder": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
  },
  {
-  "id": "nlex_shinv",
-  "name": "侍女",
+  "id": "nlex_qiaozhongren",
+  "name": "敲钟人",
   "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/0/00/Chambermaid.png",
+  "image": "data:image/png;base64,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",
   "edition": "custom",
-  "ability": "每个夜晚，你要选择除你以外的两名存活的玩家：你会得知他们中有几人在当晚因其自身能力而被唤醒。",
-  "setup": false,
-  "reminders": [],
-  "firstNight": 3070,
-  "otherNight": 1700,
-  "firstNightReminder": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。",
-  "otherNightReminder": "唤醒侍女，让她选择两名除自己以外的存活玩家。用手势比划数字来告知她这些玩家中因自己能力而唤醒的玩家数量。"
- },
- {
-  "id": "nlex_sengl",
-  "name": "僧侣",
-  "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/4/44/Monk.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你要选择除你以外的一名玩家：当晚恶魔的负面能力对他无效。",
+  "ability": "在你首次被提名后，你可以公开声称一个角色：如果发起提名的玩家不是该角色，你立即被处决。",
   "setup": false,
   "reminders": [
-   "保护"
+   "失去能力"
   ],
   "firstNight": 0,
-  "otherNight": 500,
+  "otherNight": 0,
   "firstNightReminder": "",
-  "otherNightReminder": "唤醒僧侣，让他选择除自己以外的一名玩家，那名玩家今晚免受恶魔负面效果影响。"
+  "otherNightReminder": ""
  },
  {
-  "id": "nlex_chengzhengonggaoyuan",
-  "name": "城镇公告员",
+  "id": "nlex_zhenjiezhe",
+  "name": "贞洁者",
   "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/b/b7/Towncrier.png",
+  "image": "https://clocktower-wiki.gstonegames.com/images/4/43/Virgin.png",
   "edition": "custom",
-  "ability": "每个夜晚*，你会得知在今天白天时是否有爪牙发起过提名。",
+  "ability": "当你首次被提名时，如果提名你的玩家是镇民，他立刻被处决。",
   "setup": false,
   "reminders": [
-   "爪牙已提名"
+   "失去能力"
   ],
   "firstNight": 0,
-  "otherNight": 1200,
+  "otherNight": 0,
   "firstNightReminder": "",
-  "otherNightReminder": "唤醒城镇公告员，以点头或摇头告知他今天白天是否有爪牙发起提名。"
+  "otherNightReminder": ""
+ },
+ {
+  "id": "nlex_lingmei",
+  "name": "灵媒",
+  "team": "townsfolk",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/7a/5vl99f3ewyaonshe60g4ni4pgv7z6i0.png",
+  "edition": "custom",
+  "ability": "如果镇民死于你发起的提名处决，当晚他会得知灵媒在场。",
+  "setup": false,
+  "reminders": [
+   "得知"
+  ],
+  "firstNight": 0,
+  "otherNight": 1600,
+  "firstNightReminder": "",
+  "otherNightReminder": "如果“得知”提示标记被放置，唤醒放置有“得知”提示标记的玩家并告知他灵媒在场。"
  },
  {
   "id": "nlex_jiugui",
@@ -313,6 +313,22 @@
   "otherNightReminder": "让街头风琴手选择自己是否醉酒。如果他点头，标记街头风琴手醉酒。如果他摇头，移除街头风琴手的醉酒标记。"
  },
  {
+  "id": "nlex_heiqishi",
+  "name": "黑骑士",
+  "team": "minion",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/4/4b/i8i1elon43bkr8we2ima1fjeusvoaqs.png",
+  "edition": "custom",
+  "ability": "每个夜晚*，你会得知当天死亡的外来者玩家并要猜测他的角色：如果猜中，会有一名玩家死亡。[+1外来者]",
+  "setup": true,
+  "reminders": [
+   "死亡"
+  ],
+  "firstNight": 0,
+  "otherNight": 1100,
+  "firstNightReminder": "",
+  "otherNightReminder": "唤醒黑骑士，指向当天死亡的外来者，让他猜测其角色；猜中则一名玩家死亡。"
+ },
+ {
   "id": "nlex_pake",
   "name": "帕克",
   "team": "minion",
@@ -344,22 +360,6 @@
   "otherNight": 400,
   "firstNightReminder": "",
   "otherNightReminder": "唤醒萨满，他可以选择四个不同类型的角色；不在场者由一名同类型玩家变成。"
- },
- {
-  "id": "nlex_heiqishi",
-  "name": "黑骑士",
-  "team": "minion",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/4/4b/i8i1elon43bkr8we2ima1fjeusvoaqs.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你会得知当天死亡的外来者玩家并要猜测他的角色：如果猜中，会有一名玩家死亡。[+1外来者]",
-  "setup": true,
-  "reminders": [
-   "死亡"
-  ],
-  "firstNight": 0,
-  "otherNight": 1100,
-  "firstNightReminder": "",
-  "otherNightReminder": "唤醒黑骑士，指向当天死亡的外来者，让他猜测其角色；猜中则一名玩家死亡。"
  },
  {
   "id": "nlex_nidu",

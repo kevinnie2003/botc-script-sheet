@@ -66,5 +66,37 @@
   },
   "rules_title": "",
   "rules": [],
-  "title": 5
+  "title": {
+    "style": "gradient",
+    "font": "kaisei",
+    "schemes": [
+      "D",
+      "D",
+      "N",
+      "B"
+    ],
+    "sizes": [
+      1.25,
+      1.2,
+      0.62,
+      1.38
+    ],
+    "rots": [
+      -4,
+      3,
+      0,
+      2
+    ],
+    "dys": [
+      0,
+      8,
+      40,
+      -10
+    ],
+    "spacing": -12,
+    "bold": 0.03,
+    "inline": 0.045,
+    "drips": false,
+    "rough": 3
+  }
 }

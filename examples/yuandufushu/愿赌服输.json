@@ -18,7 +18,7 @@
    "镇民",
    "错误"
   ],
-  "firstNight": 3040,
+  "firstNight": 3030,
   "otherNight": 0,
   "firstNightReminder": "展示那个镇民角色标记。指向被你标记“镇民”和“错误”的两名玩家。",
   "otherNightReminder": ""
@@ -32,7 +32,7 @@
   "ability": "在你的首个夜晚，你会得知一个外来者角色和一个爪牙角色。其中有且只有一个角色在场。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3050,
+  "firstNight": 3040,
   "otherNight": 0,
   "firstNightReminder": "向调音师展示一个外来者角色和一个爪牙角色，其中有且只有一个在场。",
   "otherNightReminder": ""
@@ -51,7 +51,7 @@
    "醉酒",
    "醉酒"
   ],
-  "firstNight": 3060,
+  "firstNight": 3050,
   "otherNight": 0,
   "firstNightReminder": "告知铁匠有多少名外来者在场。",
   "otherNightReminder": ""
@@ -67,8 +67,8 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3070,
-  "otherNight": 1400,
+  "firstNight": 3060,
+  "otherNight": 1300,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
  },
@@ -83,8 +83,8 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3080,
-  "otherNight": 1500,
+  "firstNight": 3070,
+  "otherNight": 1400,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
  },
@@ -116,7 +116,7 @@
    "死于今日"
   ],
   "firstNight": 0,
-  "otherNight": 1600,
+  "otherNight": 1500,
   "firstNightReminder": "",
   "otherNightReminder": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
  },
@@ -165,7 +165,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 1200,
+  "otherNight": 1100,
   "firstNightReminder": "",
   "otherNightReminder": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
  },
@@ -214,25 +214,9 @@
    "什么虫"
   ],
   "firstNight": 0,
-  "otherNight": 1300,
+  "otherNight": 1200,
   "firstNightReminder": "",
   "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
- },
- {
-  "id": "ydfs_shirenmo",
-  "name": "食人魔",
-  "team": "outsider",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/ogre.png",
-  "edition": "custom",
-  "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你转变为他的阵营，即使你已醉酒或中毒，但你不知道你转变后的阵营。",
-  "setup": false,
-  "reminders": [
-   "挚友"
-  ],
-  "firstNight": 3030,
-  "otherNight": 0,
-  "firstNightReminder": "唤醒食人魔，让他选择一名玩家。如果他选择了邪恶玩家，将他的角色标记在魔典中倒置以表示他转变为邪恶阵营。",
-  "otherNightReminder": ""
  },
  {
   "id": "ydfs_yinshi",
@@ -263,6 +247,23 @@
   "otherNightReminder": ""
  },
  {
+  "id": "ydfs_wuzeiniang",
+  "name": "乌贼娘",
+  "team": "outsider",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/0/0a/sqjeu11m9cxzjh4ak85j47godv7kji1.png",
+  "edition": "custom",
+  "ability": "当你首次即将死亡时，你可能不会死亡，但所有镇民会醉酒直到明天黄昏。",
+  "setup": false,
+  "reminders": [
+   "镇民醉酒",
+   "失去能力"
+  ],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
+ },
+ {
   "id": "ydfs_yiduanfenzi",
   "name": "异端分子",
   "team": "outsider",
@@ -277,53 +278,52 @@
   "otherNightReminder": ""
  },
  {
-  "id": "ydfs_touduzhe",
-  "name": "投毒者",
+  "id": "ydfs_wuyi",
+  "name": "巫医",
   "team": "minion",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/poisoner.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/29/flmyh8mub4zdndu37nifbgcnj2ff3iw.png",
   "edition": "custom",
-  "ability": "每个夜晚，你要选择一名玩家：他在当晚和明天白天中毒。",
+  "ability": "每个夜晚，你要选择一名玩家：他中毒且死亡延迟，直到你改变选择。",
   "setup": false,
   "reminders": [
-   "中毒"
+   "巫毒",
+   "延迟死亡"
   ],
   "firstNight": 3020,
   "otherNight": 300,
-  "firstNightReminder": "让投毒者选择一名玩家。标记那名玩家中毒。",
-  "otherNightReminder": "让投毒者选择一名玩家。标记那名玩家中毒。"
+  "firstNightReminder": "让他选择一名玩家。",
+  "otherNightReminder": "让他选择一名玩家。"
  },
  {
-  "id": "ydfs_qingyilou",
-  "name": "青衣楼",
+  "id": "ydfs_jingshenbinghuanzhe",
+  "name": "精神病患者",
   "team": "minion",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/8/87/coaa0eaobjz3o24copldwb6ugpi0ggo.png",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/psychopath.png",
   "edition": "custom",
-  "ability": "如果你死于处决，每个夜晚*，你要选择一名玩家：他死亡。",
+  "ability": "每个白天，在提名开始前，你可以公开选择一名玩家：他死亡。如果你被处决，提名你的玩家需要和你猜拳，只有你输了你才会死亡。",
   "setup": false,
-  "reminders": [
-   "追杀",
-   "死亡"
-  ],
+  "reminders": [],
   "firstNight": 0,
-  "otherNight": 1100,
+  "otherNight": 0,
   "firstNightReminder": "",
-  "otherNightReminder": "如果青衣楼死于处决，在其角色标记旁放置“追杀”提示标记。在夜晚时，如果其角色标记旁有“追杀”提示标记，唤醒青衣楼，让其选择一名玩家，在其角色标记旁放置“死亡”标记。"
+  "otherNightReminder": ""
  },
  {
-  "id": "ydfs_hongchunnvlang",
-  "name": "红唇女郎",
+  "id": "ydfs_kelong",
+  "name": "克隆",
   "team": "minion",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/scarlet_woman.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/69/20lcpwwp3eu8c06r72d5ngl69f8w9qy.png",
   "edition": "custom",
-  "ability": "如果大于等于五名玩家存活时（旅行者不计算在内）恶魔死亡，你变成那个恶魔。",
+  "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，且你变成他的角色。",
   "setup": false,
   "reminders": [
-   "是恶魔"
+   "失去能力",
+   "死亡"
   ],
   "firstNight": 0,
   "otherNight": 1000,
   "firstNightReminder": "",
-  "otherNightReminder": "如果红唇女郎的能力曾被触发，唤醒她并告知她变成了哪个恶魔角色。"
+  "otherNightReminder": "让他选择一名玩家。"
  },
  {
   "id": "ydfs_mafengzhuru",
@@ -342,20 +342,21 @@
   "otherNightReminder": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
  },
  {
-  "id": "ydfs_minuotao",
-  "name": "米诺陶",
+  "id": "ydfs_buxiu",
+  "name": "不朽",
   "team": "demon",
-  "image": "https://www.merlin-botc.com/uploads/icons/36618bbb424202f7888b9665df8ddc4954aecf906174af5e8bf18856afc1ffd1.png",
+  "image": "data:image/png;base64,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",
   "edition": "custom",
-  "ability": "每个夜晚*，你要选择一名存活玩家：他死亡。审判日降临前，如果所有邪恶玩家均死于处决，你的阵营获胜。",
+  "ability": "每个夜晚*，你要选择一名玩家：他死亡。你即将死亡时，你不会死亡，但如果你的下次攻击没有杀死邪恶玩家，你的阵营落败。",
   "setup": false,
   "reminders": [
-   "死亡"
+   "死亡",
+   "狂龙症"
   ],
   "firstNight": 0,
   "otherNight": 600,
   "firstNightReminder": "",
-  "otherNightReminder": "让他选择一名存活玩家。"
+  "otherNightReminder": "让他选择一名玩家。如果他有“狂龙症”标记且没有杀死邪恶玩家，他的阵营落败。"
  },
  {
   "id": "ydfs_kulouwang",
@@ -374,21 +375,24 @@
   "otherNightReminder": "让他选择一名玩家。"
  },
  {
-  "id": "ydfs_po",
-  "name": "珀",
+  "id": "ydfs_dawuyao",
+  "name": "大巫妖",
   "team": "demon",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/po.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/71/9ghluenetq9gd8vqldybnoypunh2dn7.png",
   "edition": "custom",
-  "ability": "每个夜晚*，你可以选择一名玩家：他死亡。如果你上次选择时没有选择任何玩家，当晚你要选择三名玩家：他们死亡。",
+  "ability": "每个夜晚*，你可以选择一名死亡玩家（未曾被大巫妖选择过），他要选择两名玩家：他们死亡。否则，会有一名玩家死亡。",
   "setup": false,
   "reminders": [
-   "攻击三次",
-   "死亡"
+   "死亡",
+   "死亡",
+   "已触发",
+   "已触发",
+   "已触发"
   ],
   "firstNight": 0,
   "otherNight": 900,
   "firstNightReminder": "",
-  "otherNightReminder": "唤醒珀，他可以攻击一名玩家或不进行攻击，如果他上一次选择了不进行攻击，则此次必须攻击三名玩家。"
+  "otherNightReminder": "让他选择一名死亡玩家，或不选择。如果他选择了，唤醒那名死亡玩家，展示大巫妖角色标记，让其选择两名玩家。如果他没有选择，由你决定一名玩家死亡。"
  },
  {
   "id": "ydfs_senie",

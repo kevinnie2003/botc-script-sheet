@@ -141,16 +141,6 @@
    "other": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
   },
   {
-   "name": "食人魔",
-   "team": "outsider",
-   "ability": "在你的首个夜晚，你要选择除你以外的一名玩家：你转变为他的阵营，即使你已醉酒或中毒，但你不知道你转变后的阵营。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/ogre.png",
-   "reminders": [
-    "挚友"
-   ],
-   "first": "唤醒食人魔，让他选择一名玩家。如果他选择了邪恶玩家，将他的角色标记在魔典中倒置以表示他转变为邪恶阵营。"
-  },
-  {
    "name": "隐士",
    "team": "outsider",
    "ability": "你拥有所有外来者能力。[-0~1外来者]",
@@ -163,42 +153,49 @@
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/klutz.png"
   },
   {
+   "name": "乌贼娘",
+   "team": "outsider",
+   "ability": "当你首次即将死亡时，你可能不会死亡，但所有镇民会醉酒直到明天黄昏。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/0/0a/sqjeu11m9cxzjh4ak85j47godv7kji1.png",
+   "reminders": [
+    "镇民醉酒",
+    "失去能力"
+   ]
+  },
+  {
    "name": "异端分子",
    "team": "outsider",
    "ability": "对调胜负结果，即使你已死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png"
   },
   {
-   "name": "投毒者",
+   "name": "巫医",
    "team": "minion",
-   "ability": "每个夜晚，你要选择一名玩家：他在当晚和明天白天中毒。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/poisoner.png",
+   "ability": "每个夜晚，你要选择一名玩家：他中毒且死亡延迟，直到你改变选择。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/29/flmyh8mub4zdndu37nifbgcnj2ff3iw.png",
    "reminders": [
-    "中毒"
+    "巫毒",
+    "延迟死亡"
    ],
-   "first": "让投毒者选择一名玩家。标记那名玩家中毒。",
-   "other": "让投毒者选择一名玩家。标记那名玩家中毒。"
+   "first": "让他选择一名玩家。",
+   "other": "让他选择一名玩家。"
   },
   {
-   "name": "青衣楼",
+   "name": "精神病患者",
    "team": "minion",
-   "ability": "如果你死于处决，每个夜晚*，你要选择一名玩家：他死亡。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/8/87/coaa0eaobjz3o24copldwb6ugpi0ggo.png",
+   "ability": "每个白天，在提名开始前，你可以公开选择一名玩家：他死亡。如果你被处决，提名你的玩家需要和你猜拳，只有你输了你才会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/psychopath.png"
+  },
+  {
+   "name": "克隆",
+   "team": "minion",
+   "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，且你变成他的角色。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/69/20lcpwwp3eu8c06r72d5ngl69f8w9qy.png",
    "reminders": [
-    "追杀",
+    "失去能力",
     "死亡"
    ],
-   "other": "如果青衣楼死于处决，在其角色标记旁放置“追杀”提示标记。在夜晚时，如果其角色标记旁有“追杀”提示标记，唤醒青衣楼，让其选择一名玩家，在其角色标记旁放置“死亡”标记。"
-  },
-  {
-   "name": "红唇女郎",
-   "team": "minion",
-   "ability": "如果大于等于五名玩家存活时（旅行者不计算在内）恶魔死亡，你变成那个恶魔。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/scarlet_woman.png",
-   "reminders": [
-    "是恶魔"
-   ],
-   "other": "如果红唇女郎的能力曾被触发，唤醒她并告知她变成了哪个恶魔角色。"
+   "other": "让他选择一名玩家。"
   },
   {
    "name": "麻风侏儒",
@@ -211,14 +208,15 @@
    "other": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
   },
   {
-   "name": "米诺陶",
+   "name": "不朽",
    "team": "demon",
-   "ability": "每个夜晚*，你要选择一名存活玩家：他死亡。审判日降临前，如果所有邪恶玩家均死于处决，你的阵营获胜。",
-   "icon": "https://www.merlin-botc.com/uploads/icons/36618bbb424202f7888b9665df8ddc4954aecf906174af5e8bf18856afc1ffd1.png",
+   "ability": "每个夜晚*，你要选择一名玩家：他死亡。你即将死亡时，你不会死亡，但如果你的下次攻击没有杀死邪恶玩家，你的阵营落败。",
+   "icon": "icons/ydfs_buxiu.png",
    "reminders": [
-    "死亡"
+    "死亡",
+    "狂龙症"
    ],
-   "other": "让他选择一名存活玩家。"
+   "other": "让他选择一名玩家。如果他有“狂龙症”标记且没有杀死邪恶玩家，他的阵营落败。"
   },
   {
    "name": "骷髅王",
@@ -231,15 +229,18 @@
    "other": "让他选择一名玩家。"
   },
   {
-   "name": "珀",
+   "name": "大巫妖",
    "team": "demon",
-   "ability": "每个夜晚*，你可以选择一名玩家：他死亡。如果你上次选择时没有选择任何玩家，当晚你要选择三名玩家：他们死亡。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/po.png",
+   "ability": "每个夜晚*，你可以选择一名死亡玩家（未曾被大巫妖选择过），他要选择两名玩家：他们死亡。否则，会有一名玩家死亡。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/71/9ghluenetq9gd8vqldybnoypunh2dn7.png",
    "reminders": [
-    "攻击三次",
-    "死亡"
+    "死亡",
+    "死亡",
+    "已触发",
+    "已触发",
+    "已触发"
    ],
-   "other": "唤醒珀，他可以攻击一名玩家或不进行攻击，如果他上一次选择了不进行攻击，则此次必须攻击三名玩家。"
+   "other": "让他选择一名死亡玩家，或不选择。如果他选择了，唤醒那名死亡玩家，展示大巫妖角色标记，让其选择两名玩家。如果他没有选择，由你决定一名玩家死亡。"
   },
   {
    "name": "色孽",
@@ -257,8 +258,7 @@
   "first": [
    "@info",
    "水手",
-   "投毒者",
-   "食人魔",
+   "巫医",
    "洗衣妇",
    "调音师",
    "铁匠",
@@ -268,15 +268,14 @@
   "other": [
    "麻风侏儒",
    "水手",
-   "投毒者",
+   "巫医",
    "旅店老板",
    "赌徒",
-   "米诺陶",
+   "不朽",
    "骷髅王",
    "色孽",
-   "珀",
-   "红唇女郎",
-   "青衣楼",
+   "大巫妖",
+   "克隆",
    "造谣者",
    "捕虫少年",
    "气球驾驶员",

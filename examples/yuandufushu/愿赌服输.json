@@ -68,7 +68,7 @@
    "得知"
   ],
   "firstNight": 3060,
-  "otherNight": 1300,
+  "otherNight": 1200,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
  },
@@ -84,7 +84,7 @@
    "干扰项"
   ],
   "firstNight": 3070,
-  "otherNight": 1400,
+  "otherNight": 1300,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
  },
@@ -100,7 +100,7 @@
    "醉酒"
   ],
   "firstNight": 3010,
-  "otherNight": 200,
+  "otherNight": 100,
   "firstNightReminder": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。",
   "otherNightReminder": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
  },
@@ -117,7 +117,7 @@
    "醉酒"
   ],
   "firstNight": 0,
-  "otherNight": 400,
+  "otherNight": 300,
   "firstNightReminder": "",
   "otherNightReminder": "唤醒旅店老板，让他选择两名玩家。这两名玩家今晚不死，同时需要决定他俩其中谁因为旅店老板能力醉酒。"
  },
@@ -133,7 +133,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 500,
+  "otherNight": 400,
   "firstNightReminder": "",
   "otherNightReminder": "唤醒赌徒，让他进行猜测。如果猜测错误，他死亡。"
  },
@@ -149,7 +149,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 1100,
+  "otherNight": 1000,
   "firstNightReminder": "",
   "otherNightReminder": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
  },
@@ -175,7 +175,7 @@
   "team": "townsfolk",
   "image": "data:image/png;base64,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",
   "edition": "custom",
-  "ability": "每局游戏限一次，在审判日降临前的白天，你可以公开宣布换庄：从现在起胜负结果对调，即使你已死亡。",
+  "ability": "每局游戏限一次，你可以在白天时公开宣布换庄：从现在起胜负结果对调，即使你已死亡。",
   "setup": false,
   "reminders": [
    "已换庄",
@@ -198,7 +198,7 @@
    "什么虫"
   ],
   "firstNight": 0,
-  "otherNight": 1200,
+  "otherNight": 1100,
   "firstNightReminder": "",
   "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
  },
@@ -287,7 +287,7 @@
    "延迟死亡"
   ],
   "firstNight": 3020,
-  "otherNight": 300,
+  "otherNight": 200,
   "firstNightReminder": "让他选择一名玩家。",
   "otherNightReminder": "让他选择一名玩家。"
  },
@@ -318,25 +318,25 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 1000,
+  "otherNight": 900,
   "firstNightReminder": "",
   "otherNightReminder": "让他选择一名玩家。"
  },
  {
-  "id": "ydfs_mafengzhuru",
-  "name": "麻风侏儒",
+  "id": "ydfs_baibijuren",
+  "name": "百臂巨人",
   "team": "minion",
-  "image": "https://user-images.klutzbanana.com/ln2wnbmz203d8qv6osbqd0ch.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/fc/r5g527fdmoi3vxnhkup564kdgi62kuf.png",
   "edition": "custom",
-  "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
+  "ability": "如果你在死于处决后，立即公开声明你是百臂巨人，你下一次投票的票数会记作你今天获得的票数。",
   "setup": false,
   "reminders": [
-   "失去能力"
+   "复仇"
   ],
   "firstNight": 0,
-  "otherNight": 100,
+  "otherNight": 0,
   "firstNightReminder": "",
-  "otherNightReminder": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
+  "otherNightReminder": ""
  },
  {
   "id": "ydfs_buxiu",
@@ -351,7 +351,7 @@
    "狂龙症"
   ],
   "firstNight": 0,
-  "otherNight": 600,
+  "otherNight": 500,
   "firstNightReminder": "",
   "otherNightReminder": "让他选择一名玩家。如果他有“狂龙症”标记且没有杀死邪恶玩家，他的阵营落败。"
  },
@@ -367,7 +367,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 700,
+  "otherNight": 600,
   "firstNightReminder": "",
   "otherNightReminder": "让他选择一名玩家。"
  },
@@ -387,7 +387,7 @@
    "已触发"
   ],
   "firstNight": 0,
-  "otherNight": 900,
+  "otherNight": 800,
   "firstNightReminder": "",
   "otherNightReminder": "让他选择一名死亡玩家，或不选择。如果他选择了，唤醒那名死亡玩家，展示大巫妖角色标记，让其选择两名玩家。如果他没有选择，由你决定一名玩家死亡。"
  },
@@ -404,7 +404,7 @@
    "魅惑"
   ],
   "firstNight": 0,
-  "otherNight": 800,
+  "otherNight": 700,
   "firstNightReminder": "",
   "otherNightReminder": "唤醒色孽，让他选择一名玩家：他死亡。色孽可以让他得知自己是色孽，如果这样做，把“魅惑”标记移到他身上。"
  }

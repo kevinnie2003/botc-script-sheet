@@ -114,7 +114,7 @@
   {
    "name": "庄家",
    "team": "townsfolk",
-   "ability": "每局游戏限一次，在审判日降临前的白天，你可以公开宣布换庄：从现在起胜负结果对调，即使你已死亡。",
+   "ability": "每局游戏限一次，你可以在白天时公开宣布换庄：从现在起胜负结果对调，即使你已死亡。",
    "reminders": [
     "已换庄",
     "失去能力"
@@ -193,14 +193,13 @@
    "other": "让他选择一名玩家。"
   },
   {
-   "name": "麻风侏儒",
+   "name": "百臂巨人",
    "team": "minion",
-   "ability": "镇民玩家使用自身能力选择你时，会立即变成麻风侏儒，且你失去所有能力。你的胜负条件与邪恶玩家相同，即使你已死亡。",
-   "icon": "https://user-images.klutzbanana.com/ln2wnbmz203d8qv6osbqd0ch.png",
+   "ability": "如果你在死于处决后，立即公开声明你是百臂巨人，你下一次投票的票数会记作你今天获得的票数。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/fc/r5g527fdmoi3vxnhkup564kdgi62kuf.png",
    "reminders": [
-    "失去能力"
-   ],
-   "other": "如果有镇民今天变成了麻风侏儒：告知他变成了麻风侏儒。"
+    "复仇"
+   ]
   },
   {
    "name": "不朽",
@@ -261,7 +260,6 @@
    "占卜师"
   ],
   "other": [
-   "麻风侏儒",
    "水手",
    "巫医",
    "旅店老板",

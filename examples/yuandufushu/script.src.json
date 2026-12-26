@@ -72,16 +72,6 @@
    "other": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
   },
   {
-   "name": "送葬者",
-   "team": "townsfolk",
-   "ability": "每个夜晚*，你会得知今天白天死于处决的玩家的角色。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/undertaker.png",
-   "reminders": [
-    "死于今日"
-   ],
-   "other": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
-  },
-  {
    "name": "旅店老板",
    "team": "townsfolk",
    "ability": "每个夜晚*，你要选择两名玩家：他们当晚不会死亡，但其中一人会醉酒到下个黄昏。",
@@ -141,6 +131,15 @@
    "other": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
   },
   {
+   "name": "弄臣",
+   "team": "townsfolk",
+   "ability": "当你首次将要死亡时，你不会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/fool.png",
+   "reminders": [
+    "失去能力"
+   ]
+  },
+  {
    "name": "隐士",
    "team": "outsider",
    "ability": "你拥有所有外来者能力。[-0~1外来者]",
@@ -153,14 +152,10 @@
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/klutz.png"
   },
   {
-   "name": "乌贼娘",
+   "name": "畸形秀演员",
    "team": "outsider",
-   "ability": "当你首次即将死亡时，你可能不会死亡，但所有镇民会醉酒直到明天黄昏。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/0/0a/sqjeu11m9cxzjh4ak85j47godv7kji1.png",
-   "reminders": [
-    "镇民醉酒",
-    "失去能力"
-   ]
+   "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/mutant.png"
   },
   {
    "name": "异端分子",
@@ -279,8 +274,7 @@
    "造谣者",
    "捕虫少年",
    "气球驾驶员",
-   "占卜师",
-   "送葬者"
+   "占卜师"
   ]
  },
  "jinxes": []

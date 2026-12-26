@@ -105,22 +105,6 @@
   "otherNightReminder": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
  },
  {
-  "id": "ydfs_songzangzhe",
-  "name": "送葬者",
-  "team": "townsfolk",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/undertaker.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你会得知今天白天死于处决的玩家的角色。",
-  "setup": false,
-  "reminders": [
-   "死于今日"
-  ],
-  "firstNight": 0,
-  "otherNight": 1500,
-  "firstNightReminder": "",
-  "otherNightReminder": "如果有玩家今天白天死于处决，唤醒送葬者并对他展示那名玩家的角色标记。"
- },
- {
   "id": "ydfs_lvdianlaoban",
   "name": "旅店老板",
   "team": "townsfolk",
@@ -219,6 +203,22 @@
   "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
  },
  {
+  "id": "ydfs_nongchen",
+  "name": "弄臣",
+  "team": "townsfolk",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/fool.png",
+  "edition": "custom",
+  "ability": "当你首次将要死亡时，你不会死亡。",
+  "setup": false,
+  "reminders": [
+   "失去能力"
+  ],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
+ },
+ {
   "id": "ydfs_yinshi",
   "name": "隐士",
   "team": "outsider",
@@ -247,17 +247,14 @@
   "otherNightReminder": ""
  },
  {
-  "id": "ydfs_wuzeiniang",
-  "name": "乌贼娘",
+  "id": "ydfs_jixingxiuyanyuan",
+  "name": "畸形秀演员",
   "team": "outsider",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/0/0a/sqjeu11m9cxzjh4ak85j47godv7kji1.png",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/mutant.png",
   "edition": "custom",
-  "ability": "当你首次即将死亡时，你可能不会死亡，但所有镇民会醉酒直到明天黄昏。",
+  "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
   "setup": false,
-  "reminders": [
-   "镇民醉酒",
-   "失去能力"
-  ],
+  "reminders": [],
   "firstNight": 0,
   "otherNight": 0,
   "firstNightReminder": "",

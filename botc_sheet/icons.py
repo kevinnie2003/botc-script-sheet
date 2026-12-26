@@ -113,7 +113,7 @@ def split_sheet(path, grid, names, out_dir, tol=26):
     return made
 
 
-MAX_ICON_CHARS = 10_000     # botc-storyteller 等魔典工具：内嵌图标超过 1 万字就不会传到玩家手机上
+MAX_ICON_CHARS = 10_000     # trident-botc 等魔典工具：内嵌图标超过 1 万字就不会传到玩家手机上
 
 
 def embed(img, px=128, colors=64, limit=MAX_ICON_CHARS):

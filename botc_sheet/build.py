@@ -19,7 +19,7 @@ TEAMS = {
     "旅行者": "traveler", "传奇角色": "fabled", "传奇": "fabled", "奇遇角色": "loric", "奇遇": "loric",
 }
 VALID_TEAMS = {"townsfolk", "outsider", "minion", "demon", "traveler", "fabled", "loric"}
-# 夜晚顺序里的占位。和 botc-storyteller“图片生成剧本”读出来的写法一样：爪牙信息、恶魔信息；@info = 两个连着
+# 夜晚顺序里的占位。和 trident-botc“图片生成剧本”读出来的写法一样：爪牙信息、恶魔信息；@info = 两个连着
 INFO, MINION_INFO, DEMON_INFO = "@info", "爪牙信息", "恶魔信息"
 JINX_TEAM = "a jinxed"    # 相克规则单独成条时的 team（集石格式，多数中文魔典工具认这个）
 

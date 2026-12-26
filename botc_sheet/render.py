@@ -133,7 +133,7 @@ def load_script(cfg):
 
 
 def info_positions(meta, roles, cfg=None):
-    """Where 爪牙信息 / 恶魔信息 sit among the first-night numbers.  Same rule as botc-storyteller:
+    """Where 爪牙信息 / 恶魔信息 sit among the first-night numbers.  Same rule as trident-botc:
     the script may say so (`_meta.minionInfo` / `demonInfo`); otherwise it depends on which of the
     two common numbering schemes the script uses (one- or two-digit numbers vs hundreds and thousands)."""
     night = (cfg or {}).get("night", {})

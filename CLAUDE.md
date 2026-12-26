@@ -34,9 +34,26 @@
 - 能力措辞向官方靠：说书人决定的死亡写“会有一名玩家死亡”，非首夜写“每个夜晚*”。改写时把新旧两句都给作者看。
 - 标题先出带编号的备选图，作者挑编号；想要“某个样式换字体”就再出一张。日文装饰字体缺部分简体字，备选图会标出来。
 
+## 和三叉戟、剧本工坊的关系
+
+三叉戟是用户的网页魔典，仓库 [trident-botc](https://github.com/kevinnie2003/trident-botc)（原名 botc-storyteller），网站 https://tridentbotc.com ，推到 main 就自动部署。它的剧本工坊（`/maker/`，代码在 `web/src/maker/`）能写剧本、导出 JSON、生成剧本图。剧本图是从这里的经典风格移植过去的 TypeScript 版，两边代码不共用，改一边不会自动同步。
+
+经典风格和 JSON 两边要一致，对应关系：
+
+| | 这里 | trident-botc 的 `web/src/` |
+| --- | --- | --- |
+| 版面、配色、关键词上色 | `botc_sheet/render.py`、`background.py` | `maker/ClassicSheet.tsx`、`maker/sheetLayout.ts` |
+| 标题 | `background.py` 的 `classic_titles`、`title.py` | `maker/sheetTitle.tsx`、`maker/sheetFonts.ts` |
+| 图标裁边 | `icons.py` 的 `trim` | `maker/trimLogo.ts` |
+| 剧本 JSON | `build.py`、`docs/script-json.md` | `maker/convert.ts`，读剧本在 `game/loadScript.ts` |
+
+- 改了经典风格或 JSON 格式，先告诉用户工坊那边要不要跟着改，用户同意了再改，改完两边各出一张图并排对比。改那边之前先读它的 `CLAUDE.md` 和 `.claude/rules/site.md`。
+- 有意不同、不用统一的：工坊的 logo 大一些，能力文字用设备自带字体；自定义名词解释、作者行加出处、图片模板和波纹风格只有这里有。
+- 剧本库（`https://api.tridentbotc.com/library`）是线上数据，更新前每次先问用户。管理口令由用户自己提供，不提交、不打印、不写进任何文件。
+
 ## JSON 约定
 
-生成的 JSON 要能直接导入用户的魔典工具 [botc-storyteller](https://github.com/kevinnie2003/botc-storyteller)（它的剧本库、读剧本的代码在 `web/src/game/loadScript.ts`）。`build` 已经按它来写，细节在 [docs/script-json.md](docs/script-json.md)：
+生成的 JSON 要能直接导入用户的魔典工具 [trident-botc](https://github.com/kevinnie2003/trident-botc)（它的剧本库、读剧本的代码在 `web/src/game/loadScript.ts`）。`build` 已经按它来写，细节在 [docs/script-json.md](docs/script-json.md)：
 
 - 内嵌图标每张不超过 1 万字（128px、64 色），超过了工具不会传到玩家手机上。
 - 相克写两份（角色的 `jinxes` 和单独一条 `a jinxed`），额外规则同时写进 `_meta.status`。
@@ -63,4 +80,4 @@
 - 经典风格对着博物馆原图比过自由落体、巫限地带、万圣访客、寻巫奇旅和官方三个剧本；另在过客的五个剧本上出过图（有规则框、相克、传奇角色的都排得下）。和博物馆原图比，标题是字体生成的、没有每个剧本单独画的美术字；纸纹、窄条花纹、底部“某某为可选角色”的小标签用户说不用做。贴作者标题图（`"title": {"image": ...}`）在《愿赌服输》上用过了（GPT 出的博物馆式装饰字加小插画，白底抠成透明，`logo` 命令也认它）；`overlays` 只写了功能，没有拿真图试过。
 - 全新环境从零安装的流程没有完整跑过。
 - 示例成品图是在下载不到钟楼百科图标的环境里出的，官方图标用的是后备目录里的同名图标。
-- botc-storyteller 的“图片生成剧本”没有实际跑过（要花用户的 AI 额度，不要替他点）。
+- trident-botc 的“图片生成剧本”没有实际跑过（要花用户的 AI 额度，不要替他点）。

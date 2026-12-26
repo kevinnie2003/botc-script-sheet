@@ -10,7 +10,7 @@ import urllib.request
 
 from PIL import Image
 
-UA = "Mozilla/5.0 (botc-script-sheet)"
+UA = "Mozilla/5.0 (script-sheet)"      # 名字里别带 “bot”：钟楼百科会拒绝（403）
 _FAILED = set()
 
 

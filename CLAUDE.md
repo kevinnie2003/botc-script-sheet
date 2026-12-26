@@ -65,7 +65,8 @@
 ## 环境
 
 - 首次：`pip install -r requirements.txt`，`python -m playwright install chromium`（系统有 Chrome 可跳过），`python -m botc_sheet fonts`。字体和官方图标都不进仓库。
-- 云端会话里钟楼百科（`clocktower-wiki.gstonegames.com`）的图标下载不了。克隆一个带官方图标的 townsquare 仓库，把环境变量 `BOTC_OFFICIAL_ICONS` 指到它的图标目录作后备；`BOTC_SHEET_CACHE` 可以指到仓库外，免得在示例目录里生成缓存。在用户自己电脑上不需要。
+- 钟楼百科（`clocktower-wiki.gstonegames.com`）的图标云端会话也能直接下载。以前下载不了，是因为工具自报的名字 `botc-script-sheet` 被百科拒绝（403），`icons.py` 里的 `UA` 已改成 `script-sheet`，别再改回带 “bot” 的名字。真下载不到时，才把环境变量 `BOTC_OFFICIAL_ICONS` 指到一个本地官方图标目录（如 townsquare 仓库的）作后备。
+- `BOTC_SHEET_CACHE` 可以指到仓库外，免得在示例目录里生成缓存。
 - 一张图 3 倍输出要几十秒。对位、检查用 `--scale 1`，定稿才出 3 倍。更新图片时只重做受影响的那几张。
 
 ## 仓库里的东西

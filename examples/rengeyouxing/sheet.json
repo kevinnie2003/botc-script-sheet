@@ -1,0 +1,131 @@
+{
+  "script": "人格游行.json",
+  "out": "sheet.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "image",
+    "file": "bg.png",
+    "recolor": {
+      "rects": [
+        [
+          102,
+          229,
+          819,
+          1131
+        ]
+      ],
+      "target": "#ECE3D0"
+    }
+  },
+  "size": [
+    1024,
+    1536
+  ],
+  "layout": {
+    "main": [
+      124,
+      246,
+      776,
+      1100
+    ],
+    "left": [
+      17,
+      244,
+      80,
+      1100
+    ],
+    "right": [
+      927,
+      244,
+      80,
+      1100
+    ],
+    "title": [
+      512,
+      147,
+      560,
+      132
+    ],
+    "byline": [
+      832,
+      150
+    ],
+    "footer": [
+      511,
+      1407
+    ]
+  },
+  "title": {
+    "image": "title.png"
+  },
+  "rules_title": "",
+  "rules": [],
+  "english": {
+    "rgyx_huajia": "Painter",
+    "rgyx_qiqiujiashiyuan": "Balloonist",
+    "rgyx_zhanbushi": "Fortune Teller",
+    "rgyx_wunv": "Miko",
+    "rgyx_langzhong": "Herb Doctor",
+    "rgyx_zhumengshi": "Dreamer",
+    "rgyx_wangpai": "Ace",
+    "rgyx_cunfu": "Village Idiot",
+    "rgyx_wusheren": "Snake Charmer",
+    "rgyx_limao": "Civet Cat",
+    "rgyx_shiyizhe": "Amnesiac",
+    "rgyx_zhexuejia": "Philosopher",
+    "rgyx_xizi": "Actor",
+    "rgyx_jiugui": "Drunk",
+    "rgyx_luonanshaonv": "Damsel",
+    "rgyx_shuangmianren": "Two-Face",
+    "rgyx_jixingxiuyanyuan": "Mutant",
+    "rgyx_wanou": "Doll",
+    "rgyx_shuangshenghua": "Twin Flowers",
+    "rgyx_guduzhengjie": "Lonely Knot",
+    "rgyx_beihaiwangxiang": "Paranoia",
+    "rgyx_jielihuanzhe": "Dissociated"
+  },
+  "notes": {},
+  "glossary": [
+    {
+      "name": "审判日",
+      "text": "首个存活玩家不足五名的白天（旅行者不计算在内），由说书人宣布。每局游戏最多只有一个审判日。"
+    },
+    {
+      "name": "疯狂",
+      "text": "当你“疯狂”地证明某件事时，你要尽力让其他玩家相信它是真的。如果说书人认为你没有这么做，可能会受到惩罚。",
+      "kind": "#7b3fa0"
+    },
+    {
+      "name": "中毒 / 醉酒",
+      "text": "中毒或醉酒的玩家会失去能力，但他自己不会得知，说书人会让他以为能力仍在生效。他因能力得到的信息可能是错误信息。"
+    }
+  ],
+  "night": {
+    "first": [
+      "dusk",
+      "rgyx_zhexuejia",
+      "rgyx_shiyizhe",
+      "rgyx_xizi",
+      "rgyx_guduzhengjie",
+      "rgyx_wusheren",
+      "rgyx_luonanshaonv",
+      "rgyx_beihaiwangxiang",
+      "rgyx_huajia",
+      "rgyx_qiqiujiashiyuan",
+      "rgyx_zhanbushi",
+      "rgyx_wunv",
+      "rgyx_langzhong",
+      "rgyx_zhumengshi",
+      "rgyx_wangpai",
+      "rgyx_cunfu",
+      "dawn"
+    ]
+  },
+  "style": {
+    "mark": ""
+  },
+  "footer": [
+    "* 代表非首个夜晚",
+    "非官方玩家自制剧本"
+  ]
+}

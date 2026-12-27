@@ -1,0 +1,58 @@
+{
+  "script": "人格游行.json",
+  "out": "sheet-classic.jpg",
+  "players": "7-15",
+  "background": {
+    "mode": "classic",
+    "theme": "plum"
+  },
+  "rules_title": "",
+  "rules": [],
+  "english": {},
+  "notes": {},
+  "night": {
+    "first": [
+      "dusk",
+      "rgyx_zhexuejia",
+      "rgyx_shiyizhe",
+      "rgyx_xizi",
+      "rgyx_guduzhengjie",
+      "rgyx_wusheren",
+      "rgyx_luonanshaonv",
+      "rgyx_beihaiwangxiang",
+      "rgyx_huajia",
+      "rgyx_qiqiujiashiyuan",
+      "rgyx_zhanbushi",
+      "rgyx_wunv",
+      "rgyx_langzhong",
+      "rgyx_zhumengshi",
+      "rgyx_wangpai",
+      "rgyx_cunfu",
+      "dawn"
+    ]
+  },
+  "glossary": [
+    {
+      "name": "审判日",
+      "text": "首个存活玩家不足五名的白天（旅行者不计算在内），由说书人宣布。每局游戏最多只有一个审判日。"
+    },
+    {
+      "name": "疯狂",
+      "text": "当你“疯狂”地证明某件事时，你要尽力让其他玩家相信它是真的。如果说书人认为你没有这么做，可能会受到惩罚。",
+      "kind": "#7b3fa0"
+    },
+    {
+      "name": "中毒 / 醉酒",
+      "text": "中毒或醉酒的玩家会失去能力，但他自己不会得知，说书人会让他以为能力仍在生效。他因能力得到的信息可能是错误信息。"
+    }
+  ],
+  "title": {
+    "image": "title.png"
+  },
+  "layout": {
+    "byline": [
+      726,
+      107
+    ]
+  }
+}

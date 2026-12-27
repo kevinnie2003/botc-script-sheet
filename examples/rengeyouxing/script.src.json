@@ -1,0 +1,334 @@
+{
+ "name": "人格游行",
+ "author": "过客",
+ "players": "7-15",
+ "out": "人格游行.json",
+ "prefix": "rgyx",
+ "rules_title": "",
+ "rules": [],
+ "roles": [
+  {
+   "name": "画家",
+   "en": "Painter",
+   "team": "townsfolk",
+   "ability": "在你的首个夜晚，你会得知一个在场角色。每个夜晚*，你要选择一名玩家：如果他是你最近得知的角色，你会得知另一个在场角色。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/68/88m3wwrbzefd63z4ivdu5hzdfw9ii9o.png",
+   "reminders": [
+    "得知"
+   ],
+   "first": "向画家展示一个在场角色。",
+   "other": "画家选择一名玩家：如果他是画家最近得知的角色，向画家展示另一个在场角色。"
+  },
+  {
+   "name": "气球驾驶员",
+   "en": "Balloonist",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你会得知一名与上个夜晚得知的玩家角色类型不同的玩家。[+0~1外来者]",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/3/35/Balloonist.png",
+   "reminders": [
+    "得知"
+   ],
+   "first": "唤醒气球驾驶员，对他指向一名玩家。",
+   "other": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
+  },
+  {
+   "name": "占卜师",
+   "en": "Fortune Teller",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择两名玩家：你会得知他们之中是否有恶魔。会有一名善良玩家始终被你的能力当作恶魔。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/fortune_teller.png",
+   "reminders": [
+    "干扰项"
+   ],
+   "first": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
+   "other": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
+  },
+  {
+   "name": "巫女",
+   "en": "Miko",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
+   "icon": "https://user-images.klutzbanana.com/vq1x05ebacm32doyk41rlcff.png",
+   "first": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
+   "other": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
+  },
+  {
+   "name": "郎中",
+   "en": "Herb Doctor",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择除你以外的一名玩家：你会得知一个与他能力相关的词语。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/langzhong.png",
+   "first": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。",
+   "other": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。"
+  },
+  {
+   "name": "筑梦师",
+   "en": "Dreamer",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择除你及旅行者以外的一名玩家：你会得知一个善良角色和一个邪恶角色，该玩家是其中一个角色。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/dreamer.png",
+   "first": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。",
+   "other": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。"
+  },
+  {
+   "name": "王牌",
+   "en": "Ace",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一名其他玩家：你会得知他是什么花色。四种花色秘密对应着四种角色类型。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/9/9e/obp0k5pfe1slz0bqhmzu1w06wos4ro1.png",
+   "reminders": [
+    "红心",
+    "方块",
+    "黑桃",
+    "梅花"
+   ],
+   "first": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。",
+   "other": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。"
+  },
+  {
+   "name": "村夫",
+   "en": "Village Idiot",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一名玩家：你会得知他的阵营。[+0~2村夫，复数村夫中有一人醉酒]",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/7/78/Villageidiot.png",
+   "reminders": [
+    "醉酒"
+   ],
+   "first": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。",
+   "other": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。"
+  },
+  {
+   "name": "舞蛇人",
+   "en": "Snake Charmer",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一名存活的玩家：如果你选中了恶魔，你和他交换角色和阵营，然后他中毒。",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/a/ab/Snakecharmer.png",
+   "reminders": [
+    "中毒"
+   ],
+   "first": "唤醒舞蛇人，让他选择一名存活玩家。如果选中恶魔则执行角色和阵营的交换，并在舞蛇人入睡后通知旧恶魔角色变化。",
+   "other": "唤醒舞蛇人，让他选择一名存活玩家。如果选中恶魔则执行角色和阵营的交换，并在舞蛇人入睡后通知旧恶魔角色变化。"
+  },
+  {
+   "name": "狸猫",
+   "en": "Civet Cat",
+   "team": "townsfolk",
+   "ability": "每个夜晚*，你要选择一名玩家：如果他是善良角色且当晚被邪恶角色杀死，你和他交换角色。",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/a/a6/Limao.png",
+   "reminders": [
+    "太子"
+   ],
+   "other": "唤醒狸猫，让他选择一名玩家，将“太子”标记放在对应玩家角色标记旁。如果当晚邪恶角色杀死了“太子”，交换狸猫与“太子”的角色，并依次唤醒告知。"
+  },
+  {
+   "name": "失忆者",
+   "en": "Amnesiac",
+   "team": "townsfolk",
+   "ability": "你不知道你的能力是什么。每个白天你可以找说书人猜测一次，你会得知你的猜测有多准确。",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/5/55/Amnesiac.png",
+   "reminders": [
+    "？"
+   ],
+   "first": "决定失忆者的能力，并根据具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
+   "other": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
+  },
+  {
+   "name": "哲学家",
+   "en": "Philosopher",
+   "team": "townsfolk",
+   "ability": "每局游戏限一次，在夜晚时，你可以选择一个善良角色：你获得该角色的能力。如果这个角色在场，他醉酒。",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/e/e0/Philosopher.png",
+   "reminders": [
+    "醉酒"
+   ],
+   "remindersGlobal": [
+    "是哲学家"
+   ],
+   "first": "唤醒哲学家，他可以摇头不使用能力，或选择获得角色列表上的一个善良角色的能力。",
+   "other": "如果哲学家未曾使用能力，唤醒哲学家，他可以摇头不使用能力，或选择获得角色列表上的一个善良角色的能力。"
+  },
+  {
+   "name": "戏子",
+   "en": "Actor",
+   "team": "townsfolk",
+   "ability": "所有戏子互相认识。不论在场的戏子数量多少或存活与否，胜负结果会被对调。[所有善良玩家都是戏子]",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/1/13/Xizi.png",
+   "first": "唤醒所有戏子，让他们互相确认。如有必要，对他们展示“你是”提示标记和戏子角色标记。"
+  },
+  {
+   "name": "酒鬼",
+   "en": "Drunk",
+   "team": "outsider",
+   "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
+   "remindersGlobal": [
+    "是酒鬼"
+   ],
+   "setup": true
+  },
+  {
+   "name": "落难少女",
+   "en": "Damsel",
+   "team": "outsider",
+   "ability": "所有爪牙都知道落难少女在场。每局游戏限一次，任意爪牙可以公开猜测你是落难少女，如果猜对，你的阵营落败。每个夜晚，你要选择一名玩家：如果你选中了恶魔，你醉酒。[可以有复数落难少女在场]",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/b/b6/Damsel.png",
+   "reminders": [
+    "已被猜测",
+    "醉酒"
+   ],
+   "first": "唤醒落难少女，让他选择一名玩家：如果选中了恶魔，标记“醉酒”，他会一直醉酒到游戏结束。不要告诉他。",
+   "other": "唤醒落难少女，让他选择一名玩家：如果选中了恶魔，标记“醉酒”，他会一直醉酒到游戏结束。不要告诉他。"
+  },
+  {
+   "name": "双面人",
+   "en": "Two-Face",
+   "team": "outsider",
+   "ability": "审判日降临前，如果有玩家死于处决，当晚你会转变为与他对立的阵营。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/5/5f/mls1gkf3y7j7j88nh449mw3b8z436o5.png",
+   "reminders": [
+    "邪恶"
+   ],
+   "other": "如果今天有玩家死于处决：双面人转变为与他对立的阵营。"
+  },
+  {
+   "name": "畸形秀演员",
+   "en": "Mutant",
+   "team": "outsider",
+   "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
+   "icon": "https://clocktower-wiki.gstonegames.com/images/5/58/Mutant.png"
+  },
+  {
+   "name": "玩偶",
+   "en": "Doll",
+   "team": "minion",
+   "ability": "你以为你是一个善良角色，但其实你不是。如果你被恶魔杀死，恶魔要选择一名玩家：他变成玩偶。[玩偶会与恶魔邻座]",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/8/86/p2q81jz6zhoi726k0no4ykulqjvpqli.png",
+   "remindersGlobal": [
+    "初始玩偶",
+    "新玩偶"
+   ]
+  },
+  {
+   "name": "双生花",
+   "en": "Twin Flowers",
+   "team": "minion",
+   "ability": "你以为你是一个镇民角色，但其实你不是。[+1双生花，两名双生花邻座]",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/0/0e/a0d9sxwfc0452yfn3rcyim5y86a0bju.png",
+   "remindersGlobal": [
+    "双生花"
+   ]
+  },
+  {
+   "name": "孤独症结",
+   "en": "Lonely Knot",
+   "team": "minion",
+   "ability": "你不知道你的邪恶阵营队友。每个夜晚*，你可以选择一名玩家：他会得知你是孤独症结。",
+   "reminders": [
+    "得知"
+   ],
+   "first": "不要让孤独症结得知他的邪恶阵营队友。如果落难少女在场，对他展示落难少女角色标记。",
+   "other": "唤醒孤独症结，他可以选择一名玩家。让他重新入睡，唤醒他选择的玩家，告知那名玩家谁是孤独症结。"
+  },
+  {
+   "name": "被害妄想",
+   "en": "Paranoia",
+   "team": "minion",
+   "ability": "你以为你是落难少女，但其实你不是。如果你选中了恶魔，你会得知你是被害妄想。",
+   "remindersGlobal": [
+    "是被害妄想"
+   ],
+   "setup": true,
+   "first": "像唤醒落难少女一样唤醒被害妄想，让他选择一名玩家：如果选中了恶魔，告知他是被害妄想。",
+   "other": "像唤醒落难少女一样唤醒被害妄想，让他选择一名玩家：如果选中了恶魔，告知他是被害妄想。"
+  },
+  {
+   "name": "解离患者",
+   "en": "Dissociated",
+   "team": "demon",
+   "ability": "你以为你是一个善良角色，但其实你不是。每个夜晚*，你选择的玩家中会有一名在黎明死亡。[+1外来者]",
+   "reminders": [
+    "死亡"
+   ],
+   "remindersGlobal": [
+    "是解离患者"
+   ],
+   "other": "解离患者按他以为的角色被唤醒。从他今晚选择的玩家中选一名，标记“死亡”：那名玩家在黎明死亡。"
+  }
+ ],
+ "night": {
+  "first": [
+   "@info",
+   "哲学家",
+   "失忆者",
+   "戏子",
+   "孤独症结",
+   "舞蛇人",
+   "落难少女",
+   "被害妄想",
+   "画家",
+   "气球驾驶员",
+   "占卜师",
+   "巫女",
+   "郎中",
+   "筑梦师",
+   "王牌",
+   "村夫"
+  ],
+  "other": [
+   "哲学家",
+   "失忆者",
+   "舞蛇人",
+   "落难少女",
+   "被害妄想",
+   "孤独症结",
+   "狸猫",
+   "双面人",
+   "画家",
+   "气球驾驶员",
+   "占卜师",
+   "巫女",
+   "郎中",
+   "筑梦师",
+   "王牌",
+   "村夫",
+   "解离患者"
+  ]
+ },
+ "jinxes": [
+  [
+   "气球驾驶员",
+   "解离患者",
+   "如果解离患者以为自己是气球驾驶员，他得知的玩家会在黎明死亡。"
+  ],
+  [
+   "戏子",
+   "玩偶",
+   "邪恶玩家不会认为自己是戏子。"
+  ],
+  [
+   "戏子",
+   "双生花",
+   "邪恶玩家不会认为自己是戏子。"
+  ],
+  [
+   "戏子",
+   "落难少女",
+   "如果善良玩家全部都是戏子，爪牙可能会得知落难少女在场。"
+  ],
+  [
+   "解离患者",
+   "戏子",
+   "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
+  ],
+  [
+   "解离患者",
+   "畸形秀演员",
+   "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
+  ],
+  [
+   "解离患者",
+   "双面人",
+   "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
+  ]
+ ]
+}

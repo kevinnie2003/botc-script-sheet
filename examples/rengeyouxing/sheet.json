@@ -71,8 +71,8 @@
     "rgyx_cunfu": "Village Idiot",
     "rgyx_wusheren": "Snake Charmer",
     "rgyx_limao": "Civet Cat",
+    "rgyx_xunshanren": "Huntsman",
     "rgyx_shiyizhe": "Amnesiac",
-    "rgyx_zhexuejia": "Philosopher",
     "rgyx_xizi": "Actor",
     "rgyx_jiugui": "Drunk",
     "rgyx_luonanshaonv": "Damsel",
@@ -82,7 +82,8 @@
     "rgyx_shuangshenghua": "Twin Flowers",
     "rgyx_guduzhengjie": "Lonely Knot",
     "rgyx_beihaiwangxiang": "Paranoia",
-    "rgyx_jielihuanzhe": "Dissociated"
+    "rgyx_jielihuanzhe": "Dissociated",
+    "rgyx_sihuoshangren": "Bootlegger"
   },
   "notes": {},
   "glossary": [
@@ -103,7 +104,6 @@
   "night": {
     "first": [
       "dusk",
-      "rgyx_zhexuejia",
       "rgyx_shiyizhe",
       "rgyx_xizi",
       "rgyx_guduzhengjie",

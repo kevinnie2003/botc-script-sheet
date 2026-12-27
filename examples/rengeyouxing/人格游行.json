@@ -17,7 +17,7 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3080,
+  "firstNight": 3070,
   "otherNight": 900,
   "firstNightReminder": "向画家展示一个在场角色。",
   "otherNightReminder": "画家选择一名玩家：如果他是画家最近得知的角色，向画家展示另一个在场角色。"
@@ -33,7 +33,7 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3090,
+  "firstNight": 3080,
   "otherNight": 1000,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。",
@@ -55,7 +55,7 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3100,
+  "firstNight": 3090,
   "otherNight": 1100,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
@@ -69,7 +69,7 @@
   "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3110,
+  "firstNight": 3100,
   "otherNight": 1200,
   "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
   "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
@@ -83,7 +83,7 @@
   "ability": "每个夜晚，你要选择除你以外的一名玩家：你会得知一个与他能力相关的词语。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3120,
+  "firstNight": 3110,
   "otherNight": 1300,
   "firstNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。",
   "otherNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。"
@@ -97,7 +97,7 @@
   "ability": "每个夜晚，你要选择除你及旅行者以外的一名玩家：你会得知一个善良角色和一个邪恶角色，该玩家是其中一个角色。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3130,
+  "firstNight": 3120,
   "otherNight": 1400,
   "firstNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。",
   "otherNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。"
@@ -116,7 +116,7 @@
    "黑桃",
    "梅花"
   ],
-  "firstNight": 3140,
+  "firstNight": 3130,
   "otherNight": 1500,
   "firstNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。",
   "otherNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。"
@@ -132,7 +132,7 @@
   "reminders": [
    "醉酒"
   ],
-  "firstNight": 3150,
+  "firstNight": 3140,
   "otherNight": 1600,
   "firstNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。",
   "otherNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。"
@@ -148,8 +148,8 @@
   "reminders": [
    "中毒"
   ],
-  "firstNight": 3050,
-  "otherNight": 300,
+  "firstNight": 3040,
+  "otherNight": 200,
   "firstNightReminder": "唤醒舞蛇人，让他选择一名存活玩家。如果选中恶魔则执行角色和阵营的交换，并在舞蛇人入睡后通知旧恶魔角色变化。",
   "otherNightReminder": "唤醒舞蛇人，让他选择一名存活玩家。如果选中恶魔则执行角色和阵营的交换，并在舞蛇人入睡后通知旧恶魔角色变化。"
  },
@@ -170,6 +170,20 @@
   "otherNightReminder": "唤醒狸猫，让他选择一名玩家，将“太子”标记放在对应玩家角色标记旁。如果当晚邪恶角色杀死了“太子”，交换狸猫与“太子”的角色，并依次唤醒告知。"
  },
  {
+  "id": "rgyx_xunshanren",
+  "name": "巡山人",
+  "team": "townsfolk",
+  "image": "https://clocktower-wiki.gstonegames.com/images/7/75/Huntsman.png",
+  "edition": "custom",
+  "ability": "每个夜晚*，你可以选择一名存活玩家：如果你选中了落难少女，她会变成一个不在场的善良角色。[+落难少女]",
+  "setup": true,
+  "reminders": [],
+  "firstNight": 0,
+  "otherNight": 300,
+  "firstNightReminder": "",
+  "otherNightReminder": "唤醒巡山人，他可以摇头不选，或选择一名存活玩家。如果选中了落难少女，她变成一个不在场的善良角色：在巡山人入睡后唤醒她，告知她新的角色。"
+ },
+ {
   "id": "rgyx_shiyizhe",
   "name": "失忆者",
   "team": "townsfolk",
@@ -180,29 +194,10 @@
   "reminders": [
    "？"
   ],
-  "firstNight": 3020,
-  "otherNight": 200,
-  "firstNightReminder": "决定失忆者的能力，并根据具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
-  "otherNightReminder": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
- },
- {
-  "id": "rgyx_zhexuejia",
-  "name": "哲学家",
-  "team": "townsfolk",
-  "image": "https://clocktower-wiki.gstonegames.com/images/e/e0/Philosopher.png",
-  "edition": "custom",
-  "ability": "每局游戏限一次，在夜晚时，你可以选择一个善良角色：你获得该角色的能力。如果这个角色在场，他醉酒。",
-  "setup": false,
-  "reminders": [
-   "醉酒"
-  ],
-  "remindersGlobal": [
-   "是哲学家"
-  ],
   "firstNight": 3010,
   "otherNight": 100,
-  "firstNightReminder": "唤醒哲学家，他可以摇头不使用能力，或选择获得角色列表上的一个善良角色的能力。",
-  "otherNightReminder": "如果哲学家未曾使用能力，唤醒哲学家，他可以摇头不使用能力，或选择获得角色列表上的一个善良角色的能力。"
+  "firstNightReminder": "决定失忆者的能力，并根据具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。",
+  "otherNightReminder": "根据失忆者的具体能力决定是否需要唤醒失忆者、何时唤醒、唤醒后让他做出什么操作或得知什么信息。"
  },
  {
   "id": "rgyx_xizi",
@@ -213,7 +208,7 @@
   "ability": "所有戏子互相认识。不论在场的戏子数量多少或存活与否，胜负结果会被对调。[所有善良玩家都是戏子]",
   "setup": true,
   "reminders": [],
-  "firstNight": 3030,
+  "firstNight": 3020,
   "otherNight": 0,
   "firstNightReminder": "唤醒所有戏子，让他们互相确认。如有必要，对他们展示“你是”提示标记和戏子角色标记。",
   "otherNightReminder": "",
@@ -255,16 +250,16 @@
   "team": "outsider",
   "image": "https://clocktower-wiki.gstonegames.com/images/b/b6/Damsel.png",
   "edition": "custom",
-  "ability": "所有爪牙都知道落难少女在场。每局游戏限一次，任意爪牙可以公开猜测你是落难少女，如果猜对，你的阵营落败。每个夜晚，你要选择一名玩家：如果你选中了恶魔，你醉酒。[可以有复数落难少女在场]",
+  "ability": "所有爪牙都知道落难少女在场。每局游戏限一次，任意爪牙可以公开猜测一名玩家是落难少女，如果猜对，善良阵营落败。每个夜晚，你要选择一名玩家：如果你选中了恶魔，你醉酒。[可能有复数落难少女在场]",
   "setup": true,
   "reminders": [
    "已被猜测",
    "醉酒"
   ],
-  "firstNight": 3060,
+  "firstNight": 3050,
   "otherNight": 400,
-  "firstNightReminder": "唤醒落难少女，让他选择一名玩家：如果选中了恶魔，标记“醉酒”，他会一直醉酒到游戏结束。不要告诉他。",
-  "otherNightReminder": "唤醒落难少女，让他选择一名玩家：如果选中了恶魔，标记“醉酒”，他会一直醉酒到游戏结束。不要告诉他。"
+  "firstNightReminder": "唤醒落难少女，让他选择一名玩家：如果选中了恶魔，标记“醉酒”，他会一直醉酒，直到他不再是落难少女。不要告诉他。",
+  "otherNightReminder": "唤醒落难少女，让他选择一名玩家：如果选中了恶魔，标记“醉酒”，他会一直醉酒，直到他不再是落难少女。不要告诉他。"
  },
  {
   "id": "rgyx_shuangmianren",
@@ -342,7 +337,7 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3040,
+  "firstNight": 3030,
   "otherNight": 600,
   "firstNightReminder": "不要让孤独症结得知他的邪恶阵营队友。如果落难少女在场，对他展示落难少女角色标记。",
   "otherNightReminder": "唤醒孤独症结，他可以选择一名玩家。让他重新入睡，唤醒他选择的玩家，告知那名玩家谁是孤独症结。"
@@ -359,7 +354,7 @@
   "remindersGlobal": [
    "是被害妄想"
   ],
-  "firstNight": 3070,
+  "firstNight": 3060,
   "otherNight": 500,
   "firstNightReminder": "像唤醒落难少女一样唤醒被害妄想，让他选择一名玩家：如果选中了恶魔，告知他是被害妄想。",
   "otherNightReminder": "像唤醒落难少女一样唤醒被害妄想，让他选择一名玩家：如果选中了恶魔，告知他是被害妄想。"
@@ -396,6 +391,20 @@
     "reason": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
    }
   ]
+ },
+ {
+  "id": "rgyx_sihuoshangren",
+  "name": "私货商人",
+  "team": "loric",
+  "image": "https://clocktower-wiki.gstonegames.com/images/9/97/Bootlegger.png",
+  "edition": "custom",
+  "ability": "巡山人和落难少女的能力与官方版本不同，以本剧本为准。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
  },
  {
   "id": "rgyx_jinx_1",

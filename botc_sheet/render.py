@@ -216,6 +216,7 @@ def colorize(text, kw, style):
     if style.get("museum_marks"):                    # 博物馆的排法：括号里的补充说明用斜体，[+1 外来者] 这类配置变动加灰底
         res = re.sub(r"（[^（）]*）|\([^()]*\)", lambda m: f'<i class="pa">{m.group()}</i>', res)
         res = re.sub(r"\[[^\[\]]*\]", lambda m: f'<span class="su{" nw" if len(re.sub("<[^>]+>", "", m.group())) <= 12 else ""}">{m.group()}</span>', res)
+    res = re.sub(r"晚\*|\[[+-]\d+(?:~\d+)?", lambda m: f'<span class="nb">{m.group()}</span>', res)     # “夜晚*”的星号、“[+0~2”不从中间断行
     return res
 
 
@@ -339,7 +340,7 @@ body{width:%(W)spx;height:%(H)spx;position:relative;overflow:hidden;background:#
 .en{font-family:"SheetSerif",Georgia,serif;font-weight:400;font-size:calc(11.5px*var(--s));color:%(english)s;letter-spacing:.04em}
 .k-good .nm{color:%(good)s}.k-evil .nm{color:%(evil)s}.k-fabled .nm{color:%(fabled)s}.k-loric .nm{color:%(loric)s}.k-traveler .nm{color:%(traveler)s}
 .ab{font-weight:%(body_weight)s;font-size:calc(%(body_px)spx*var(--s));line-height:%(body_lh)s;margin-top:calc(1.5px*var(--s));text-align:justify;word-break:break-all;line-break:strict}
-.ab .pa{font-style:italic}.ab .su b{color:inherit;font-weight:inherit}.ab .su.nw{white-space:nowrap}.ab .su{background:rgba(110,102,90,.22);border-radius:2px;padding:0 .15em}
+.ab .pa{font-style:italic}.ab .su b{color:inherit;font-weight:inherit}.ab .su.nw,.ab .nb{white-space:nowrap}.ab .su{background:rgba(110,102,90,.22);border-radius:2px;padding:0 .15em}
 .ab{letter-spacing:%(body_ls)sem}
 .sec-row.solo .cols{width:72%%;margin:0 auto}
 .gloss{margin:calc(10px*var(--s)) calc(70px*var(--s)) 0;padding:calc(6px*var(--s)) calc(16px*var(--s)) calc(7px*var(--s));border:calc(2px*var(--s)) solid #6d665c;
@@ -415,6 +416,13 @@ FIT_JS = """
     gloss.remove(); s = args.max; set(s);
     while (fit.scrollHeight > room && s > args.min) { s -= 0.005; set(s); }
   }
+  // 方括号整块落到下一行时，上一行会被两端对齐拉得很开：在它前面明确换行，上一行就按正常字距排
+  fit.querySelectorAll('.ab .su').forEach(e => {
+    const t = e.previousSibling; if (!t || t.nodeType !== 3 || !t.data.length) return;
+    const r = document.createRange(); r.setStart(t, t.data.length - 1); r.setEnd(t, t.data.length);
+    const last = [...r.getClientRects()].pop();
+    if (last && e.getClientRects()[0].top > last.top + last.height / 2) e.before(document.createElement('br'));
+  });
   // 还有余高时，平均加在各段之间，不让底部空一大截
   const rows = fit.querySelectorAll('.sec-row'), spare = room - fit.scrollHeight;
   if (spare > 0 && rows.length > 1) {

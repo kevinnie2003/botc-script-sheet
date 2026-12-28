@@ -89,7 +89,7 @@ python -m botc_sheet render examples/siyouduizheng/sheet.json
 | 逆流而下 | `examples/niliuerxia` | 图片模板（海浪）`sheet.json`；经典风格 `sheet-classic.json`；波纹风格 `sheet-wave.json` |
 | 血染阿瓦隆 | `examples/xueranawalong` | 图片模板（王宫），私货规则纸条；角色名后标注原型角色 |
 | 人格游行 | `examples/rengeyouxing` | 图片模板（深夜的假面游行）`sheet.json`；经典风格 `sheet-classic.json`；标题是作者用 GPT 出的美术字 `title.png` |
-| 愿赌服输 | `examples/yuandufushu` | 经典风格（墨绿），官方加《奥德赛》角色，原创角色庄家；附 `title-options.jpg` |
+| 愿赌服输 | `examples/yuandufushu` | 经典风格（墨绿），官方加《奥德赛》角色；附 `title-options.jpg` |
 
 每个目录里有源文件 `script.src.json`、剧本 JSON、`sheet.json`、背景模板 `bg.png` 和成品 `sheet.jpg`。
 

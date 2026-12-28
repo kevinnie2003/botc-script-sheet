@@ -61,6 +61,17 @@
    "other": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
   },
   {
+   "name": "舞蛇人",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一名存活的玩家：如果你选中了恶魔，你和他交换角色和阵营，然后他中毒。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/snake_charmer.png",
+   "reminders": [
+    "中毒"
+   ],
+   "first": "让他选择一名存活玩家。如果选中恶魔，交换他们的角色和阵营，并标记原恶魔中毒。依次唤醒两人，告知新的角色和阵营。",
+   "other": "让他选择一名存活玩家。如果选中恶魔，交换他们的角色和阵营，并标记原恶魔中毒。依次唤醒两人，告知新的角色和阵营。"
+  },
+  {
    "name": "水手",
    "team": "townsfolk",
    "ability": "每个夜晚，你要选择一名存活的玩家：你或他之一会醉酒直到下个黄昏。你不会死亡。",
@@ -103,24 +114,6 @@
    "other": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
   },
   {
-   "name": "猎手",
-   "team": "townsfolk",
-   "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
-   "reminders": [
-    "失去能力"
-   ]
-  },
-  {
-   "name": "庄家",
-   "team": "townsfolk",
-   "ability": "每局游戏限一次，你可以在白天时公开宣布换庄：从现在起胜负结果对调，即使你已死亡。",
-   "reminders": [
-    "已换庄",
-    "失去能力"
-   ]
-  },
-  {
    "name": "捕虫少年",
    "team": "townsfolk",
    "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
@@ -140,6 +133,16 @@
    ]
   },
   {
+   "name": "戏子（改）",
+   "team": "townsfolk",
+   "ability": "其他善良玩家醉酒（旅行者除外），你们互相认识且无法转变阵营，对调胜负结果，即使你失去能力。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/xizi.png",
+   "reminders": [
+    "善良醉酒"
+   ],
+   "first": "同时唤醒所有除了旅行者以外的善良玩家，让他们互认。如有必要，展示戏子（改）的角色标记。"
+  },
+  {
    "name": "隐士",
    "team": "outsider",
    "ability": "你拥有所有外来者能力。[-0~1外来者]",
@@ -152,10 +155,13 @@
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/klutz.png"
   },
   {
-   "name": "畸形秀演员",
+   "name": "魔像",
    "team": "outsider",
-   "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/mutant.png"
+   "ability": "每局游戏你只能发起提名一次。当你发起提名时，如果被你提名的玩家不是恶魔，他死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/golem.png",
+   "reminders": [
+    "无法提名"
+   ]
   },
   {
    "name": "异端分子",
@@ -214,22 +220,23 @@
    "other": "让他选择角色列表上的一个角色：该角色对应的玩家死亡。如果该角色不在场，由你决定谁死亡。"
   },
   {
-   "name": "色孽",
+   "name": "骷髅王",
    "team": "demon",
-   "ability": "每个夜晚*，你要选择一名玩家：他死亡，且你可以让他得知你是色孽。最近一名得知你是色孽的玩家胜负条件与你相同，即使你已死亡。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/67/n8a983v42jlys4lkdmlu0ssxs0i9c8y.png",
+   "ability": "每个夜晚*，你要选择一名玩家：他死亡。当你以通常条件获胜时，曾上交投票标记的镇民也会获胜。[+1外来者]",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/2a/9i0bz43ysbjl9rhc11t1vebdz5bvxui.png",
    "reminders": [
-    "死亡",
-    "魅惑"
+    "死亡"
    ],
-   "other": "唤醒色孽，让他选择一名玩家：他死亡。色孽可以让他得知自己是色孽，如果这样做，把“魅惑”标记移到他身上。"
+   "other": "让他选择一名玩家。"
   }
  ],
  "night": {
   "first": [
    "@info",
+   "戏子（改）",
    "水手",
    "巫医",
+   "舞蛇人",
    "图书管理员",
    "调音师",
    "铁匠",
@@ -241,8 +248,9 @@
    "巫医",
    "旅店老板",
    "赌徒",
+   "舞蛇人",
    "奥赫",
-   "色孽",
+   "骷髅王",
    "刺客",
    "孟婆",
    "造谣者",

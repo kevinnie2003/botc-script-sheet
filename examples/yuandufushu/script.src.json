@@ -8,15 +8,15 @@
  "rules": [],
  "roles": [
   {
-   "name": "洗衣妇",
+   "name": "图书管理员",
    "team": "townsfolk",
-   "ability": "在你的首个夜晚，你会得知两名玩家和一个镇民角色：这两名玩家之一是该角色。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/washerwoman.png",
+   "ability": "在你的首个夜晚，你会得知两名玩家和一个外来者角色：这两名玩家之一是该角色（或者你会得知没有外来者在场）。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/librarian.png",
    "reminders": [
-    "镇民",
+    "外来者",
     "错误"
    ],
-   "first": "展示那个镇民角色标记。指向被你标记“镇民”和“错误”的两名玩家。"
+   "first": "展示那个外来者角色标记。指向被你标记“外来者”和“错误”的两名玩家。如果没有外来者在场，告诉他。"
   },
   {
    "name": "调音师",
@@ -176,65 +176,42 @@
    "other": "让他选择一名玩家。"
   },
   {
+   "name": "孟婆",
+   "team": "minion",
+   "ability": "每个夜晚*，你可以选择一名存活玩家，他要二选一：1）能力描述修改为“你没有能力。”；2）死亡并保留能力直到下个黄昏。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/mengpo.png",
+   "reminders": [
+    "没有能力",
+    "保留能力"
+   ],
+   "other": "孟婆可以选择一名存活玩家。唤醒那名玩家，展示孟婆的角色标记：他竖一根手指，标记他没有能力；竖两根手指，他死亡，标记他保留能力，黄昏时移除。"
+  },
+  {
    "name": "精神病患者",
    "team": "minion",
    "ability": "每个白天，在提名开始前，你可以公开选择一名玩家：他死亡。如果你被处决，提名你的玩家需要和你猜拳，只有你输了你才会死亡。",
    "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/psychopath.png"
   },
   {
-   "name": "克隆",
+   "name": "刺客",
    "team": "minion",
-   "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，且你变成他的角色。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/69/20lcpwwp3eu8c06r72d5ngl69f8w9qy.png",
-   "reminders": [
-    "失去能力",
-    "死亡"
-   ],
-   "other": "让他选择一名玩家。"
-  },
-  {
-   "name": "百臂巨人",
-   "team": "minion",
-   "ability": "如果你在死于处决后，立即公开声明你是百臂巨人，你下一次投票的票数会记作你今天获得的票数。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/fc/r5g527fdmoi3vxnhkup564kdgi62kuf.png",
-   "reminders": [
-    "复仇"
-   ]
-  },
-  {
-   "name": "不朽",
-   "team": "demon",
-   "ability": "每个夜晚*，你要选择一名玩家：他死亡。你即将死亡时，你不会死亡，但如果你的下次攻击没有杀死邪恶玩家，你的阵营落败。",
-   "icon": "icons/ydfs_buxiu.png",
+   "ability": "每局游戏限一次，在夜晚时*，你可以选择一名玩家：他死亡，即使因为任何原因让他不会死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/assassin.png",
    "reminders": [
     "死亡",
-    "狂龙症"
+    "失去能力"
    ],
-   "other": "让他选择一名玩家。如果他有“狂龙症”标记且没有杀死邪恶玩家，他的阵营落败。"
+   "other": "刺客可以选择一名玩家。如果他这么做了，标记那名玩家死亡，且刺客失去能力，之后的夜晚无需再唤醒刺客。"
   },
   {
-   "name": "骷髅王",
+   "name": "奥赫",
    "team": "demon",
-   "ability": "每个夜晚*，你要选择一名玩家：他死亡。当你以通常条件获胜时，曾上交投票标记的镇民也会获胜。[+1外来者]",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/2a/9i0bz43ysbjl9rhc11t1vebdz5bvxui.png",
+   "ability": "每个夜晚*，你要选择一个角色：他死亡。如果该角色不在场，则由说书人来决定谁会被你杀死。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/ojo.png",
    "reminders": [
     "死亡"
    ],
-   "other": "让他选择一名玩家。"
-  },
-  {
-   "name": "大巫妖",
-   "team": "demon",
-   "ability": "每个夜晚*，你可以选择一名死亡玩家（未曾被大巫妖选择过），他要选择两名玩家：他们死亡。否则，会有一名玩家死亡。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/7/71/9ghluenetq9gd8vqldybnoypunh2dn7.png",
-   "reminders": [
-    "死亡",
-    "死亡",
-    "已触发",
-    "已触发",
-    "已触发"
-   ],
-   "other": "让他选择一名死亡玩家，或不选择。如果他选择了，唤醒那名死亡玩家，展示大巫妖角色标记，让其选择两名玩家。如果他没有选择，由你决定一名玩家死亡。"
+   "other": "让他选择角色列表上的一个角色：该角色对应的玩家死亡。如果该角色不在场，由你决定谁死亡。"
   },
   {
    "name": "色孽",
@@ -253,7 +230,7 @@
    "@info",
    "水手",
    "巫医",
-   "洗衣妇",
+   "图书管理员",
    "调音师",
    "铁匠",
    "气球驾驶员",
@@ -264,11 +241,10 @@
    "巫医",
    "旅店老板",
    "赌徒",
-   "不朽",
-   "骷髅王",
+   "奥赫",
    "色孽",
-   "大巫妖",
-   "克隆",
+   "刺客",
+   "孟婆",
    "造谣者",
    "捕虫少年",
    "气球驾驶员",

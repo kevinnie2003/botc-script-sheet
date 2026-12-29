@@ -17,7 +17,7 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3080,
+  "firstNight": 3090,
   "otherNight": 1000,
   "firstNightReminder": "向画家展示一个在场角色。",
   "otherNightReminder": "画家选择一名玩家：如果他是画家最近得知的角色，向画家展示另一个在场角色。"
@@ -33,7 +33,7 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3090,
+  "firstNight": 3100,
   "otherNight": 1100,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。",
@@ -55,7 +55,7 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3100,
+  "firstNight": 3110,
   "otherNight": 1200,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
@@ -69,7 +69,7 @@
   "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3110,
+  "firstNight": 3120,
   "otherNight": 1300,
   "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
   "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
@@ -83,7 +83,7 @@
   "ability": "每个夜晚，你要选择除你以外的一名玩家：你会得知一个与他能力相关的词语。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3120,
+  "firstNight": 3130,
   "otherNight": 1400,
   "firstNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。",
   "otherNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。"
@@ -97,7 +97,7 @@
   "ability": "每个夜晚，你要选择除你及旅行者以外的一名玩家：你会得知一个善良角色和一个邪恶角色，该玩家是其中一个角色。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3130,
+  "firstNight": 3140,
   "otherNight": 1500,
   "firstNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。",
   "otherNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。"
@@ -116,7 +116,7 @@
    "黑桃",
    "梅花"
   ],
-  "firstNight": 3140,
+  "firstNight": 3150,
   "otherNight": 1600,
   "firstNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。",
   "otherNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。"
@@ -132,7 +132,7 @@
   "reminders": [
    "醉酒"
   ],
-  "firstNight": 3150,
+  "firstNight": 3160,
   "otherNight": 1700,
   "firstNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。",
   "otherNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。"
@@ -271,15 +271,15 @@
   "team": "outsider",
   "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/5/5f/mls1gkf3y7j7j88nh449mw3b8z436o5.png",
   "edition": "custom",
-  "ability": "审判日降临前，如果有玩家死于处决，当晚你会转变为与他对立的阵营。每个夜晚*，你要选择一名存活玩家：如果他与你的阵营相同，他会得到错误的信息，直到下个黄昏。",
+  "ability": "审判日降临前，如果有玩家死于处决，当晚你会转变为与他对立的阵营。每个夜晚，你要选择一名存活玩家：如果他与你的阵营相同，他会得到错误的信息，直到下个黄昏。",
   "setup": false,
   "reminders": [
    "邪恶",
    "错误信息"
   ],
-  "firstNight": 0,
+  "firstNight": 3070,
   "otherNight": 800,
-  "firstNightReminder": "",
+  "firstNightReminder": "唤醒双面人，让他选择一名存活玩家：如果那名玩家与他的阵营相同，标记“错误信息”，那名玩家会得到错误的信息，直到下个黄昏。",
   "otherNightReminder": "如果今天有玩家死于处决：双面人转变为与他对立的阵营。然后唤醒双面人，让他选择一名存活玩家：如果那名玩家与他的阵营相同，标记“错误信息”，那名玩家会得到错误的信息，直到下个黄昏。"
  },
  {
@@ -293,7 +293,7 @@
   "reminders": [
    "被选择"
   ],
-  "firstNight": 3070,
+  "firstNight": 3080,
   "otherNight": 900,
   "firstNightReminder": "唤醒畸形秀演员，让他选择一名存活玩家，标记“被选择”。如果他“疯狂”地证明自己是外来者，你可以让他、被他选择的玩家，或者两人都死亡。",
   "otherNightReminder": "唤醒畸形秀演员，让他选择一名存活玩家，标记“被选择”。如果他“疯狂”地证明自己是外来者，你可以让他、被他选择的玩家，或者两人都死亡。"

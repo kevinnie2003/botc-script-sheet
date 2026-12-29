@@ -86,7 +86,7 @@ def detect_layout(path, width=1024):
 # ---------------------------------------------------------------------- classic (code-drawn) background
 # 经典风格：照钟楼剧本博物馆常见的排法——整页纸面、两侧深色窄条和一道红线、四角枝叶、底部一块墨迹。
 # 全部用 SVG 画出来，不需要任何图片素材；枝叶是自己画的，不含别人的美术、logo、水印。
-CLASSIC_PAPER = "#e8decd"
+CLASSIC_PAPER = "#ece2d1"
 THEMES = {
     #           side band   line        accent 1    accent 2    outline
     "olive":   ("#1f282d", "#ac3735", "#c3bf58", "#8f9840", "#2b2a17"),

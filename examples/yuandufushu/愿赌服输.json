@@ -68,7 +68,7 @@
    "得知"
   ],
   "firstNight": 3080,
-  "otherNight": 1200,
+  "otherNight": 1000,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。"
  },
@@ -84,9 +84,23 @@
    "干扰项"
   ],
   "firstNight": 3090,
-  "otherNight": 1300,
+  "otherNight": 1100,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
+ },
+ {
+  "id": "ydfs_wunv",
+  "name": "巫女",
+  "team": "townsfolk",
+  "image": "https://www.merlin-botc.com/resources/community-icons/odyssey_v1_050.png",
+  "edition": "custom",
+  "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 3100,
+  "otherNight": 1200,
+  "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，告诉她其中是否有爪牙。",
+  "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，告诉她其中是否有爪牙。"
  },
  {
   "id": "ydfs_wusheren",
@@ -100,7 +114,7 @@
    "中毒"
   ],
   "firstNight": 3040,
-  "otherNight": 500,
+  "otherNight": 400,
   "firstNightReminder": "让他选择一名存活玩家。如果选中恶魔，交换他们的角色和阵营，并标记原恶魔中毒。依次唤醒两人，告知新的角色和阵营。",
   "otherNightReminder": "让他选择一名存活玩家。如果选中恶魔，交换他们的角色和阵营，并标记原恶魔中毒。依次唤醒两人，告知新的角色和阵营。"
  },
@@ -121,23 +135,6 @@
   "otherNightReminder": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
  },
  {
-  "id": "ydfs_lvdianlaoban",
-  "name": "旅店老板",
-  "team": "townsfolk",
-  "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/innkeeper.png",
-  "edition": "custom",
-  "ability": "每个夜晚*，你要选择两名玩家：他们当晚不会死亡，但其中一人会醉酒到下个黄昏。",
-  "setup": false,
-  "reminders": [
-   "不会死亡",
-   "醉酒"
-  ],
-  "firstNight": 0,
-  "otherNight": 300,
-  "firstNightReminder": "",
-  "otherNightReminder": "唤醒旅店老板，让他选择两名玩家。这两名玩家今晚不死，同时需要决定他俩其中谁因为旅店老板能力醉酒。"
- },
- {
   "id": "ydfs_dutu",
   "name": "赌徒",
   "team": "townsfolk",
@@ -149,7 +146,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 400,
+  "otherNight": 300,
   "firstNightReminder": "",
   "otherNightReminder": "唤醒赌徒，让他进行猜测。如果猜测错误，他死亡。"
  },
@@ -165,25 +162,25 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 1000,
+  "otherNight": 900,
   "firstNightReminder": "",
   "otherNightReminder": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
  },
  {
-  "id": "ydfs_buchongshaonian",
-  "name": "捕虫少年",
+  "id": "ydfs_lieshou",
+  "name": "猎手",
   "team": "townsfolk",
-  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f4/ay47438v0z2dropnxmg73wrvqb6emos.png",
+  "image": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
   "edition": "custom",
-  "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
+  "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
   "setup": false,
   "reminders": [
-   "什么虫"
+   "失去能力"
   ],
   "firstNight": 0,
-  "otherNight": 1100,
+  "otherNight": 0,
   "firstNightReminder": "",
-  "otherNightReminder": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
+  "otherNightReminder": ""
  },
  {
   "id": "ydfs_nongchen",
@@ -305,7 +302,7 @@
    "保留能力"
   ],
   "firstNight": 0,
-  "otherNight": 900,
+  "otherNight": 800,
   "firstNightReminder": "",
   "otherNightReminder": "孟婆可以选择一名存活玩家。唤醒那名玩家，展示孟婆的角色标记：他竖一根手指，标记他没有能力；竖两根手指，他死亡，标记他保留能力，黄昏时移除。"
  },
@@ -336,7 +333,7 @@
    "失去能力"
   ],
   "firstNight": 0,
-  "otherNight": 800,
+  "otherNight": 700,
   "firstNightReminder": "",
   "otherNightReminder": "刺客可以选择一名玩家。如果他这么做了，标记那名玩家死亡，且刺客失去能力，之后的夜晚无需再唤醒刺客。"
  },
@@ -352,7 +349,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 600,
+  "otherNight": 500,
   "firstNightReminder": "",
   "otherNightReminder": "让他选择角色列表上的一个角色：该角色对应的玩家死亡。如果该角色不在场，由你决定谁死亡。"
  },
@@ -368,7 +365,7 @@
    "死亡"
   ],
   "firstNight": 0,
-  "otherNight": 700,
+  "otherNight": 600,
   "firstNightReminder": "",
   "otherNightReminder": "让他选择一名玩家。"
  }

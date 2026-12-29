@@ -61,6 +61,14 @@
    "other": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
   },
   {
+   "name": "巫女",
+   "team": "townsfolk",
+   "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
+   "icon": "https://www.merlin-botc.com/resources/community-icons/odyssey_v1_050.png",
+   "first": "让她选择除她自己以外的两名相互邻座的玩家，告诉她其中是否有爪牙。",
+   "other": "让她选择除她自己以外的两名相互邻座的玩家，告诉她其中是否有爪牙。"
+  },
+  {
    "name": "舞蛇人",
    "team": "townsfolk",
    "ability": "每个夜晚，你要选择一名存活的玩家：如果你选中了恶魔，你和他交换角色和阵营，然后他中毒。",
@@ -83,17 +91,6 @@
    "other": "让水手选择一名存活玩家。标记那名玩家或水手醉酒。"
   },
   {
-   "name": "旅店老板",
-   "team": "townsfolk",
-   "ability": "每个夜晚*，你要选择两名玩家：他们当晚不会死亡，但其中一人会醉酒到下个黄昏。",
-   "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/innkeeper.png",
-   "reminders": [
-    "不会死亡",
-    "醉酒"
-   ],
-   "other": "唤醒旅店老板，让他选择两名玩家。这两名玩家今晚不死，同时需要决定他俩其中谁因为旅店老板能力醉酒。"
-  },
-  {
    "name": "赌徒",
    "team": "townsfolk",
    "ability": "每个夜晚*，你要选择一名玩家并猜测该玩家的角色：如果你猜错了，你会死亡。",
@@ -114,14 +111,13 @@
    "other": "如果白天的声明为真，会有一名玩家死亡，并由说书人来选择一名玩家，标记该玩家死亡。"
   },
   {
-   "name": "捕虫少年",
+   "name": "猎手",
    "team": "townsfolk",
-   "ability": "如果你提名了一名其他玩家，在当晚你会被唤醒并得知他是否为恶魔。",
-   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/f/f4/ay47438v0z2dropnxmg73wrvqb6emos.png",
+   "ability": "每局游戏限一次，你可以在白天时公开选择一名玩家：如果他是恶魔，他死亡。",
+   "icon": "https://oss.gstonegames.com/data_file/clocktower/role_icon/slayer.png",
    "reminders": [
-    "什么虫"
-   ],
-   "other": "如果当天捕虫少年提名了其他玩家，唤醒他并告知他是或否。"
+    "失去能力"
+   ]
   },
   {
    "name": "弄臣",
@@ -241,12 +237,12 @@
    "调音师",
    "铁匠",
    "气球驾驶员",
-   "占卜师"
+   "占卜师",
+   "巫女"
   ],
   "other": [
    "水手",
    "巫医",
-   "旅店老板",
    "赌徒",
    "舞蛇人",
    "奥赫",
@@ -254,9 +250,9 @@
    "刺客",
    "孟婆",
    "造谣者",
-   "捕虫少年",
    "气球驾驶员",
-   "占卜师"
+   "占卜师",
+   "巫女"
   ]
  },
  "jinxes": []

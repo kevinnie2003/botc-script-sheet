@@ -17,8 +17,8 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3070,
-  "otherNight": 900,
+  "firstNight": 3080,
+  "otherNight": 1000,
   "firstNightReminder": "向画家展示一个在场角色。",
   "otherNightReminder": "画家选择一名玩家：如果他是画家最近得知的角色，向画家展示另一个在场角色。"
  },
@@ -33,8 +33,8 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3080,
-  "otherNight": 1000,
+  "firstNight": 3090,
+  "otherNight": 1100,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。",
   "jinxes": [
@@ -55,8 +55,8 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3090,
-  "otherNight": 1100,
+  "firstNight": 3100,
+  "otherNight": 1200,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
  },
@@ -69,8 +69,8 @@
   "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3100,
-  "otherNight": 1200,
+  "firstNight": 3110,
+  "otherNight": 1300,
   "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
   "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
  },
@@ -83,8 +83,8 @@
   "ability": "每个夜晚，你要选择除你以外的一名玩家：你会得知一个与他能力相关的词语。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3110,
-  "otherNight": 1300,
+  "firstNight": 3120,
+  "otherNight": 1400,
   "firstNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。",
   "otherNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。"
  },
@@ -97,8 +97,8 @@
   "ability": "每个夜晚，你要选择除你及旅行者以外的一名玩家：你会得知一个善良角色和一个邪恶角色，该玩家是其中一个角色。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3120,
-  "otherNight": 1400,
+  "firstNight": 3130,
+  "otherNight": 1500,
   "firstNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。",
   "otherNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。"
  },
@@ -116,8 +116,8 @@
    "黑桃",
    "梅花"
   ],
-  "firstNight": 3130,
-  "otherNight": 1500,
+  "firstNight": 3140,
+  "otherNight": 1600,
   "firstNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。",
   "otherNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。"
  },
@@ -132,8 +132,8 @@
   "reminders": [
    "醉酒"
   ],
-  "firstNight": 3140,
-  "otherNight": 1600,
+  "firstNight": 3150,
+  "otherNight": 1700,
   "firstNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。",
   "otherNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。"
  },
@@ -175,13 +175,13 @@
   "team": "townsfolk",
   "image": "https://clocktower-wiki.gstonegames.com/images/7/75/Huntsman.png",
   "edition": "custom",
-  "ability": "每个夜晚*，你可以选择一名存活玩家：如果你选中了落难少女，她会变成一个不在场的善良角色。[+落难少女]",
+  "ability": "每个夜晚*，你要选择一名存活玩家：如果你选中了落难少女，她会变成一个不在场的善良角色。[+落难少女]",
   "setup": true,
   "reminders": [],
   "firstNight": 0,
   "otherNight": 300,
   "firstNightReminder": "",
-  "otherNightReminder": "唤醒巡山人，他可以摇头不选，或选择一名存活玩家。如果选中了落难少女，她变成一个不在场的善良角色：在巡山人入睡后唤醒她，告知她新的角色。"
+  "otherNightReminder": "唤醒巡山人，让他选择一名存活玩家。如果选中了落难少女，她变成一个不在场的善良角色：在巡山人入睡后唤醒她，告知她新的角色。"
  },
  {
   "id": "rgyx_shiyizhe",
@@ -222,6 +222,10 @@
     "reason": "邪恶玩家不会认为自己是戏子。"
    },
    {
+    "id": "rgyx_jielihuanzhe",
+    "reason": "邪恶玩家不会认为自己是戏子。"
+   },
+   {
     "id": "rgyx_luonanshaonv",
     "reason": "如果善良玩家全部都是戏子，爪牙可能会得知落难少女在场。"
    }
@@ -250,8 +254,8 @@
   "team": "outsider",
   "image": "https://clocktower-wiki.gstonegames.com/images/b/b6/Damsel.png",
   "edition": "custom",
-  "ability": "所有爪牙都知道落难少女在场。每局游戏限一次，任意爪牙可以公开猜测一名玩家是落难少女，如果猜对，善良阵营落败。每个夜晚，你要选择一名玩家：如果你选中了恶魔，你醉酒。[可能有复数落难少女在场]",
-  "setup": true,
+  "ability": "所有爪牙都知道落难少女在场。每局游戏限一次，任意爪牙可以公开猜测一名玩家是落难少女，如果猜对，善良阵营落败。每个夜晚，你要选择一名玩家：如果你选中了恶魔，你醉酒。",
+  "setup": false,
   "reminders": [
    "已被猜测",
    "醉酒"
@@ -267,15 +271,16 @@
   "team": "outsider",
   "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/5/5f/mls1gkf3y7j7j88nh449mw3b8z436o5.png",
   "edition": "custom",
-  "ability": "审判日降临前，如果有玩家死于处决，当晚你会转变为与他对立的阵营。",
+  "ability": "审判日降临前，如果有玩家死于处决，当晚你会转变为与他对立的阵营。每个夜晚*，你要选择一名存活玩家：如果他与你的阵营相同，他会得到错误的信息，直到下个黄昏。",
   "setup": false,
   "reminders": [
-   "邪恶"
+   "邪恶",
+   "错误信息"
   ],
   "firstNight": 0,
   "otherNight": 800,
   "firstNightReminder": "",
-  "otherNightReminder": "如果今天有玩家死于处决：双面人转变为与他对立的阵营。"
+  "otherNightReminder": "如果今天有玩家死于处决：双面人转变为与他对立的阵营。然后唤醒双面人，让他选择一名存活玩家：如果那名玩家与他的阵营相同，标记“错误信息”，那名玩家会得到错误的信息，直到下个黄昏。"
  },
  {
   "id": "rgyx_jixingxiuyanyuan",
@@ -283,13 +288,15 @@
   "team": "outsider",
   "image": "https://clocktower-wiki.gstonegames.com/images/5/58/Mutant.png",
   "edition": "custom",
-  "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
+  "ability": "每个夜晚，你要选择一名存活玩家：如果你“疯狂”地证明自己是外来者，你和他之中可能有玩家死亡。",
   "setup": false,
-  "reminders": [],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
+  "reminders": [
+   "被选择"
+  ],
+  "firstNight": 3070,
+  "otherNight": 900,
+  "firstNightReminder": "唤醒畸形秀演员，让他选择一名存活玩家，标记“被选择”。如果他“疯狂”地证明自己是外来者，你可以让他、被他选择的玩家，或者两人都死亡。",
+  "otherNightReminder": "唤醒畸形秀演员，让他选择一名存活玩家，标记“被选择”。如果他“疯狂”地证明自己是外来者，你可以让他、被他选择的玩家，或者两人都死亡。"
  },
  {
   "id": "rgyx_wanou",
@@ -374,23 +381,23 @@
    "是解离患者"
   ],
   "firstNight": 0,
-  "otherNight": 1700,
+  "otherNight": 1800,
   "firstNightReminder": "",
-  "otherNightReminder": "解离患者按他以为的角色被唤醒。从他今晚选择的玩家中选一名，标记“死亡”：那名玩家在黎明死亡。",
-  "jinxes": [
-   {
-    "id": "rgyx_xizi",
-    "reason": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
-   },
-   {
-    "id": "rgyx_jixingxiuyanyuan",
-    "reason": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
-   },
-   {
-    "id": "rgyx_shuangmianren",
-    "reason": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
-   }
-  ]
+  "otherNightReminder": "解离患者按他以为的角色被唤醒。从他今晚选择的玩家中选一名，标记“死亡”：那名玩家在黎明死亡。"
+ },
+ {
+  "id": "rgyx_youlimianju",
+  "name": "游离面具",
+  "team": "loric",
+  "image": "data:image/png;base64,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",
+  "edition": "custom",
+  "ability": "所有外来者可能复数存在。",
+  "setup": false,
+  "reminders": [],
+  "firstNight": 0,
+  "otherNight": 0,
+  "firstNightReminder": "",
+  "otherNightReminder": ""
  },
  {
   "id": "rgyx_sihuoshangren",
@@ -398,7 +405,7 @@
   "team": "loric",
   "image": "https://clocktower-wiki.gstonegames.com/images/9/97/Bootlegger.png",
   "edition": "custom",
-  "ability": "巡山人和落难少女的能力与官方版本不同，以本剧本为准。",
+  "ability": "巡山人、落难少女、双面人和畸形秀演员的能力与原版不同，以本剧本为准。",
   "setup": false,
   "reminders": [],
   "firstNight": 0,
@@ -426,26 +433,14 @@
  },
  {
   "id": "rgyx_jinx_4",
-  "name": "戏子 & 落难少女",
+  "name": "戏子 & 解离患者",
   "team": "a jinxed",
-  "ability": "如果善良玩家全部都是戏子，爪牙可能会得知落难少女在场。"
+  "ability": "邪恶玩家不会认为自己是戏子。"
  },
  {
   "id": "rgyx_jinx_5",
-  "name": "解离患者 & 戏子",
+  "name": "戏子 & 落难少女",
   "team": "a jinxed",
-  "ability": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
- },
- {
-  "id": "rgyx_jinx_6",
-  "name": "解离患者 & 畸形秀演员",
-  "team": "a jinxed",
-  "ability": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
- },
- {
-  "id": "rgyx_jinx_7",
-  "name": "解离患者 & 双面人",
-  "team": "a jinxed",
-  "ability": "解离患者不会认为自己是戏子、畸形秀演员或双面人。"
+  "ability": "如果善良玩家全部都是戏子，爪牙可能会得知落难少女在场。"
  }
 ]

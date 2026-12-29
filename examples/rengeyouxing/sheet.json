@@ -83,6 +83,7 @@
     "rgyx_guduzhengjie": "Lonely Knot",
     "rgyx_beihaiwangxiang": "Paranoia",
     "rgyx_jielihuanzhe": "Dissociated",
+    "rgyx_youlimianju": "Drifting Mask",
     "rgyx_sihuoshangren": "Bootlegger"
   },
   "notes": {},
@@ -110,6 +111,7 @@
       "rgyx_wusheren",
       "rgyx_luonanshaonv",
       "rgyx_beihaiwangxiang",
+      "rgyx_jixingxiuyanyuan",
       "rgyx_huajia",
       "rgyx_qiqiujiashiyuan",
       "rgyx_zhanbushi",
@@ -127,5 +129,20 @@
   "footer": [
     "* 代表非首个夜晚",
     "非官方玩家自制剧本"
+  ],
+  "sections": [
+    [
+      "townsfolk"
+    ],
+    [
+      "outsider"
+    ],
+    [
+      "minion"
+    ],
+    [
+      "demon",
+      "loric"
+    ]
   ]
 }

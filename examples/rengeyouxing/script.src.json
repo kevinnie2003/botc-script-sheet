@@ -149,15 +149,18 @@
    "first": "唤醒所有戏子，让他们互相确认。如有必要，对他们展示“你是”提示标记和戏子角色标记。"
   },
   {
-   "name": "酒鬼",
-   "en": "Drunk",
+   "name": "大小姐",
+   "en": "Heiress",
    "team": "outsider",
-   "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
-   "icon": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
-   "remindersGlobal": [
-    "是酒鬼"
+   "ability": "每个夜晚，你要选择两名存活玩家：当你首次即将死亡时，他们之中可能有一名玩家代替你死亡。",
+   "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/24/qgsi498683owhx6jc5eqvfi336wjjfg.png",
+   "reminders": [
+    "替死",
+    "替死",
+    "失去能力"
    ],
-   "setup": true
+   "first": "唤醒大小姐，让他选择两名存活玩家，将“替死”标记放在他们旁边，直到他下次选择。如果他首次即将死亡，你可以让其中一名存活的玩家代替他死亡，然后标记大小姐“失去能力”。",
+   "other": "唤醒大小姐，让他选择两名存活玩家，将“替死”标记放在他们旁边，直到他下次选择。如果他首次即将死亡，你可以让其中一名存活的玩家代替他死亡，然后标记大小姐“失去能力”。"
   },
   {
    "name": "落难少女",
@@ -264,7 +267,7 @@
    "name": "私货商人",
    "en": "Bootlegger",
    "team": "loric",
-   "ability": "巡山人、落难少女、双面人和畸形秀演员的能力与原版不同，以本剧本为准。",
+   "ability": "巡山人和所有外来者的能力与原版不同，以本剧本为准。",
    "icon": "https://clocktower-wiki.gstonegames.com/images/9/97/Bootlegger.png"
   }
  ],
@@ -277,6 +280,7 @@
    "舞蛇人",
    "落难少女",
    "被害妄想",
+   "大小姐",
    "双面人",
    "畸形秀演员",
    "画家",
@@ -296,6 +300,7 @@
    "被害妄想",
    "孤独症结",
    "狸猫",
+   "大小姐",
    "双面人",
    "畸形秀演员",
    "画家",

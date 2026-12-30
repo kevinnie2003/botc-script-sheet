@@ -17,8 +17,8 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3090,
-  "otherNight": 1000,
+  "firstNight": 3100,
+  "otherNight": 1100,
   "firstNightReminder": "向画家展示一个在场角色。",
   "otherNightReminder": "画家选择一名玩家：如果他是画家最近得知的角色，向画家展示另一个在场角色。"
  },
@@ -33,8 +33,8 @@
   "reminders": [
    "得知"
   ],
-  "firstNight": 3100,
-  "otherNight": 1100,
+  "firstNight": 3110,
+  "otherNight": 1200,
   "firstNightReminder": "唤醒气球驾驶员，对他指向一名玩家。",
   "otherNightReminder": "唤醒气球驾驶员，对他指向一名玩家，这名玩家与气球驾驶员上一个夜晚得知过的玩家属于不同的角色类型。",
   "jinxes": [
@@ -55,8 +55,8 @@
   "reminders": [
    "干扰项"
   ],
-  "firstNight": 3110,
-  "otherNight": 1200,
+  "firstNight": 3120,
+  "otherNight": 1300,
   "firstNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。",
   "otherNightReminder": "让占卜师选择两名玩家。如果其中有恶魔或“干扰项”，点头示意，否则摇头。"
  },
@@ -69,8 +69,8 @@
   "ability": "每个夜晚，你要选择一对邻座的其他玩家：你会得知他们之中是否有爪牙。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3120,
-  "otherNight": 1300,
+  "firstNight": 3130,
+  "otherNight": 1400,
   "firstNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。",
   "otherNightReminder": "让她选择除她自己以外的两名相互邻座的玩家，并告知她其中是否有爪牙。"
  },
@@ -83,8 +83,8 @@
   "ability": "每个夜晚，你要选择除你以外的一名玩家：你会得知一个与他能力相关的词语。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3130,
-  "otherNight": 1400,
+  "firstNight": 3140,
+  "otherNight": 1500,
   "firstNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。",
   "otherNightReminder": "唤醒郎中，让他指向除他以外的一名玩家。对郎中展示一个与该玩家能力相关的词语。"
  },
@@ -97,8 +97,8 @@
   "ability": "每个夜晚，你要选择除你及旅行者以外的一名玩家：你会得知一个善良角色和一个邪恶角色，该玩家是其中一个角色。",
   "setup": false,
   "reminders": [],
-  "firstNight": 3140,
-  "otherNight": 1500,
+  "firstNight": 3150,
+  "otherNight": 1600,
   "firstNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。",
   "otherNightReminder": "让筑梦师指向一名玩家。对他展示善良和邪恶的角色标记各一个，其中一个是属于该玩家的角色。"
  },
@@ -116,8 +116,8 @@
    "黑桃",
    "梅花"
   ],
-  "firstNight": 3150,
-  "otherNight": 1600,
+  "firstNight": 3160,
+  "otherNight": 1700,
   "firstNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。",
   "otherNightReminder": "唤醒王牌，让他选择一名其他玩家，告知他该玩家对应的花色。"
  },
@@ -132,8 +132,8 @@
   "reminders": [
    "醉酒"
   ],
-  "firstNight": 3160,
-  "otherNight": 1700,
+  "firstNight": 3170,
+  "otherNight": 1800,
   "firstNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。",
   "otherNightReminder": "唤醒村夫，让他指向一名玩家，用手势告诉他那名玩家的阵营。"
  },
@@ -232,21 +232,22 @@
   ]
  },
  {
-  "id": "rgyx_jiugui",
-  "name": "酒鬼",
+  "id": "rgyx_daxiaojie",
+  "name": "大小姐",
   "team": "outsider",
-  "image": "https://clocktower-wiki.gstonegames.com/images/1/14/Drunk.png",
+  "image": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/2/24/qgsi498683owhx6jc5eqvfi336wjjfg.png",
   "edition": "custom",
-  "ability": "你不知道你是酒鬼。你以为你是一个镇民角色，但其实你不是。",
-  "setup": true,
-  "reminders": [],
-  "remindersGlobal": [
-   "是酒鬼"
+  "ability": "每个夜晚，你要选择两名存活玩家：当你首次即将死亡时，他们之中可能有一名玩家代替你死亡。",
+  "setup": false,
+  "reminders": [
+   "替死",
+   "替死",
+   "失去能力"
   ],
-  "firstNight": 0,
-  "otherNight": 0,
-  "firstNightReminder": "",
-  "otherNightReminder": ""
+  "firstNight": 3070,
+  "otherNight": 800,
+  "firstNightReminder": "唤醒大小姐，让他选择两名存活玩家，将“替死”标记放在他们旁边，直到他下次选择。如果他首次即将死亡，你可以让其中一名存活的玩家代替他死亡，然后标记大小姐“失去能力”。",
+  "otherNightReminder": "唤醒大小姐，让他选择两名存活玩家，将“替死”标记放在他们旁边，直到他下次选择。如果他首次即将死亡，你可以让其中一名存活的玩家代替他死亡，然后标记大小姐“失去能力”。"
  },
  {
   "id": "rgyx_luonanshaonv",
@@ -277,8 +278,8 @@
    "邪恶",
    "错误信息"
   ],
-  "firstNight": 3070,
-  "otherNight": 800,
+  "firstNight": 3080,
+  "otherNight": 900,
   "firstNightReminder": "唤醒双面人，让他选择一名存活玩家：如果那名玩家与他的阵营相同，标记“错误信息”，那名玩家会得到错误的信息，直到下个黄昏。",
   "otherNightReminder": "如果今天有玩家死于处决：双面人转变为与他对立的阵营。然后唤醒双面人，让他选择一名存活玩家：如果那名玩家与他的阵营相同，标记“错误信息”，那名玩家会得到错误的信息，直到下个黄昏。"
  },
@@ -293,8 +294,8 @@
   "reminders": [
    "被选择"
   ],
-  "firstNight": 3080,
-  "otherNight": 900,
+  "firstNight": 3090,
+  "otherNight": 1000,
   "firstNightReminder": "唤醒畸形秀演员，让他选择一名存活玩家，标记“被选择”。如果他“疯狂”地证明自己是外来者，你可以让他、被他选择的玩家，或者两人都死亡。",
   "otherNightReminder": "唤醒畸形秀演员，让他选择一名存活玩家，标记“被选择”。如果他“疯狂”地证明自己是外来者，你可以让他、被他选择的玩家，或者两人都死亡。"
  },
@@ -381,7 +382,7 @@
    "是解离患者"
   ],
   "firstNight": 0,
-  "otherNight": 1800,
+  "otherNight": 1900,
   "firstNightReminder": "",
   "otherNightReminder": "解离患者按他以为的角色被唤醒。从他今晚选择的玩家中选一名，标记“死亡”：那名玩家在黎明死亡。"
  },
@@ -405,7 +406,7 @@
   "team": "loric",
   "image": "https://clocktower-wiki.gstonegames.com/images/9/97/Bootlegger.png",
   "edition": "custom",
-  "ability": "巡山人、落难少女、双面人和畸形秀演员的能力与原版不同，以本剧本为准。",
+  "ability": "巡山人和所有外来者的能力与原版不同，以本剧本为准。",
   "setup": false,
   "reminders": [],
   "firstNight": 0,

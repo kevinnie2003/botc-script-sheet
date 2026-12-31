@@ -1,0 +1,38 @@
+{
+  "script": "击鼓传花.json",
+  "out": "sheet-classic.jpg",
+  "players": "5-6",
+  "background": {
+    "mode": "classic",
+    "theme": "crimson"
+  },
+  "rules_title": "",
+  "rules": [
+    {
+      "name": "以蛇代狮，以茶代酒",
+      "text": "所有人都不会醉酒或中毒，夜晚的行动顺序由说书人决定。"
+    }
+  ],
+  "english": {},
+  "notes": {},
+  "night": {
+    "first": [
+      "dusk",
+      "jgch_wusheren",
+      "dawn"
+    ]
+  },
+  "glossary": [
+    {
+      "name": "疯狂",
+      "text": "当你“疯狂”地证明某件事时，你要尽力让其他玩家相信它是真的。如果说书人认为你没有这么做，可能会受到惩罚。",
+      "kind": "#7b3fa0"
+    }
+  ],
+  "style": {
+    "max_scale": 1.5
+  },
+  "title": {
+    "image": "title.png"
+  }
+}

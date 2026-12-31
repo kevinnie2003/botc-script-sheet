@@ -1,0 +1,98 @@
+{
+  "name": "击鼓传花",
+  "author": "过客",
+  "players": "5-6",
+  "out": "击鼓传花.json",
+  "prefix": "jgch",
+  "rules_title": "",
+  "rules": [
+    {
+      "name": "以蛇代狮，以茶代酒",
+      "text": "所有人都不会醉酒或中毒，夜晚的行动顺序由说书人决定。"
+    }
+  ],
+  "roles": [
+    {
+      "name": "舞蛇人",
+      "en": "Snake Charmer",
+      "team": "townsfolk",
+      "ability": "每个夜晚，你要选择一名存活的玩家：如果你选中了恶魔，你和他交换角色和阵营，然后他中毒。[所有镇民都是舞蛇人]",
+      "icon": "icons/jgch_wusheren.png",
+      "reminders": [
+        "中毒"
+      ],
+      "first": "唤醒舞蛇人，让他选择一名存活玩家。如果选中恶魔则执行角色和阵营的交换，并在舞蛇人入睡后通知旧恶魔角色变化。",
+      "other": "唤醒舞蛇人，让他选择一名存活玩家。如果选中恶魔则执行角色和阵营的交换，并在舞蛇人入睡后通知旧恶魔角色变化。"
+    },
+    {
+      "name": "陌客",
+      "en": "Recluse",
+      "team": "outsider",
+      "ability": "你可能会被当作邪恶阵营、爪牙角色或恶魔角色，即使你已死亡。",
+      "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/recluse.png"
+    },
+    {
+      "name": "史莱姆",
+      "en": "Slime",
+      "team": "outsider",
+      "ability": "你以为你是另一个外来者，但其实你不是。当你死亡时，与你邻近的两名善良镇民之一醉酒。",
+      "icon": "https://patchwiki.biligame.com/images/jbzlbwgwjcygf/6/6c/2fr1wckccn3g9uajbnvbuc1vrv4tnt0.png",
+      "remindersGlobal": [
+        "是史莱姆",
+        "醉酒"
+      ]
+    },
+    {
+      "name": "隐士",
+      "en": "Hermit",
+      "team": "outsider",
+      "ability": "你拥有所有外来者能力。[-0~1外来者]",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/1/1e/Hermit.png",
+      "reminders": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "畸形秀演员",
+      "en": "Mutant",
+      "team": "outsider",
+      "ability": "如果你“疯狂”地证明自己是外来者，你可能被处决。",
+      "icon": "https://clocktower-wiki.gstonegames.com/images/5/58/Mutant.png"
+    },
+    {
+      "name": "红唇女郎",
+      "en": "Scarlet Woman",
+      "team": "minion",
+      "ability": "如果大于等于五名玩家存活时（旅行者不计算在内）恶魔死亡，你变成那个恶魔。",
+      "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/scarlet_woman.png",
+      "reminders": [
+        "是恶魔"
+      ],
+      "other": "如果红唇女郎的能力曾被触发，唤醒她并告知她变成了哪个恶魔角色。"
+    },
+    {
+      "name": "小恶魔",
+      "en": "Imp",
+      "team": "demon",
+      "ability": "每个夜晚*，你要选择一名玩家：他死亡。如果你以这种方式自杀，一名爪牙会变成小恶魔。",
+      "icon": "https://oss.gstonegames.com/data_file/clocktower/web/icons/imp.png",
+      "reminders": [
+        "死亡"
+      ],
+      "other": "让小恶魔选择一名玩家，标记那名玩家“死亡”。如果小恶魔选择了自己，将一名存活的爪牙换成小恶魔，唤醒他，向他展示“你是”和小恶魔角色标记。"
+    }
+  ],
+  "night": {
+    "first": [
+      "舞蛇人"
+    ],
+    "other": [
+      "舞蛇人",
+      "红唇女郎",
+      "小恶魔"
+    ]
+  },
+  "jinxes": []
+}

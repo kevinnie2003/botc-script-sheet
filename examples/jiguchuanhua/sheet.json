@@ -1,0 +1,113 @@
+{
+  "script": "击鼓传花.json",
+  "out": "sheet.jpg",
+  "players": "5-6",
+  "background": {
+    "mode": "image",
+    "file": "bg.png",
+    "recolor": {
+      "rects": [
+        [
+          113,
+          246,
+          798,
+          1065
+        ],
+        [
+          610,
+          80,
+          376,
+          150
+        ]
+      ],
+      "target": "#ECE3D0"
+    }
+  },
+  "size": [
+    1024,
+    1536
+  ],
+  "layout": {
+    "main": [
+      132,
+      264,
+      760,
+      1030
+    ],
+    "left": [
+      22,
+      262,
+      80,
+      330
+    ],
+    "right": [
+      921,
+      262,
+      80,
+      520
+    ],
+    "title": [
+      330,
+      136,
+      450,
+      146
+    ],
+    "byline": [
+      330,
+      215
+    ],
+    "note": [
+      650,
+      112,
+      292,
+      100,
+      -3
+    ],
+    "footer": [
+      509,
+      1362
+    ]
+  },
+  "title": {
+    "image": "title-light.png"
+  },
+  "rules_title": "",
+  "rules": [
+    {
+      "name": "以蛇代狮，以茶代酒",
+      "text": "所有人都不会醉酒或中毒，夜晚的行动顺序由说书人决定。"
+    }
+  ],
+  "english": {
+    "jgch_wusheren": "Snake Charmer",
+    "jgch_moke": "Recluse",
+    "jgch_shilaimu": "Slime",
+    "jgch_yinshi": "Hermit",
+    "jgch_jixingxiuyanyuan": "Mutant",
+    "jgch_hongchunnvlang": "Scarlet Woman",
+    "jgch_xiaoemo": "Imp"
+  },
+  "notes": {},
+  "night": {
+    "first": [
+      "dusk",
+      "jgch_wusheren",
+      "dawn"
+    ]
+  },
+  "glossary": [
+    {
+      "name": "疯狂",
+      "text": "当你“疯狂”地证明某件事时，你要尽力让其他玩家相信它是真的。如果说书人认为你没有这么做，可能会受到惩罚。",
+      "kind": "#7b3fa0"
+    }
+  ],
+  "style": {
+    "mark": "",
+    "max_scale": 1.5
+  },
+  "footer": [
+    "* 代表非首个夜晚",
+    "非官方玩家自制剧本"
+  ]
+}
